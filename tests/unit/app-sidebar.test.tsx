@@ -133,4 +133,14 @@ describe("<AppSidebar />", () => {
     expect(screen.getByRole("button", { name: /sidebar uitklappen/i })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /nieuwe registratie/i }).length).toBeGreaterThan(0);
   });
+
+  it("keeps brand chrome at the top of the sidebar body", () => {
+    render(<AppSidebar brand={brand} mainItems={mainItems} footerItems={footerItems} />);
+
+    const nav = screen.getByRole("navigation", { name: /hoofdnavigatie/i });
+    const brandNode = screen.getAllByTestId("brand")[0];
+    expect(brandNode).toBeTruthy();
+    expect(nav.contains(brandNode as Node)).toBe(true);
+    expect(nav.querySelector('img[alt="LEVgroep"]')).toBeNull();
+  });
 });

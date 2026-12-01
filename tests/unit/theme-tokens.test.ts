@@ -47,6 +47,8 @@ describe("brand tokens in app/globals.css", () => {
     expect(rootBlock).toMatch(/--tertiary-container:\s*#f3eafa/i);
     expect(rootBlock).toMatch(/--background:\s*#ffffff/i);
     expect(rootBlock).toMatch(/--foreground:\s*#1f1a24/i);
+    expect(rootBlock).toMatch(/--surface-container-low:\s*#f6f8f2/i);
+    expect(rootBlock).not.toMatch(/--surface-container-low:\s*#edf7d9/i);
     expect(rootBlock).not.toMatch(/--primary:\s*#af1e7b/i);
   });
 

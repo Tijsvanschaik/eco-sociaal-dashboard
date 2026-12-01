@@ -875,4 +875,6 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Icon pack wiring (`Icon` prefer SVG, Material fallback); thema-iconen
 - [x] Foto-aspect 4:3 + optionele `photoCredit`; confetti groen/paars
 - [x] Bekende Sahar copy (welkomst-fallback); ADR `0013-lev-huisstijl.md`
+- [x] Feedback: zachtere chrome-surfaces; Sahar welkomstband (blad-in-cirkel +
+      witte “Over de cijfers”); LEVgroep-logo bovenaan sidebar (mark bij inklappen)
 - [ ] Smoke login/dashboard/tv/embed op seed-org (handmatig na deploy)

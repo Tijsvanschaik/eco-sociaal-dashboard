@@ -18,7 +18,10 @@ Sahar mock-up geeft look + copy; layout/compositie blijft zoals de huidige app.
 - **Paars alleen voor sociaal** (`#4C1365` / container `#F3EAFA`) via
   `--tertiary` / `--tertiary-container`.
 - **Google Sans** via `next/font/local` (Regular/Medium/Bold) als `--font-sans`.
-- **ECO SOCIAAL** wordmark in product-header/login; **LEVgroep** mark in footers.
+- **ECO SOCIAAL** wordmark in product-header/login; **LEVgroep** wordmark at
+  sidebar top (clover mark when collapsed) and on public/kiosk footers.
+- Chrome surfaces stay near-white (`--surface-container-low`); full mint
+  `#EDF7D9` is reserved for `--primary-container` (welcome band, eco tiles).
 - **CFTF-logo volledig uit product-UI** (incl. e-mailafzenderregel → LEVgroep).
 - Iconen: LEVgroep SVG-pakket waar gemapt; Material Symbols alleen als fallback
   (`components/ui/icon.tsx`).

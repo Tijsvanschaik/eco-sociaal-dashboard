@@ -85,18 +85,20 @@
   --tertiary-container: #f3eafa;
   --on-tertiary-container: #4c1365;
 
-  --muted: #f4f6ef;
+  /* Near-white chrome surfaces — reserve full mint (#edf7d9) for
+     primary-container / welcome / eco tiles, not every shell card. */
+  --muted: #f5f6f2;
   --muted-foreground: #5c5a57;
   --accent: #d5e6a5;
   --accent-foreground: #485f09;
   --destructive: #ac3149;
   --destructive-foreground: #fff7f7;
 
-  --border: #d5e6a5;
-  --input: #edf7d9;
+  --border: #e3e7d8;
+  --input: #f0f3e8;
   --ring: #5b7711;
 
-  --surface-container-low: #edf7d9;
+  --surface-container-low: #f6f8f2;
 
   --chart-1: #5b7711;
   --chart-2: #4c1365;

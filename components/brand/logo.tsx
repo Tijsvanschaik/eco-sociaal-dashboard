@@ -31,22 +31,29 @@ export function Logo({ title = "EcoSociaal", className, variant = "green" }: Log
   );
 }
 
-type LevFooterMarkProps = {
+type LevMarkProps = {
   className?: string;
   /** Logo height in px; LEVgroep guidance ~40px for chrome. */
   height?: number;
+  /**
+   * `wordmark` = full LEVgroep logo; `mark` = clover/favicon crop for
+   * collapsed sidebar rails.
+   */
+  variant?: "wordmark" | "mark";
 };
 
-/** LEVgroep mark for light footers / afzender rows. */
-export function LevFooterMark({ className, height = 40 }: LevFooterMarkProps) {
+/** LEVgroep brand for light chrome (sidebar top, footers, afzender). */
+export function LevFooterMark({ className, height = 40, variant = "wordmark" }: LevMarkProps) {
+  const isMark = variant === "mark";
   return (
     <Image
-      src="/brand/logo-levgroep.png"
+      src={isMark ? "/brand/mark-levgroep.png" : "/brand/logo-levgroep.png"}
       alt="LEVgroep"
-      width={200}
+      width={isMark ? 48 : 200}
       height={height}
       className={cn("block w-auto", className)}
       style={{ height }}
+      priority
     />
   );
 }
