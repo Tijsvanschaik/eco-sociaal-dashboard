@@ -933,6 +933,14 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Favicon terug naar EcoSociaal beeldmerk (LEV-klaver = sidebar chrome)
 - [x] Welcome-band: decor links groot; meer rechter padding; flat panels (geen drop-shadow)
 
+## Fase — Design finetunes follow-up (PR #12) — 2026-12-01
+
+- [x] Island/teams/chrome round 2 + mobile overlap fixes
+- [x] Desktop side-padding op “Kies je activiteit”
+- [x] Na create: redirect naar org-dashboard + smooth-scroll naar feed,
+      highlight op nieuwe kaart, sterkere canvas-confetti (bestaande dep)
+- [x] Favicon/PWA blijft EcoSociaal beeldmerk (geen LEV-klaver in tab/apple-touch)
+
 ## Fase — ESD-17 Category default photo fallback — 2026-12-01
 
 - [x] SQL `0019_category_default_photos.sql`: `categories.default_photo_path`,

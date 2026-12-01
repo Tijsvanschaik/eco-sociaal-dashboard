@@ -14,6 +14,7 @@ export type DashboardPanelProps = {
   description?: ReactNode;
   icon?: string;
   iconTone?: Tone;
+  id?: string;
   title: ReactNode;
 };
 
@@ -29,6 +30,7 @@ export function DashboardPanel({
   description,
   icon,
   iconTone = "primary",
+  id,
   title,
 }: DashboardPanelProps) {
   const iconToneClass =
@@ -39,7 +41,7 @@ export function DashboardPanel({
         : "bg-primary-container text-primary";
 
   return (
-    <section className={cn(panelShellClassName, className)}>
+    <section id={id} className={cn(panelShellClassName, className)}>
       <header
         className={cn("flex gap-3", action ? "flex-col sm:flex-row sm:items-start" : "items-start")}
       >

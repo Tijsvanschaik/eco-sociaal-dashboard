@@ -5,9 +5,18 @@ import { notFound } from "next/navigation";
 
 type Params = Promise<{ orgSlug: string }>;
 type SearchParams = Promise<{
+  nieuw?: string | string[];
   period?: string | string[];
   team?: string | string[];
 }>;
+
+function firstString(value: string | string[] | undefined): string | null {
+  if (typeof value === "string" && value.length > 0) return value;
+  if (Array.isArray(value) && typeof value[0] === "string" && value[0].length > 0) {
+    return value[0];
+  }
+  return null;
+}
 
 export default async function DashboardPage({
   params,
@@ -26,6 +35,7 @@ export default async function DashboardPage({
     <InternalDashboard
       description={data.context.org.description}
       feedFilters={data.feedFilters}
+      highlightRegistrationId={firstString(filters.nieuw)}
       impactDisclaimer={data.context.org.impactDisclaimer}
       missionShort={data.context.org.missionShort}
       orgSlug={orgSlug}

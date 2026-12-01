@@ -2,11 +2,13 @@ import { RegistrationForm } from "@/components/registration-form";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const push = vi.fn();
 const refresh = vi.fn();
 const createRegistration = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
+    push,
     refresh,
   }),
 }));
@@ -77,9 +79,14 @@ function checkPrivacyBoxes() {
 
 describe("RegistrationForm", () => {
   beforeEach(() => {
+    push.mockReset();
     refresh.mockReset();
     createRegistration.mockReset();
-    createRegistration.mockResolvedValue({ status: "ok", message: "Registratie opgeslagen." });
+    createRegistration.mockResolvedValue({
+      status: "ok",
+      message: "Registratie opgeslagen.",
+      registrationId: "88888888-8888-8888-8888-888888888888",
+    });
   });
 
   it("starts create mode on step 1 without details fields", () => {
@@ -149,7 +156,7 @@ describe("RegistrationForm", () => {
     expect(await screen.findByText(/groter zijn dan 0/i)).toBeInTheDocument();
   });
 
-  it("submits and refreshes the page on success", async () => {
+  it("submits and redirects to the dashboard feed on success", async () => {
     render(
       <RegistrationForm
         interventions={interventions}
@@ -171,6 +178,9 @@ describe("RegistrationForm", () => {
 
     await waitFor(() => {
       expect(createRegistration).toHaveBeenCalledTimes(1);
+      expect(push).toHaveBeenCalledWith(
+        "/lev-groep/dashboard?nieuw=88888888-8888-8888-8888-888888888888",
+      );
       expect(refresh).toHaveBeenCalledTimes(1);
     });
 
@@ -251,38 +261,6 @@ describe("RegistrationForm", () => {
     });
     expect(screen.getAllByText("Sociale score").length).toBeGreaterThan(0);
     expect(screen.getAllByText("punten").length).toBeGreaterThan(0);
-  });
-
-  it("shows success actions after submit and returns to a clean step 1", async () => {
-    render(
-      <RegistrationForm
-        interventions={interventions}
-        orgId="99999999-9999-9999-9999-999999999999"
-        orgSlug="lev-groep"
-        teams={teams}
-        userId="66666666-6666-6666-6666-666666666666"
-      />,
-    );
-
-    selectActivityAndContinue();
-    fireEvent.change(getEcoQuantityInput(), { target: { value: "2" } });
-    fireEvent.change(getSocialQuantityInput(), { target: { value: "3" } });
-    checkPrivacyBoxes();
-    const submit = getSubmitButton();
-
-    await waitFor(() => expect(submit).toBeEnabled());
-    fireEvent.click(submit);
-
-    expect(await screen.findByRole("link", { name: /bekijk dashboard/i })).toHaveAttribute(
-      "href",
-      "/lev-groep/dashboard",
-    );
-    expect(screen.getByRole("button", { name: /nog een registratie/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /nog een registratie/i }));
-    expect(screen.getByText("Activiteit")).toBeInTheDocument();
-    expect(screen.queryByText(/stap 1 van 2/i)).not.toBeInTheDocument();
-    expect(getContinueButton()).toBeDisabled();
   });
 
   it("lands edit mode on step 2", () => {

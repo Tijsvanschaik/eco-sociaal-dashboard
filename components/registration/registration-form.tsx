@@ -19,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
 import { iconForCategory } from "@/lib/category-icons";
-import { fireActivityConfetti } from "@/lib/celebration/confetti";
 import {
   deleteRegistrationPhoto,
   uploadRegistrationPhoto,
@@ -194,25 +193,6 @@ export function RegistrationForm({
     form.setValue("photoPath", undefined, { shouldValidate: true, shouldDirty: true });
   }
 
-  function handleRegisterAnother() {
-    setState({ status: "idle" });
-    form.reset({
-      ...defaultValues,
-      interventionId: "",
-      privacyPhotoOk: false,
-      privacyShareOk: false,
-      quantity: 0,
-      socialQuantity: 0,
-      note: "",
-      photoPath: undefined,
-      happenedOn: todayAsInputValue(),
-      teamId: teams[0]?.id ?? "",
-    });
-    setPhoto({ status: "idle" });
-    setStep(1);
-    formTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-  }
-
   function goToStep2() {
     if (!hasValidIntervention) return;
     setStep(2);
@@ -256,24 +236,9 @@ export function RegistrationForm({
 
       const result = await createRegistration(orgSlug, formData);
       if (result.status === "ok") {
-        void fireActivityConfetti();
-        setState({ status: "success", message: result.message });
-        form.reset({
-          ...defaultValues,
-          happenedOn: todayAsInputValue(),
-          interventionId: "",
-          note: "",
-          photoPath: undefined,
-          privacyPhotoOk: false,
-          privacyShareOk: false,
-          quantity: 0,
-          socialQuantity: 0,
-          teamId: teams[0]?.id ?? "",
-        });
-        setPhoto({ status: "idle" });
-        setStep(1);
+        // Celebrate on the dashboard feed once the new card is in view.
+        router.push(`/${orgSlug}/dashboard?nieuw=${result.registrationId}`);
         router.refresh();
-        formTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
         return;
       }
 
@@ -433,14 +398,6 @@ export function RegistrationForm({
                   <Icon name="error" className="text-base" filled />
                   <span>{state.message}</span>
                 </div>
-              ) : null}
-
-              {!isEdit && state.status === "success" ? (
-                <SuccessBanner
-                  message={state.message}
-                  onRegisterAnother={handleRegisterAnother}
-                  orgSlug={orgSlug}
-                />
               ) : null}
             </div>
 
@@ -660,48 +617,3 @@ function SubmitButton({
   );
 }
 
-function SuccessBanner({
-  message,
-  onRegisterAnother,
-  orgSlug,
-}: {
-  message: string;
-  onRegisterAnother: () => void;
-  orgSlug: string;
-}) {
-  return (
-    <div
-      aria-live="polite"
-      className="space-y-4 rounded-[2rem] border-2 border-primary/25 bg-primary-container p-6 sm:p-8"
-    >
-      <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-          <Icon name="check" filled tone="wit" className="text-xl" />
-        </span>
-        <div className="space-y-1">
-          <p className="text-lg font-extrabold text-foreground">{message}</p>
-          <p className="text-sm text-foreground">
-            Je impact staat nu op het dashboard en de publieke schermen.
-          </p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <Button asChild variant="brand" className="min-h-11 flex-1 rounded-full">
-          <Link href={`/${orgSlug}/dashboard`}>
-            <Icon name="dashboard" tone="wit" className="text-base" />
-            Bekijk dashboard
-          </Link>
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11 flex-1 rounded-full border-2 border-primary/25 bg-card"
-          onClick={onRegisterAnother}
-        >
-          <Icon name="add" className="text-base" />
-          Nog een registratie
-        </Button>
-      </div>
-    </div>
-  );
-}

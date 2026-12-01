@@ -44,6 +44,7 @@ export function InternalRecentRegistrationsSection({
       contentClassName="space-y-5"
       icon="history"
       iconTone="primary"
+      id="recente-activiteiten"
       title="Recente eco-sociale activiteiten"
     >
       {registrations.length === 0 ? (
