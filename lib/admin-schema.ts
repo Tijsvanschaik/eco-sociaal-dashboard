@@ -19,6 +19,10 @@ export const categoryUpdateSchema = categorySchema.extend({
   id: z.string().uuid("Ongeldige categorie."),
 });
 
+export const categoryDefaultPhotoSchema = z.object({
+  categoryId: z.string().uuid("Ongeldige categorie."),
+});
+
 export const archiveEntitySchema = z.object({
   id: z.string().uuid("Ongeldige id."),
 });

@@ -2,7 +2,9 @@ import "server-only";
 
 import type { RegistrationCardData } from "@/components/dashboard/registration-card";
 import type { OrgWelcomeProfile } from "@/components/org-welcome-panel";
+import { resolveRegistrationDisplayPhotoUrl } from "@/lib/categories/default-photo";
 import { type DashboardSnapshot, buildDashboardSnapshot } from "@/lib/dashboard";
+import { getPublicSupabaseEnv } from "@/lib/env";
 import { REGISTRATIONS_BUCKET } from "@/lib/registrations/photo-upload";
 import { type createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import {
@@ -165,23 +167,31 @@ export async function getPublicDashboardBySlug(
     .map((row) => row.photo_path)
     .filter((path): path is string => Boolean(path));
   const photoUrls = await resolvePublicPhotoUrls(photoPaths);
+  const { NEXT_PUBLIC_SUPABASE_URL: supabaseUrl } = getPublicSupabaseEnv();
 
-  const recentRegistrations: RegistrationCardData[] = (recentRows ?? []).map((row) => ({
-    id: row.registration_id ?? "",
-    interventionLabel: row.intervention_name ?? "Onbekende activiteit",
-    quantity: Number(row.quantity ?? 0),
-    socialQuantity: Number(row.social_quantity ?? 0),
-    ecoUnit: row.intervention_eco_unit ?? null,
-    socialUnit: row.intervention_social_unit ?? null,
-    note: row.note,
-    photoUrl: row.photo_path ? (photoUrls.get(row.photo_path) ?? null) : null,
-    teamLabel: row.team_name ?? "Onbekend team",
-    categoryName: row.category_name,
-    categoryColor: row.category_color,
-    co2KgCached: Number(row.co2_kg_cached ?? 0),
-    socialScoreCached: Number(row.social_score_cached ?? 0),
-    happenedOn: row.happened_on ?? "",
-  }));
+  const recentRegistrations: RegistrationCardData[] = (recentRows ?? []).map((row) => {
+    const registrationPhotoUrl = row.photo_path ? (photoUrls.get(row.photo_path) ?? null) : null;
+    return {
+      id: row.registration_id ?? "",
+      interventionLabel: row.intervention_name ?? "Onbekende activiteit",
+      quantity: Number(row.quantity ?? 0),
+      socialQuantity: Number(row.social_quantity ?? 0),
+      ecoUnit: row.intervention_eco_unit ?? null,
+      socialUnit: row.intervention_social_unit ?? null,
+      note: row.note,
+      photoUrl: resolveRegistrationDisplayPhotoUrl({
+        registrationPhotoUrl,
+        categoryDefaultPhotoPath: row.category_default_photo_path,
+        supabaseUrl,
+      }),
+      teamLabel: row.team_name ?? "Onbekend team",
+      categoryName: row.category_name,
+      categoryColor: row.category_color,
+      co2KgCached: Number(row.co2_kg_cached ?? 0),
+      socialScoreCached: Number(row.social_score_cached ?? 0),
+      happenedOn: row.happened_on ?? "",
+    };
+  });
 
   return {
     totals,

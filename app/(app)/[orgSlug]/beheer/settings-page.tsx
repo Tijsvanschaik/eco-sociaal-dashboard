@@ -7,6 +7,8 @@ import { InterventionsTab } from "@/components/settings/interventions-tab";
 import { MembersTab } from "@/components/settings/members-tab";
 import { TeamsTab } from "@/components/settings/teams-tab";
 import { Icon } from "@/components/ui/icon";
+import { resolveCategoryDefaultPhotoUrl } from "@/lib/categories/default-photo";
+import { getPublicSupabaseEnv } from "@/lib/env";
 import { getOrgContextBySlug } from "@/lib/organizations";
 import { createClient } from "@/lib/supabase/server";
 import { getEmailMap } from "@/lib/user-emails";
@@ -72,7 +74,7 @@ export default async function SettingsPage({
         .order("name"),
       supabase
         .from("categories")
-        .select("id, name, color")
+        .select("id, name, color, default_photo_path")
         .eq("org_id", context.org.id)
         .eq("is_archived", false)
         .order("name"),
@@ -87,7 +89,14 @@ export default async function SettingsPage({
     ]);
 
   const teams = teamsQuery.data ?? [];
-  const categories = categoriesQuery.data ?? [];
+  const { NEXT_PUBLIC_SUPABASE_URL: supabaseUrl } = getPublicSupabaseEnv();
+  const categories = (categoriesQuery.data ?? []).map((category) => ({
+    id: category.id,
+    name: category.name,
+    color: category.color,
+    defaultPhotoPath: category.default_photo_path,
+    defaultPhotoUrl: resolveCategoryDefaultPhotoUrl(category.default_photo_path, supabaseUrl),
+  }));
   const interventions = interventionsQuery.data ?? [];
   const memberships = membershipsQuery.data ?? [];
   const teamMemberships = teamMembershipsQuery.data ?? [];

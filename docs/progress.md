@@ -906,6 +906,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Renée/Sahar/Ron/Ronald locked as admins → all active teams; sync script updated
 - [ ] Live C0→0017 + user APPLY + starterregs APPLY (execution)
 
+<<<<<<< HEAD
 ## Fase — Design finetunes (post huisstijl #3+#4) — 2026-12-01
 
 - [x] Favicon/PWA-icons → ECO SOCIAAL hart+blad; LEV-mark sidebar transparant
@@ -930,3 +931,15 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Feel: witte panelen + dunne groene rand; island crop; sidebar tooltips; paarse footer in main; filters/subtitles cleanup
 - [x] Favicon terug naar EcoSociaal beeldmerk (LEV-klaver = sidebar chrome)
 - [x] Welcome-band: decor links groot; meer rechter padding; flat panels (geen drop-shadow)
+=======
+## Fase — ESD-17 Category default photo fallback — 2026-12-01
+
+- [x] SQL `0018_category_default_photos.sql`: `categories.default_photo_path`,
+      public bucket `category-defaults` + admin RLS, LEV seed paths,
+      `public_recent_registrations.category_default_photo_path`
+- [x] Six theme assets in `public/assets/category-defaults/` (4 Sahar + 2 CC0
+      placeholders for Klimaat/Kennis); Picsum retired
+- [x] Resolver: registration photo → category default → brand fallback
+- [x] Admin UI on Instellingen → Activiteiten (upload/vervang/verwijder)
+- [ ] Run `0018` in Supabase SQL Editor + verify on seed-org dashboard/TV
+>>>>>>> 59705db (feat: category default photo fallbacks (ESD-17))

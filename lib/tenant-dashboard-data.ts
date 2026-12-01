@@ -1,5 +1,7 @@
+import { resolveRegistrationDisplayPhotoUrl } from "@/lib/categories/default-photo";
 import type { DashboardSnapshot } from "@/lib/dashboard";
 import { buildDashboardSnapshot } from "@/lib/dashboard";
+import { getPublicSupabaseEnv } from "@/lib/env";
 import { getOrgContextBySlug } from "@/lib/organizations";
 import {
   type DashboardFeedFilters,
@@ -208,7 +210,7 @@ async function loadOrgRows(
       : Promise.resolve({ data: [] as { team_id: string }[] }),
     supabase
       .from("categories")
-      .select("id, name, color")
+      .select("id, name, color, default_photo_path")
       .eq("org_id", orgId)
       .eq("is_archived", false),
     supabase
@@ -298,6 +300,7 @@ async function loadOrgRows(
       .map((row) => row.photo_path)
       .filter((path): path is string => Boolean(path)),
   );
+  const { NEXT_PUBLIC_SUPABASE_URL: supabaseUrl } = getPublicSupabaseEnv();
 
   return {
     categoryTimeseries,
@@ -307,6 +310,9 @@ async function loadOrgRows(
         const team = teamMap.get(registration.team_id);
         const intervention = interventionMap.get(registration.intervention_id);
         const category = intervention ? categoryMap.get(intervention.categoryId) : null;
+        const registrationPhotoUrl = registration.photo_path
+          ? (photoUrlByPath.get(registration.photo_path) ?? null)
+          : null;
         return {
           id: registration.id,
           userId: registration.user_id,
@@ -325,9 +331,11 @@ async function loadOrgRows(
           socialUnit: intervention?.socialUnit ?? null,
           categoryName: category?.name ?? null,
           categoryColor: category?.color ?? null,
-          photoUrl: registration.photo_path
-            ? (photoUrlByPath.get(registration.photo_path) ?? null)
-            : null,
+          photoUrl: resolveRegistrationDisplayPhotoUrl({
+            registrationPhotoUrl,
+            categoryDefaultPhotoPath: category?.default_photo_path,
+            supabaseUrl,
+          }),
         };
       }) ?? [],
     snapshot,

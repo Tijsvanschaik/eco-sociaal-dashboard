@@ -10,15 +10,22 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/app/(app)/[orgSlug]/beheer/actions", () => ({
   archiveCategory: vi.fn(),
   archiveIntervention: vi.fn(),
+  clearCategoryDefaultPhoto: vi.fn(),
   createCategory: vi.fn(),
   createIntervention: vi.fn(),
   updateCategory: vi.fn(),
   updateIntervention: vi.fn(),
+  uploadCategoryDefaultPhoto: vi.fn(),
 }));
 
 const categories = [
-  { id: "cat-1", name: "Mobiliteit", color: "#3b82f6" },
-  { id: "cat-2", name: "Energie", color: "#10b981" },
+  {
+    id: "cat-1",
+    name: "Mobiliteit",
+    color: "#3b82f6",
+    defaultPhotoUrl: "/assets/category-defaults/mobiliteit.jpg",
+  },
+  { id: "cat-2", name: "Energie", color: "#10b981", defaultPhotoUrl: null },
 ];
 
 const interventions = [
@@ -108,5 +115,23 @@ describe("<InterventionsTab />", () => {
     expect(screen.getAllByRole("combobox", { name: /categorie bewerken/i }).length).toBeGreaterThan(
       0,
     );
+  });
+
+  it("shows category default photo controls on the Activiteiten tab", () => {
+    render(
+      <InterventionsTab
+        categories={categories}
+        interventions={interventions}
+        orgSlug="lev-groep"
+      />,
+    );
+
+    expect(screen.getByText(/standaardfoto per categorie/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/wordt getoond als een activiteit geen eigen foto heeft/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/ontbreekt/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /vervangen/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /uploaden/i })).toBeInTheDocument();
   });
 });

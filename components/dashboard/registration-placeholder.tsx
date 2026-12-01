@@ -1,39 +1,78 @@
+import { REGISTRATION_BRAND_FALLBACK_SRC } from "@/lib/categories/default-photo";
 import { cn } from "@/lib/utils";
 
-/** Stable picsum seed per registration so cards keep the same photo on re-render. */
-export function registrationPlaceholderPhotoUrl(id: string): string {
-  const seed = encodeURIComponent(id.replace(/[^a-zA-Z0-9-]/g, "").slice(0, 64) || "registration");
-  return `https://picsum.photos/seed/${seed}/800/480`;
-}
-
 /**
- * Stock-style placeholder when a registration has no uploaded photo. Uses a
- * deterministic external image per `id` so the grid stays varied but stable.
+ * Brand fallback when a registration has no uploaded photo and no category
+ * default. Retires the previous Picsum stock CDN placeholder.
  */
 export function RegistrationPlaceholder({
   className,
-  id,
+  color,
+  defaultPhotoUrl,
 }: {
   className?: string;
-  /** @deprecated Category color is shown on the badge; kept for call-site compat. */
+  /** Category color wash behind the brand mark. */
   color?: string | null;
-  id: string;
+  /** @deprecated Kept for call-site compat; unused after Picsum removal. */
+  id?: string;
+  /** Optional pre-resolved category default; when set, render as photo. */
+  defaultPhotoUrl?: string | null;
 }) {
+  if (defaultPhotoUrl) {
+    return (
+      <div
+        className={cn("relative h-full w-full overflow-hidden bg-surface-container-low", className)}
+      >
+        <img
+          alt=""
+          aria-hidden
+          className="h-full w-full object-cover"
+          decoding="async"
+          loading="lazy"
+          src={defaultPhotoUrl}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10"
+        />
+      </div>
+    );
+  }
+
+  const wash = color?.trim() || "var(--primary)";
+
   return (
     <div
       className={cn("relative h-full w-full overflow-hidden bg-surface-container-low", className)}
     >
-      <img
-        alt=""
+      <div
         aria-hidden
-        className="h-full w-full object-cover"
-        decoding="async"
-        loading="lazy"
-        src={registrationPlaceholderPhotoUrl(id)}
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(145deg, color-mix(in srgb, ${wash} 55%, white) 0%, color-mix(in srgb, ${wash} 28%, #f6f8f2) 55%, #eef2e8 100%)`,
+        }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10"
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 20% 25%, rgba(255,255,255,0.55), transparent 45%), radial-gradient(circle at 80% 75%, rgba(0,0,0,0.08), transparent 40%)",
+        }}
+      />
+      <div className="absolute inset-0 flex items-center justify-center p-6">
+        <img
+          alt=""
+          aria-hidden
+          className="h-[42%] max-h-24 w-auto max-w-[55%] object-contain opacity-90"
+          decoding="async"
+          loading="lazy"
+          src={REGISTRATION_BRAND_FALLBACK_SRC}
+        />
+      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-black/5"
       />
     </div>
   );
