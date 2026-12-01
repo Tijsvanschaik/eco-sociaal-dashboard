@@ -9,9 +9,8 @@
  * C0 note: Supabase blocks direct DELETE on storage.objects, so photo wipe
  * uses the Storage API (service role) after the registrations DELETE.
  *
- * Numbering note: `0018_lev_team_renames_statusupdate.sql` is owned by the
- * team-renames PR. Missing files are skipped so this runner stays safe until
- * that PR lands; `0019_category_default_photos.sql` is this PR.
+ * Missing listed files are skipped (filter) so the runner stays safe across
+ * partially applied environments.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
 const APPLY = process.env.APPLY_GOLIVE_SQL === "1" || process.env.APPLY_GOLIVE_SQL === "true";
+const SKIP_C0 = process.env.GOLIVE_SKIP_C0 === "1" || process.env.GOLIVE_SKIP_C0 === "true";
 const ORG_SLUG = process.env.DEMO_ORG_SLUG ?? "lev-groep";
 
 const SQL_AFTER_C0 = [
@@ -114,7 +114,11 @@ async function main() {
     throw new Error("APPLY_GOLIVE_SQL=1 but POSTGRES_URL / POSTGRES_URL_NON_POOLING is missing");
   }
 
-  console.log("apply-golive-sql: starting C0 → 0019");
+  console.log(
+    SKIP_C0
+      ? "apply-golive-sql: starting 0014→0019 (C0 skipped)"
+      : "apply-golive-sql: starting C0 → 0019",
+  );
 
   const client = new pg.Client({
     connectionString,
@@ -123,26 +127,30 @@ async function main() {
 
   await client.connect();
   try {
-    // C0 registrations wipe (storage.objects DELETE is blocked on hosted Supabase)
-    console.log("→ C0 registrations DELETE");
-    const wipeRegs = await client.query(
-      `
+    if (SKIP_C0) {
+      console.log("→ C0 skipped (GOLIVE_SKIP_C0=1); keeping existing registrations");
+    } else {
+      // C0 registrations wipe (storage.objects DELETE is blocked on hosted Supabase)
+      console.log("→ C0 registrations DELETE");
+      const wipeRegs = await client.query(
+        `
       delete from public.registrations as r
       using public.organizations as o
       where o.slug = $1
         and r.org_id = o.id
       returning r.id
       `,
-      [ORG_SLUG],
-    );
-    console.log(`✓ C0 regs deleted: ${wipeRegs.rowCount ?? 0}`);
+        [ORG_SLUG],
+      );
+      console.log(`✓ C0 regs deleted: ${wipeRegs.rowCount ?? 0}`);
 
-    const orgRes = await client.query(
-      "select id::text as id from public.organizations where slug = $1 limit 1",
-      [ORG_SLUG],
-    );
-    if (!orgRes.rows[0]?.id) throw new Error(`Org not found: ${ORG_SLUG}`);
-    await wipeStoragePhotos(orgRes.rows[0].id);
+      const orgRes = await client.query(
+        "select id::text as id from public.organizations where slug = $1 limit 1",
+        [ORG_SLUG],
+      );
+      if (!orgRes.rows[0]?.id) throw new Error(`Org not found: ${ORG_SLUG}`);
+      await wipeStoragePhotos(orgRes.rows[0].id);
+    }
 
     for (const rel of SQL_AFTER_C0) {
       await runSqlFile(client, rel);

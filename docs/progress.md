@@ -846,6 +846,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 | `0015_lev_themes_sahar.sql` | — | — | n.v.t. |
 | `0016_intervention_team_scope.sql` | — | — | n.v.t. |
 | `0017_lev_mockup_intervention_titles.sql` | — | — | n.v.t. |
+| `0018_lev_team_renames_statusupdate.sql` | — | — | n.v.t. |
 | `runbooks/c0_wipe_lev_registrations.sql` | — | — | n.v.t. |
 | `9000_seed.sql` | 2026-05-21 | ✅ 2026-05-26 | n.v.t. |
 
@@ -893,7 +894,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 
 ## Fase — Pakket C1–C3 (org data december 2026)
 
-- [x] `0014_lev_teams_december.sql`: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal ongewijzigd
+- [x] `0014_lev_teams_december.sql`: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre
 - [x] `0015_lev_themes_sahar.sql`: Sahar 6 thema’s + `icon_key`; merge Afval; interventie-remap (geen `description`)
 - [x] `0016_intervention_team_scope.sql`: junction + RLS + INSERT-check ≥1 team; lev-groep active×active seed
 - [x] C0 wipe-runbook: `docs/runbooks/lev-c0-wipe-reseed-december.md` + `supabase/sql/runbooks/c0_wipe_lev_registrations.sql`
@@ -901,10 +902,11 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] ADR `0014-intervention-team-scope.md`; `docs/database.md` + types stubs
 - [x] Integration tests voor intervention-team scope (na SQL run op test-DB)
 - [x] `0017_lev_mockup_intervention_titles.sql` + starter seed script (dry-run default)
+- [x] `0018_lev_team_renames_statusupdate.sql`: LEVgroep Helmond / Centraal Kantoor / WIJzer Oirschot (ESD-16)
 - [x] C5b sync script `sync-renee-session-users.ts` (geen mail; blockers gedocumenteerd)
 - [x] Go-live plan (store): `docs/plan-go-live-december.md` — **APPROVED** 2026-12-01
 - [x] Renée/Sahar/Ron/Ronald locked as admins → all active teams; sync script updated
-- [ ] Live C0→0017 + user APPLY + starterregs APPLY (execution)
+- [ ] Live C0→0019 + user APPLY + starterregs APPLY (execution); **0018+0019 live SQL apply vereist**
 
 ## Fase — Design finetunes (post huisstijl #3+#4) — 2026-12-01
 
@@ -936,7 +938,6 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] SQL `0019_category_default_photos.sql`: `categories.default_photo_path`,
       public bucket `category-defaults` + admin RLS, LEV seed paths,
       `public_recent_registrations.category_default_photo_path`
-      (`0018` reserved for team-renames PR)
 - [x] Six theme assets in `public/assets/category-defaults/` (4 Sahar + 2 CC0
       placeholders for Klimaat/Kennis); Picsum retired
 - [x] Resolver: registration photo → category default → brand fallback

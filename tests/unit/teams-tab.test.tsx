@@ -14,7 +14,7 @@ vi.mock("@/app/(app)/[orgSlug]/beheer/actions", () => ({
 }));
 
 const teams = [
-  { id: "team-1", name: "LEV Helmond" },
+  { id: "team-1", name: "LEVgroep Helmond" },
   { id: "team-2", name: "LEV Eindhoven" },
 ];
 
@@ -42,7 +42,7 @@ describe("<TeamsTab />", () => {
     );
 
     expect(screen.getByRole("heading", { name: /teams/i })).toBeInTheDocument();
-    expect(screen.getAllByText("LEV Helmond").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("LEVgroep Helmond").length).toBeGreaterThan(0);
     expect(screen.getAllByText("LEV Eindhoven").length).toBeGreaterThan(0);
     // Admins are excluded: team-1 has 1 worker, not 2.
     expect(screen.getAllByText("1 medewerker").length).toBeGreaterThan(0);
@@ -62,10 +62,12 @@ describe("<TeamsTab />", () => {
       />,
     );
 
-    const [editButton] = screen.getAllByRole("button", { name: /teamnaam bewerken: lev helmond/i });
+    const [editButton] = screen.getAllByRole("button", {
+      name: /teamnaam bewerken: levgroep helmond/i,
+    });
     if (!editButton) throw new Error("Expected team edit button");
     fireEvent.click(editButton);
 
-    expect(screen.getByDisplayValue("LEV Helmond")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("LEVgroep Helmond")).toBeInTheDocument();
   });
 });

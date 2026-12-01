@@ -65,7 +65,7 @@ describe("team detail snapshot (pure aggregation)", () => {
       baselineKg: 10_000,
       categories,
       interventions,
-      teams: [{ id: "team-hel", name: "LEV Helmond" }],
+      teams: [{ id: "team-hel", name: "LEVgroep Helmond" }],
       registrations: teamRegistrations,
     });
 
@@ -82,7 +82,7 @@ describe("team detail snapshot (pure aggregation)", () => {
       baselineKg: null,
       categories,
       interventions,
-      teams: [{ id: "team-hel", name: "LEV Helmond" }],
+      teams: [{ id: "team-hel", name: "LEVgroep Helmond" }],
       registrations: [],
     });
 

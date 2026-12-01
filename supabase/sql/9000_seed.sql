@@ -116,14 +116,14 @@ select org.id, team.name, team.is_archived
 from org
 cross join (values
   -- Active (Sahar / december pilot)
-  ('LEV Best',            false),
-  ('LEV Deurne',          false),
-  ('LEV Helmond',         false),
-  ('LEV Laarbeek',        false),
-  ('LEV Nuenen',          false),
-  ('LEV Waalre',          false),
-  ('WIJzer Oirschot',     false),  -- naam ongewijzigd (besluit 1 dec)
-  ('LEV-groep centraal',  false),  -- naam ongewijzigd (besluit 1 dec)
+  ('LEV Best',                   false),
+  ('LEV Deurne',                 false),
+  ('LEVgroep Helmond',           false),  -- Statusupdate 1 dec (ESD-16)
+  ('LEV Laarbeek',               false),
+  ('LEV Nuenen',                 false),
+  ('LEV Waalre',                 false),
+  ('WIJzer Oirschot',            false),  -- WIJ caps; Oirschot (ESD-16)
+  ('LEVgroep Centraal Kantoor',  false),  -- Statusupdate 1 dec (ESD-16)
   -- Archived (pilot removed; keep rows so soft-archive semantics match live)
   ('LEV Asten',           true),
   ('LEV Geldrop-Mierlo',  true),

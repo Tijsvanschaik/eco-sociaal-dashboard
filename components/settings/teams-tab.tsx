@@ -376,7 +376,7 @@ function TeamCreateModal({
       title="Nieuw team"
     >
       <form className="space-y-5" id="create-team-form" onSubmit={handleSubmit}>
-        <Field label="Teamnaam" name="name" placeholder="Bijv. LEV Helmond" required />
+        <Field label="Teamnaam" name="name" placeholder="Bijv. LEVgroep Helmond" required />
         {error ? <FormError message={error} /> : null}
       </form>
     </Modal>

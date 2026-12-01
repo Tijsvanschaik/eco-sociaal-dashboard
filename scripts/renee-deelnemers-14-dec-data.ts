@@ -41,10 +41,10 @@ export const RENEE_SESSION_PARTICIPANTS: readonly SessionParticipant[] = [
   {
     name: "Lara Tamarinof",
     email: "lara.tamarinof@levgroep.nl",
-    teamName: "LEV Helmond",
+    teamName: "LEVgroep Helmond",
     role: "worker",
     status: "ready",
-    note: "LEV Helmond",
+    note: "LEVgroep Helmond",
   },
   {
     name: "Bart Drouen",
@@ -65,10 +65,10 @@ export const RENEE_SESSION_PARTICIPANTS: readonly SessionParticipant[] = [
   {
     name: "Mervyn Dreesen",
     email: "mervyn.dreesen@levgroep.nl",
-    teamName: "LEV Helmond",
+    teamName: "LEVgroep Helmond",
     role: "worker",
     status: "ready",
-    note: "LEV Helmond",
+    note: "LEVgroep Helmond",
   },
   {
     name: "Jos van Spelde",

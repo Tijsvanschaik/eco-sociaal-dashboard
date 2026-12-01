@@ -28,7 +28,7 @@ const baseRow = {
   socialScoreCached: 4,
   socialUnit: "uur",
   teamId: "team-1",
-  teamName: "LEV Helmond",
+  teamName: "LEVgroep Helmond",
   userId: "user-1",
 };
 
@@ -62,7 +62,7 @@ describe("<RegistrationsList />", () => {
         rows={[{ ...baseRow, authorEmail: "worker@example.com" }]}
         scope="all"
         selectedTeamId={null}
-        teams={[{ id: "team-1", name: "LEV Helmond" }]}
+        teams={[{ id: "team-1", name: "LEVgroep Helmond" }]}
         years={[2026, 2025]}
         year={2026}
       />,
