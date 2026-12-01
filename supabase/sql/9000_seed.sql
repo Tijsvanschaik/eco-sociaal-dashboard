@@ -12,7 +12,7 @@
 --                 6 Sahar-thema's + interventies (ADR 0007) + junction links.
 --
 -- Verantwoording: docs/decisions/0007-lev-intervention-impact-factors.md
---                 docs/decisions/0013-intervention-team-scope.md
+--                 docs/decisions/0014-intervention-team-scope.md
 --
 -- LET OP DESTRUCTIEF voor tenant `lev-groep`:
 --   Verwijdert alle registraties en alle org‑ledentabellen‑rijen voor die org.
@@ -179,7 +179,7 @@ select
 from cats
 join (values
   -- Energie
-  ('Energie', 'Energiecoach (contactuur)',                                  'uur',      3.050,   1.220),
+  ('Energie', 'Gesprek met energiecoach',                                     'uur',      3.050,   1.220),
   ('Energie', 'Kierenjagers (tochtafdichting / handwerk)',                     'uur',      3.550,   1.130),
   ('Energie', 'Energie-inloopspreekuur',                                       'uur',      2.600,   1.060),
   ('Energie', 'Ondersteuning Mijn Huis Past',                                  'uur',      3.100,   1.040),
@@ -192,7 +192,7 @@ join (values
   ('Klimaatadaptatie', 'Ondersteunen groeninitiatieven',                       'uur',      0.550,   1.520),
   ('Klimaatadaptatie', 'Stationspark / buurtgroenproject',                     'uur',      0.550,   1.280),
   -- Afval & hergebruik (merge Hergebruik + Afval)
-  ('Afval & hergebruik', 'Repaircafé - hersteld item',                         'stuk',     6.500,   1.040),
+  ('Afval & hergebruik', 'Repaircafé: spullen hersteld',                       'stuk',     6.500,   1.040),
   ('Afval & hergebruik', 'Kledingruil / kledingmarkt - item geruild',         'stuk',     3.200,   1.140),
   ('Afval & hergebruik', 'Kledingatelier / naaiatelier',                       'uur',      2.250,   1.330),
   ('Afval & hergebruik', 'Kledingbank - item uitgifte',                         'stuk',     4.250,   1.440),
@@ -205,7 +205,7 @@ join (values
   ('Afval & hergebruik', 'Opruimactie',                                         'uur',      1.400,   1.320),
   -- Mobiliteit
   ('Mobiliteit', 'Deelmobiliteit (km ipv auto)',                                'km',       0.170,   0.340),
-  ('Mobiliteit', 'Teamfietsen (km ipv auto)',                                 'km',       0.170,   0.480),
+  ('Mobiliteit', 'Fietsen in plaats van de auto',                             'km',       0.170,   0.480),
   ('Mobiliteit', 'Bakfiets inzet (km ipv auto)',                               'km',       0.170,   0.430),
   ('Mobiliteit', 'Bewoners aanmoedigen duurzaam vervoer',                     'km',       0.170,   0.620),
   -- Kennis delen en bewustwording

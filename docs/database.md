@@ -22,6 +22,7 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 | `supabase/sql/0014_lev_teams_december.sql` | LEV teams december: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal namen ongewijzigd |
 | `supabase/sql/0015_lev_themes_sahar.sql` | Sahar 6 thema’s + `categories.icon_key`; merge Afval; interventie-remap (**geen** `description`) |
 | `supabase/sql/0016_intervention_team_scope.sql` | Junction `intervention_teams` + RLS + registrations INSERT vereist ≥1 team-link; lev-groep active×active seed |
+| `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Hernoem 3 interventies naar Sahar PDF/mock-up titels (geen factor-wijziging) |
 | `supabase/sql/runbooks/c0_wipe_lev_registrations.sql` | Optioneel destructief: wipe regs + storage-foto’s voor `lev-groep` (behoudt memberships) |
 | `supabase/sql/9000_seed.sql` | Dev-seed LEV (`lev-groep`): wipe tenant‑stam + ledentabellen; teams + Sahar-thema’s + interventies (ADR 0007) + junction |
 

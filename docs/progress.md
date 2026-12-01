@@ -845,6 +845,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 | `0014_lev_teams_december.sql` | — | — | n.v.t. |
 | `0015_lev_themes_sahar.sql` | — | — | n.v.t. |
 | `0016_intervention_team_scope.sql` | — | — | n.v.t. |
+| `0017_lev_mockup_intervention_titles.sql` | — | — | n.v.t. |
 | `runbooks/c0_wipe_lev_registrations.sql` | — | — | n.v.t. |
 | `9000_seed.sql` | 2026-05-21 | ✅ 2026-05-26 | n.v.t. |
 
@@ -892,5 +893,8 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] `9000_seed.sql` gespiegeld (Sahar themes, Waalre, junction)
 - [x] ADR `0014-intervention-team-scope.md`; `docs/database.md` + types stubs
 - [x] Integration tests voor intervention-team scope (na SQL run op test-DB)
-- [ ] SQL Editor run op staging (handmatig; zie runbook)
-- [ ] Starterregs + C5b user sync scripts (dry-run); live pas na user-OK
+- [x] `0017_lev_mockup_intervention_titles.sql` + starter seed script (dry-run default)
+- [x] C5b sync script `sync-renee-session-users.ts` (geen mail; blockers gedocumenteerd)
+- [x] Go-live plan (store): `docs/plan-go-live-december.md` — wacht op Tijs OK
+- [ ] SQL Editor run op staging (handmatig; zie runbook + go-live plan)
+- [ ] Live starterregs / user APPLY pas na expliciet user-OK
