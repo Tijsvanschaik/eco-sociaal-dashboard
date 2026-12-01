@@ -1,5 +1,11 @@
 # Progress log
 
+## Intake 1 december 2026 — sessie 14 december
+
+Werklijst, open punten en deelnemers: [`docs/client-input/2026-12-lev/README.md`](client-input/2026-12-lev/README.md).
+
+Bron: notulen [Sessie LEV Groep](https://app.notion.com/p/425426f25f848080b3c7e01508c4dafd) plus de mails van Sahar Mokamel en Renée Rutten. De bijlagenmap `cursor context LEV` (pdf’s, logo, huisstijl, grafische elementen, PowerPoint) stond niet in deze werkkopie; kleurcodes, iconen, activiteitennamen en privacyteksten komen daaruit.
+
 ## Fase 0 - Setup
 
 - [x] Next.js scaffold (App Router, TS strict, Tailwind v4, shadcn base, route groups)
