@@ -16,8 +16,18 @@ test.describe("PWA surface", () => {
     expect(manifest.name).toContain("Eco-sociaal");
     expect(manifest.short_name).toBeTruthy();
     expect(manifest.display).toBe("standalone");
-    expect(manifest.start_url).toBe("/");
+    expect(manifest.start_url).toBe("/login");
     expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
+
+    const maskable = manifest.icons.find((icon) => icon.src.includes("maskable"));
+    expect(maskable?.sizes).toBe("512x512");
+
+    const maskableResponse = await request.get(maskable!.src);
+    expect(maskableResponse.ok()).toBeTruthy();
+    const maskableBody = Buffer.from(await maskableResponse.body());
+    // PNG IHDR width/height at bytes 16–23 (big-endian).
+    expect(maskableBody.readUInt32BE(16)).toBe(512);
+    expect(maskableBody.readUInt32BE(20)).toBe(512);
   });
 
   test("login page links the web app manifest", async ({ page }) => {

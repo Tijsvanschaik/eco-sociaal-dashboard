@@ -58,8 +58,10 @@ export function InstallHintBanner() {
     setVisible(mayShow);
   }, []);
 
+  // Capture beforeinstallprompt on mount — Chrome fires it early on the first
+  // eligible load, before the soft banner's visit≥2 threshold.
   useEffect(() => {
-    if (!visible || platform !== "android") return;
+    if (typeof window === "undefined") return;
 
     const onBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
@@ -68,7 +70,7 @@ export function InstallHintBanner() {
 
     window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt);
     return () => window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
-  }, [visible, platform]);
+  }, []);
 
   const dismiss = () => {
     window.localStorage.setItem(INSTALL_HINT_DISMISSED_KEY, "1");

@@ -44,8 +44,8 @@ type LevMarkProps = {
   /** Logo height in px; LEVgroep guidance ~40px for chrome. */
   height?: number;
   /**
-   * `wordmark` = full LEVgroep logo; `mark` = clover/favicon crop for
-   * collapsed sidebar rails.
+   * `wordmark` = full LEVgroep logo; `mark` = clover crop for collapsed
+   * sidebar rails (not the tab/PWA favicon — that is EcoSociaal).
    */
   variant?: "wordmark" | "mark";
   /** Only for above-the-fold chrome (sidebar top). Footer should leave this off. */

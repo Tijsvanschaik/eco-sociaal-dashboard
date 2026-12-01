@@ -6,6 +6,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { clearSerwistRuntimeCaches } from "@/lib/pwa/clear-runtime-caches";
 import { cn } from "@/lib/utils";
 
 import { SidebarLayout, SidebarProvider, useSidebar } from "./sidebar-context";
@@ -291,8 +292,28 @@ function SidebarItemRenderer({
   const iconClassName = compact ? "text-[1.125rem]" : undefined;
 
   if (item.kind === "form") {
+    const isSignOut = item.action === "/auth/signout";
     return (
-      <form action={item.action} method="post" className="block">
+      <form
+        action={item.action}
+        method="post"
+        className="block"
+        onSubmit={
+          isSignOut
+            ? (event) => {
+                // Clear Serwist runtime caches before the session cookie is dropped
+                // so a later user on the same profile cannot hit stale HTML/RSC/API.
+                event.preventDefault();
+                const form = event.currentTarget;
+                void clearSerwistRuntimeCaches()
+                  .catch(() => undefined)
+                  .finally(() => {
+                    form.submit();
+                  });
+              }
+            : undefined
+        }
+      >
         <div className={cn(isCollapsed && "group relative flex justify-center")}>
           <button
             type="submit"
