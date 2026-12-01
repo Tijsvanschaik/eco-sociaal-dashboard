@@ -69,9 +69,7 @@ describe("<ImpactOverviewCard />", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Ecoscore")).toBeInTheDocument();
     expect(screen.getByText("Sociale score")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Zoveel CO₂ hebben we samen bespaard in 2026/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Zoveel CO₂ hebben we samen bespaard in 2026/i)).toBeInTheDocument();
     expect(
       screen.getByText(/Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen/i),
     ).toBeInTheDocument();
