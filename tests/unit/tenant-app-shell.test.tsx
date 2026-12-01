@@ -157,7 +157,7 @@ describe("<TenantAppShell />", () => {
     expect(ctaLinks[0]).toHaveAttribute("href", "/lev-groep/activiteit/nieuw");
   });
 
-  it("displays org initials when no logo is configured", () => {
+  it("shows the LEVgroep wordmark at the sidebar top with user and org name", () => {
     render(
       <TenantAppShell
         org={org}
@@ -170,14 +170,16 @@ describe("<TenantAppShell />", () => {
       </TenantAppShell>,
     );
 
-    expect(screen.getAllByText("LG").length).toBeGreaterThan(0);
+    const logos = screen.getAllByRole("img", { name: "LEVgroep" });
+    expect(logos.length).toBeGreaterThan(0);
+    expect(logos[0]?.getAttribute("src")).toContain("logo-levgroep");
     expect(
       screen.getAllByRole("heading", { name: /medewerker@example.com/i }).length,
     ).toBeGreaterThan(0);
     expect(screen.getAllByText(/LEV Groep/i).length).toBeGreaterThan(0);
   });
 
-  it("displays the org logo when logoUrl is set", () => {
+  it("keeps LEVgroep branding even when an org logoUrl is set", () => {
     render(
       <TenantAppShell
         org={{ ...org, logoUrl: "https://example.com/logo.png" }}
@@ -190,9 +192,9 @@ describe("<TenantAppShell />", () => {
       </TenantAppShell>,
     );
 
-    const logos = screen.getAllByRole("img", { name: /logo van lev groep/i });
+    const logos = screen.getAllByRole("img", { name: "LEVgroep" });
     expect(logos.length).toBeGreaterThan(0);
-    expect(logos[0]).toHaveAttribute("src", "https://example.com/logo.png");
-    expect(screen.queryAllByText("LG")).toHaveLength(0);
+    expect(logos[0]?.getAttribute("src")).toContain("logo-levgroep");
+    expect(screen.queryAllByRole("img", { name: /logo van lev groep/i })).toHaveLength(0);
   });
 });
