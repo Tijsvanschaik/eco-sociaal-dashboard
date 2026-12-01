@@ -866,3 +866,13 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Labels Sahar: “Hoeveel uur…”, “Hoeveel mensen…”, “(Niet verplicht)”, foto-blurb
 - [x] Twee privacy-checkboxes verplicht in UI + `registrationCreateSchema` / create action; niet in DB
 - [x] Unit/component tests + typecheck groen
+
+## Fase — Huisstijl & presentatie (Package A) — 2026-12-01
+
+- [x] LEVgroep tokens (groen primary / paars tertiary) in `app/globals.css`
+- [x] Google Sans via `next/font/local`; ECO SOCIAAL header + LEVgroep footer
+- [x] CFTF-logo uit product-UI; e-mail brand tokens + logo
+- [x] Icon pack wiring (`Icon` prefer SVG, Material fallback); thema-iconen
+- [x] Foto-aspect 4:3 + optionele `photoCredit`; confetti groen/paars
+- [x] Bekende Sahar copy (welkomst-fallback); ADR `0013-lev-huisstijl.md`
+- [ ] Smoke login/dashboard/tv/embed op seed-org (handmatig na deploy)
