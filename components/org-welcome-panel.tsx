@@ -39,8 +39,8 @@ export function OrgWelcomePanel({
 }: OrgWelcomePanelProps) {
   const mission = resolveDashboardMission(description, missionShort);
   const disclaimer = resolveDashboardImpactDisclaimer(impactDisclaimer);
-  const bodyCopyClassName =
-    "text-sm leading-relaxed text-on-primary-container/80 sm:text-[0.95rem]";
+  const missionCopyClassName = "text-base leading-relaxed text-foreground sm:text-[1.05rem]";
+  const disclaimerCopyClassName = "text-base leading-relaxed text-foreground sm:text-lg";
 
   return (
     <section
@@ -71,18 +71,18 @@ export function OrgWelcomePanel({
           </h1>
         </header>
 
-        <ExpandableMarkdown className={bodyCopyClassName} content={mission} maxLines={3} />
+        <ExpandableMarkdown className={missionCopyClassName} content={mission} maxLines={3} />
 
         <div className="rounded-[1.1rem] border border-primary/15 bg-card px-3.5 py-3 sm:px-4">
           <div className="flex items-start gap-2.5">
             <Icon
               name="info"
-              className="mt-0.5 shrink-0 text-base text-muted-foreground"
+              className="mt-0.5 shrink-0 text-lg text-muted-foreground"
               aria-hidden
             />
             <div className="min-w-0 flex-1 space-y-1">
-              <h2 className="text-sm font-bold text-foreground">Over de cijfers</h2>
-              <SafeMarkdown className={bodyCopyClassName} content={disclaimer} />
+              <h2 className="text-base font-bold text-primary">Over de cijfers</h2>
+              <SafeMarkdown className={disclaimerCopyClassName} content={disclaimer} />
             </div>
           </div>
         </div>
