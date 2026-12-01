@@ -255,16 +255,16 @@ export function ImpactIslandStage({
   return (
     <div
       className={cn(
-        "relative flex w-full flex-col overflow-hidden rounded-[2rem]",
+        "relative flex w-full flex-col rounded-[2rem]",
         fillContainer
-          ? "h-full max-h-full min-h-0 max-w-none"
+          ? "h-full max-h-full min-h-0 max-w-none overflow-hidden"
           : stackedHeadline
             ? viewBoxBounds
-              ? "w-full max-w-none"
-              : "min-h-[160px] max-w-none"
+              ? "w-full max-w-none overflow-visible"
+              : "min-h-[160px] max-w-none overflow-visible"
             : viewport === "tv"
-              ? "aspect-[16/10] min-h-[300px]"
-              : "aspect-[4/3] min-h-[260px] max-w-lg",
+              ? "aspect-[16/10] min-h-[300px] overflow-hidden"
+              : "aspect-[4/3] min-h-[260px] max-w-lg overflow-hidden",
         className,
       )}
       style={
@@ -285,10 +285,16 @@ export function ImpactIslandStage({
         </div>
       ) : null}
 
-      <div ref={containerRef} className="min-h-0 w-full flex-1 overflow-hidden">
+      <div
+        ref={containerRef}
+        className={cn(
+          "min-h-0 w-full flex-1",
+          stackedHeadline ? "overflow-visible" : "overflow-hidden",
+        )}
+      >
         <svg
           aria-hidden
-          className="h-full w-full overflow-hidden"
+          className={cn("h-full w-full", stackedHeadline ? "overflow-visible" : "overflow-hidden")}
           preserveAspectRatio={stackedHeadline ? "xMidYMin meet" : "xMidYMid meet"}
           role="presentation"
           viewBox={viewBox}

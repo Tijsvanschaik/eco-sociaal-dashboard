@@ -1,12 +1,9 @@
-import Link from "next/link";
-
 import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
 import {
   RegistrationCard,
   type RegistrationCardData,
 } from "@/components/dashboard/registration-card";
 import { RegistrationsFilters } from "@/components/dashboard/registrations-filters";
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import type { DashboardFeedFilters } from "@/lib/registrations/dashboard-filters";
 import type { TeamOption } from "@/lib/tenant-dashboard-data";
@@ -31,34 +28,29 @@ export function InternalRecentRegistrationsSection({
   showTeamFilter,
   teams,
 }: InternalRecentRegistrationsSectionProps) {
-  return (
-    <DashboardPanel
-      action={
-        <Button asChild size="sm" variant="outline" className="hidden rounded-full sm:inline-flex">
-          <Link href={`/${orgSlug}/activiteiten`}>
-            <Icon name="list" className="text-base" />
-            Alle activiteiten
-          </Link>
-        </Button>
-      }
-      contentClassName="space-y-5"
-      description="Filter op periode of team. Bewerk je eigen activiteiten of alles als beheerder."
-      icon="history"
-      iconTone="primary"
-      title="Recente eco-sociale activiteiten"
-    >
+  const teamFilter =
+    showTeamFilter && teams.length > 0 ? (
       <RegistrationsFilters
         filters={filters}
         orgSlug={orgSlug}
         showTeamFilter={showTeamFilter}
         teams={teams}
       />
+    ) : null;
 
+  return (
+    <DashboardPanel
+      action={teamFilter}
+      contentClassName="space-y-5"
+      icon="history"
+      iconTone="primary"
+      title="Recente eco-sociale activiteiten"
+    >
       {registrations.length === 0 ? (
-        <div className="flex flex-col items-start gap-2 rounded-[1.5rem] bg-card p-6 text-sm text-muted-foreground shadow-[0_20px_40px_rgba(54,50,45,0.04)]">
+        <div className="flex flex-col items-start gap-2 rounded-[1.5rem] border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
           <Icon name="inbox" className="text-2xl text-primary" filled />
           <p>
-            Geen eco-sociale activiteiten voor deze selectie. Pas de filters aan of registreer een
+            Geen eco-sociale activiteiten voor deze selectie. Kies een ander team of registreer een
             nieuwe activiteit.
           </p>
         </div>
@@ -78,15 +70,6 @@ export function InternalRecentRegistrationsSection({
           ))}
         </ul>
       )}
-
-      <div className="sm:hidden">
-        <Button asChild className="w-full rounded-full" variant="outline">
-          <Link href={`/${orgSlug}/activiteiten`}>
-            <Icon name="list" className="text-base" />
-            Alle activiteiten bekijken
-          </Link>
-        </Button>
-      </div>
     </DashboardPanel>
   );
 }

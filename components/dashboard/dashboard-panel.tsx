@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Icon } from "@/components/ui/icon";
+import { panelShellClassName } from "@/lib/ui/panel-shell";
 import { cn } from "@/lib/utils";
 
 type Tone = "primary" | "tertiary" | "neutral";
@@ -17,10 +18,8 @@ export type DashboardPanelProps = {
 };
 
 /**
- * Kaart-schil in dezelfde visuele taal als het impact-overzichtblok:
- * `bg-surface-container-low` (zelfde als sidebar / outer ImpactOverviewCard),
- * `rounded-[2rem]`, zachte shadow, warme icon-badge. Inset-content blijft
- * lichter via geneste `bg-card` waar nodig.
+ * Large content panel: white + thin green border (LEV feel).
+ * Mint/lavender stays on tiles and icon badges, not the outer shell.
  */
 export function DashboardPanel({
   action,
@@ -40,12 +39,7 @@ export function DashboardPanel({
         : "bg-primary-container text-primary";
 
   return (
-    <section
-      className={cn(
-        "rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.06)] sm:p-8",
-        className,
-      )}
-    >
+    <section className={cn(panelShellClassName, className)}>
       <header className="flex items-start gap-3">
         {icon ? (
           <span

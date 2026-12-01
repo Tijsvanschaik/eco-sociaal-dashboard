@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("<RegistrationsFilters />", () => {
-  it("updates the dashboard URL when a period pill is clicked", () => {
+  it("updates the dashboard URL when a team is selected", () => {
     replaceMock.mockClear();
 
     render(
@@ -24,8 +24,24 @@ describe("<RegistrationsFilters />", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "30 dagen" }));
+    expect(screen.queryByRole("button", { name: "30 dagen" })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Team"), { target: { value: "team-1" } });
 
-    expect(replaceMock).toHaveBeenCalledWith("/lev-groep/dashboard?period=30d", { scroll: false });
+    expect(replaceMock).toHaveBeenCalledWith("/lev-groep/dashboard?team=team-1", {
+      scroll: false,
+    });
+  });
+
+  it("renders nothing without a team filter", () => {
+    const { container } = render(
+      <RegistrationsFilters
+        filters={{ period: "all", teamId: null }}
+        orgSlug="lev-groep"
+        showTeamFilter={false}
+        teams={[{ id: "team-1", name: "Team A" }]}
+      />,
+    );
+
+    expect(container).toBeEmptyDOMElement();
   });
 });

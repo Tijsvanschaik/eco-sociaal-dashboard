@@ -1,5 +1,6 @@
-export const sectionShellClassName =
-  "rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-8";
+import { panelShellClassName } from "@/lib/ui/panel-shell";
+
+export const sectionShellClassName = panelShellClassName;
 
 export const sectionTitleClassName = "text-lg font-bold tracking-tight text-foreground";
 export const sectionDescriptionClassName = "text-sm leading-relaxed text-muted-foreground";

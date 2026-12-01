@@ -130,8 +130,8 @@ export function ImpactOverviewCard({
     <section
       aria-labelledby="impact-overview-heading"
       className={cn(
-        "relative overflow-hidden rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-10",
-        fitToContainer && "flex h-full min-h-0 flex-col",
+        "relative overflow-visible rounded-[2rem] border border-primary/15 bg-card p-6 shadow-[0_20px_40px_rgba(54,50,45,0.06)] sm:p-10",
+        fitToContainer && "flex h-full min-h-0 flex-col overflow-hidden",
         className,
       )}
     >
@@ -163,7 +163,6 @@ export function ImpactOverviewCard({
           teamLinkBase={teamLinkBase}
           teams={visibleTeams}
           onToggleShowAll={() => setShowAllTeams((value) => !value)}
-          periodLabel={periodLabel}
           showAll={showAllTeams}
           showRanks={showTeamRanks}
           totalTeamCount={teamBreakdown.length}
@@ -184,7 +183,6 @@ function TeamBreakdownPanel({
   teamLinkBase,
   teams,
   onToggleShowAll,
-  periodLabel,
   showAll,
   showRanks,
   totalTeamCount,
@@ -200,7 +198,6 @@ function TeamBreakdownPanel({
   teamLinkBase?: string;
   teams: TeamBreakdownRow[];
   onToggleShowAll: () => void;
-  periodLabel: string;
   showAll: boolean;
   showRanks: boolean;
   totalTeamCount: number;
@@ -223,9 +220,6 @@ function TeamBreakdownPanel({
         </span>
         <div className="min-w-0">
           <h3 className="text-xl font-extrabold tracking-tight text-foreground">Teams</h3>
-          <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-            Bespaarde CO<sub>2</sub> en sociale punten per team · {periodLabel}
-          </p>
         </div>
       </div>
 

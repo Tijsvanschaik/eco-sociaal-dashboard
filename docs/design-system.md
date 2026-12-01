@@ -55,12 +55,19 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Sidebar top: LEVgroep wordmark; collapsed rail: clover mark
   (`LevFooterMark` → `/brand/logo-levgroep.svg` / `/brand/mark-levgroep.svg`).
 - Public/kiosk footers & mail afzender: LEVgroep wordmark.
-- Welcome band: `primary-container` + ECO SOCIAAL wordmark + witte
-  “Over de cijfers”-strip (`OrgWelcomePanel`).
+- Welcome band: Sahar-accent (`primary-container`) + ECO SOCIAAL wordmark +
+  witte “Over de cijfers”-strip (`OrgWelcomePanel`) — bewust anders dan panelen.
+- Grote panelen (`DashboardPanel`, impact-outer, settings-secties): **wit +
+  dunne groene rand** (`border-primary/15`), niet mint-fill.
+- Sidebar chrome: mint `surface-container-low` OK als contrast.
+- Content-footer: paarse LEV-strip in **main body** (`LevContentFooter`), niet
+  in de sidebar.
 - Favicon / PWA icons: LEV-klavermerk op witte achtergrond.
 - Score cards: Sahar ecoscore (mint) / sociale score (lavender) tegels.
-- Team ranking: aparte gestapelde eco- + social-balken per team.
+- Team ranking: aparte gestapelde eco- + social-balken per team; geen
+  periode-/metric-ondertitel onder sectiekoppen.
 - Activiteitenkaarten: impactpills inline; desktop 4 kolommen; kortere foto (`16/10`).
+- Recente activiteiten: alleen Team-filter (rechtsboven); geen Periode-filter.
 - Spelling in UI-copy: **LEVgroep** (één woord).
 
 ## Componenten

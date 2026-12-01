@@ -551,15 +551,15 @@ export function computeIslandViewBoxBoundsFromTiles(
   const minX = Math.min(...xs) - t.tileWidth;
   const maxX = Math.max(...xs) + t.tileWidth;
   const entityOverhang = computeEntityOverhangAboveSurface(t, entityType);
-  const scaleCushion = t.tileHeight * Math.max(0, t.islandScale - 1) * (tightTop ? 0.75 : 2.5);
+  const scaleCushion = t.tileHeight * Math.max(0, t.islandScale - 1) * (tightTop ? 1.35 : 2.5);
   const topMargin = tightTop
-    ? entityOverhang + scaleCushion + t.tileHeight * 0.1
+    ? entityOverhang + scaleCushion + t.tileHeight * 0.55
     : Math.max(t.tileHeight * 5, entityOverhang + scaleCushion);
   const minY = Math.min(...surfaceYs) - topMargin;
   const maxY = Math.max(...surfaceYs) + t.tileHeight * 1.35;
-  const horizontalPadding = tightTop ? Math.min(padding, 28) : padding;
-  const topPadding = tightTop ? 4 : padding;
-  const bottomPadding = tightTop ? 16 : padding;
+  const horizontalPadding = tightTop ? Math.min(padding, 36) : padding;
+  const topPadding = tightTop ? 28 : padding;
+  const bottomPadding = tightTop ? 20 : padding;
 
   return {
     x: minX - horizontalPadding,
@@ -642,13 +642,13 @@ export function computeSharedIslandViewBoxBounds(
   const minSurfaceY = Math.min(...slideMetrics.map((metric) => metric.minSurfaceY));
   const maxSurfaceY = Math.max(...slideMetrics.map((metric) => metric.maxSurfaceY));
   const maxOverhang = Math.max(...slideMetrics.map((metric) => metric.overhang));
-  const scaleCushion = t.tileHeight * Math.max(0, t.islandScale - 1) * (tightTop ? 0.75 : 2.5);
+  const scaleCushion = t.tileHeight * Math.max(0, t.islandScale - 1) * (tightTop ? 1.35 : 2.5);
   const topMargin = tightTop
-    ? maxOverhang + scaleCushion + t.tileHeight * 0.1
+    ? maxOverhang + scaleCushion + t.tileHeight * 0.55
     : Math.max(t.tileHeight * 5, maxOverhang + scaleCushion);
-  const horizontalPadding = tightTop ? Math.min(padding, 28) : padding;
-  const topPadding = tightTop ? 4 : padding;
-  const bottomPadding = tightTop ? 16 : padding;
+  const horizontalPadding = tightTop ? Math.min(padding, 36) : padding;
+  const topPadding = tightTop ? 28 : padding;
+  const bottomPadding = tightTop ? 20 : padding;
   const minY = minSurfaceY - topMargin;
   const maxY = maxSurfaceY + t.tileHeight * 1.35;
 

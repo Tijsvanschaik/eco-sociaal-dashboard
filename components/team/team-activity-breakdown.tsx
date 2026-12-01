@@ -36,7 +36,10 @@ export type TeamActivityBreakdownProps = {
   segments: TeamBreakdownSegment[];
 };
 
-export function TeamActivityBreakdown({ periodLabel, segments }: TeamActivityBreakdownProps) {
+export function TeamActivityBreakdown({
+  periodLabel: _periodLabel,
+  segments,
+}: TeamActivityBreakdownProps) {
   const hasEco = segments.some((segment) => segment.co2SavedKg > 0);
   const hasSocial = segments.some((segment) => segment.socialScoreTotal > 0);
   const defaultTab: ActivityMetricTab = hasEco ? "eco" : "social";
@@ -55,7 +58,6 @@ export function TeamActivityBreakdown({ periodLabel, segments }: TeamActivityBre
 
   return (
     <DashboardPanel
-      description={`Impact per activiteit · ${periodLabel}`}
       icon="list_alt"
       iconTone="primary"
       title="Registraties per activiteit"
