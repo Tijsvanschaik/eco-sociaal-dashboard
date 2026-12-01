@@ -1,5 +1,5 @@
 import { RegistrationForm } from "@/components/registration-form";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const refresh = vi.fn();
@@ -51,12 +51,28 @@ function getSubmitButton() {
   return submit;
 }
 
+function getContinueButton() {
+  const button = screen.getAllByRole("button", { name: /^verder$/i })[0];
+  if (!button) throw new Error("Continue button not found");
+  return button;
+}
+
 function getEcoQuantityInput() {
-  return screen.getByRole("textbox", { name: "Eco-hoeveelheid" });
+  return screen.getByRole("textbox", { name: "Hoeveel uur heb je besteed?" });
 }
 
 function getSocialQuantityInput() {
-  return screen.getByRole("textbox", { name: "Sociale hoeveelheid" });
+  return screen.getByRole("textbox", { name: "Hoeveel mensen heb je bereikt?" });
+}
+
+function selectActivityAndContinue(name = /fietsen/i) {
+  fireEvent.click(screen.getByRole("button", { name }));
+  fireEvent.click(getContinueButton());
+}
+
+function checkPrivacyBoxes() {
+  fireEvent.click(screen.getByLabelText(/toestemming om eventuele foto/i));
+  fireEvent.click(screen.getByLabelText(/geen herkenbare persoonsgegevens/i));
 }
 
 describe("RegistrationForm", () => {
@@ -66,7 +82,7 @@ describe("RegistrationForm", () => {
     createRegistration.mockResolvedValue({ status: "ok", message: "Registratie opgeslagen." });
   });
 
-  it("keeps submit disabled until the form is valid", async () => {
+  it("starts create mode on step 1 without details fields", () => {
     render(
       <RegistrationForm
         interventions={interventions}
@@ -77,11 +93,35 @@ describe("RegistrationForm", () => {
       />,
     );
 
+    expect(screen.getByText(/stap 1 van 2/i)).toBeInTheDocument();
+    expect(getContinueButton()).toBeDisabled();
+    expect(
+      screen.queryByRole("textbox", { name: "Hoeveel uur heb je besteed?" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps submit disabled until quantities and privacy checks are valid", async () => {
+    render(
+      <RegistrationForm
+        interventions={interventions}
+        orgId="99999999-9999-9999-9999-999999999999"
+        orgSlug="lev-groep"
+        teams={teams}
+        userId="66666666-6666-6666-6666-666666666666"
+      />,
+    );
+
+    selectActivityAndContinue();
+
     const submit = getSubmitButton();
     expect(submit).toBeDisabled();
 
     fireEvent.change(getEcoQuantityInput(), { target: { value: "3" } });
     fireEvent.change(getSocialQuantityInput(), { target: { value: "5" } });
+
+    await waitFor(() => expect(submit).toBeDisabled());
+
+    checkPrivacyBoxes();
 
     await waitFor(() => expect(submit).toBeEnabled());
   });
@@ -96,6 +136,8 @@ describe("RegistrationForm", () => {
         userId="66666666-6666-6666-6666-666666666666"
       />,
     );
+
+    selectActivityAndContinue();
 
     fireEvent.focus(getEcoQuantityInput());
     fireEvent.change(getEcoQuantityInput(), { target: { value: "3" } });
@@ -116,8 +158,10 @@ describe("RegistrationForm", () => {
       />,
     );
 
+    selectActivityAndContinue();
     fireEvent.change(getEcoQuantityInput(), { target: { value: "2.5" } });
     fireEvent.change(getSocialQuantityInput(), { target: { value: "4" } });
+    checkPrivacyBoxes();
     const submit = getSubmitButton();
 
     await waitFor(() => expect(submit).toBeEnabled());
@@ -127,9 +171,13 @@ describe("RegistrationForm", () => {
       expect(createRegistration).toHaveBeenCalledTimes(1);
       expect(refresh).toHaveBeenCalledTimes(1);
     });
+
+    const formData = createRegistration.mock.calls[0]?.[1] as FormData;
+    expect(formData.get("privacyPhotoOk")).toBe("true");
+    expect(formData.get("privacyShareOk")).toBe("true");
   });
 
-  it("filters interventions by category tab", () => {
+  it("filters interventions by theme tab", () => {
     render(
       <RegistrationForm
         interventions={interventions}
@@ -144,6 +192,22 @@ describe("RegistrationForm", () => {
 
     expect(screen.getByRole("button", { name: /energiecoach/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^fietsen$/i })).not.toBeInTheDocument();
+  });
+
+  it("groups activities by theme on step 1", () => {
+    render(
+      <RegistrationForm
+        interventions={interventions}
+        orgId="99999999-9999-9999-9999-999999999999"
+        orgSlug="lev-groep"
+        teams={teams}
+        userId="66666666-6666-6666-6666-666666666666"
+      />,
+    );
+
+    expect(screen.getByText("Filter op thema")).toBeInTheDocument();
+    expect(screen.getAllByText("Energie").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Mobiliteit").length).toBeGreaterThan(0);
   });
 
   it("filters interventions by search query", () => {
@@ -176,6 +240,7 @@ describe("RegistrationForm", () => {
       />,
     );
 
+    selectActivityAndContinue();
     fireEvent.change(getEcoQuantityInput(), { target: { value: "10" } });
     fireEvent.change(getSocialQuantityInput(), { target: { value: "4" } });
 
@@ -186,7 +251,7 @@ describe("RegistrationForm", () => {
     expect(screen.getAllByText("punten").length).toBeGreaterThan(0);
   });
 
-  it("shows success actions after submit", async () => {
+  it("shows success actions after submit and returns to a clean step 1", async () => {
     render(
       <RegistrationForm
         interventions={interventions}
@@ -197,8 +262,10 @@ describe("RegistrationForm", () => {
       />,
     );
 
+    selectActivityAndContinue();
     fireEvent.change(getEcoQuantityInput(), { target: { value: "2" } });
     fireEvent.change(getSocialQuantityInput(), { target: { value: "3" } });
+    checkPrivacyBoxes();
     const submit = getSubmitButton();
 
     await waitFor(() => expect(submit).toBeEnabled());
@@ -209,5 +276,59 @@ describe("RegistrationForm", () => {
       "/lev-groep/dashboard",
     );
     expect(screen.getByRole("button", { name: /nog een registratie/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /nog een registratie/i }));
+    expect(screen.getByText(/stap 1 van 2/i)).toBeInTheDocument();
+    expect(getContinueButton()).toBeDisabled();
+  });
+
+  it("lands edit mode on step 2", () => {
+    const firstIntervention = interventions[0];
+    const firstTeam = teams[0];
+    if (!firstIntervention || !firstTeam) {
+      throw new Error("Missing test fixtures");
+    }
+
+    render(
+      <RegistrationForm
+        interventions={interventions}
+        initialValues={{
+          happenedOn: "2026-04-21",
+          interventionId: firstIntervention.id,
+          note: "",
+          quantity: 2,
+          socialQuantity: 3,
+          teamId: firstTeam.id,
+        }}
+        mode="edit"
+        orgId="99999999-9999-9999-9999-999999999999"
+        orgSlug="lev-groep"
+        registrationId="77777777-7777-7777-7777-777777777777"
+        teams={teams}
+        userId="66666666-6666-6666-6666-666666666666"
+      />,
+    );
+
+    expect(screen.getByText(/stap 2 van 2/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "Hoeveel uur heb je besteed?" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText(/toestemming om eventuele foto/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /wijzig activiteit/i })).toBeInTheDocument();
+  });
+
+  it("shows theme filter chips with visible names", () => {
+    render(
+      <RegistrationForm
+        interventions={interventions}
+        orgId="99999999-9999-9999-9999-999999999999"
+        orgSlug="lev-groep"
+        teams={teams}
+        userId="66666666-6666-6666-6666-666666666666"
+      />,
+    );
+
+    const energieFilter = screen.getByRole("button", { name: /filter op energie/i });
+    expect(within(energieFilter).getByText(/energie \(1\)/i)).toBeInTheDocument();
   });
 });

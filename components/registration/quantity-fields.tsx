@@ -55,7 +55,7 @@ export function QuantityFields({
       title="Hoeveelheden"
     >
       <QuantityInset
-        ariaLabel="Eco-hoeveelheid"
+        ariaLabel="Hoeveel uur heb je besteed?"
         description="Voor de CO₂-berekening van deze activiteit."
         helpContent={getEcoQuantityHelp(selectedIntervention?.ecoUnit)}
         factorHint={
@@ -64,7 +64,7 @@ export function QuantityFields({
             : undefined
         }
         icon="eco"
-        label="Eco-hoeveelheid"
+        label="Hoeveel uur heb je besteed?"
         onBlur={onEcoBlur}
         onChange={onEcoChange}
         tone="tertiary"
@@ -72,7 +72,7 @@ export function QuantityFields({
         value={quantity}
       />
       <QuantityInset
-        ariaLabel="Sociale hoeveelheid"
+        ariaLabel="Hoeveel mensen heb je bereikt?"
         description="Voor de sociale score (kan afwijken van eco)."
         helpContent={getSocialQuantityHelp(selectedIntervention?.ecoUnit)}
         factorHint={
@@ -81,7 +81,7 @@ export function QuantityFields({
             : undefined
         }
         icon="favorite"
-        label="Sociale hoeveelheid"
+        label="Hoeveel mensen heb je bereikt?"
         onBlur={onSocialBlur}
         onChange={onSocialChange}
         tone="primary"

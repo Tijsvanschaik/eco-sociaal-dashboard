@@ -855,3 +855,14 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Scatter hero (`TreeScene`/`PeopleScene`/`WaterScene`) vervangen; water-slide uit carrousel
 - [x] Sandbox `/dev/impact-landscape` deelt carrousel-component met productie
 - [x] ADR `0012-island-impact-metaphor.md`
+
+## Fase — December 2026 pakket B (registratieflow)
+
+- [x] Create-flow twee stappen op `/[orgSlug]/activiteit/nieuw` (stap 1 activiteit, stap 2 details)
+- [x] Edit landt op stap 2; activiteit wijzigbaar via “Wijzig activiteit” / “Terug”
+- [x] Stap-state alleen in React (geen `?step=` URL)
+- [x] Filterchips: icoon + themanaam; activiteiten gegroepeerd per thema
+- [x] Selected activiteit/team: primary + checkmark
+- [x] Labels Sahar: “Hoeveel uur…”, “Hoeveel mensen…”, “(Niet verplicht)”, foto-blurb
+- [x] Twee privacy-checkboxes verplicht in UI + `registrationCreateSchema` / create action; niet in DB
+- [x] Unit/component tests + typecheck groen

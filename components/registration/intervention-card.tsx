@@ -27,21 +27,32 @@ export function InterventionCard({
         "group relative flex h-full w-full flex-col items-center justify-between gap-2 rounded-[1.25rem] border-2 bg-card p-3 text-center shadow-[0_12px_30px_rgba(54,50,45,0.04)] transition-all",
         "max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-2.5 max-sm:rounded-xl max-sm:p-2.5 max-sm:text-left sm:min-h-[7.5rem]",
         selected
-          ? "shadow-[0_12px_30px_rgba(54,50,45,0.12)]"
+          ? "border-primary bg-primary/10 shadow-[0_12px_30px_rgba(54,50,45,0.12)]"
           : "border-transparent hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(54,50,45,0.08)]",
       )}
-      style={{
-        borderColor: selected ? color : undefined,
-        backgroundColor: selected ? `${color}1a` : undefined,
-      }}
     >
+      {selected ? (
+        <span
+          aria-hidden
+          className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm"
+        >
+          <Icon name="check" className="text-sm" filled />
+        </span>
+      ) : null}
       <span
         aria-hidden
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.75rem] text-foreground transition-transform group-hover:scale-105 sm:h-11 sm:w-11 sm:rounded-[0.9rem]"
-        style={{
-          backgroundColor: selected ? color : `${color}22`,
-          color: selected ? "#fff" : color,
-        }}
+        className={cn(
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.75rem] transition-transform group-hover:scale-105 sm:h-11 sm:w-11 sm:rounded-[0.9rem]",
+          selected ? "bg-primary text-primary-foreground" : "text-foreground",
+        )}
+        style={
+          selected
+            ? undefined
+            : {
+                backgroundColor: `${color}22`,
+                color,
+              }
+        }
       >
         <Icon name={icon} filled className="text-xl sm:text-2xl" />
       </span>

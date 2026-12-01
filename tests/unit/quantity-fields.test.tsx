@@ -18,7 +18,7 @@ describe("<QuantityFields />", () => {
       />,
     );
 
-    const ecoInput = screen.getByRole("textbox", { name: "Eco-hoeveelheid" });
+    const ecoInput = screen.getByRole("textbox", { name: "Hoeveel uur heb je besteed?" });
 
     fireEvent.focus(ecoInput);
     fireEvent.change(ecoInput, { target: { value: "0." } });
