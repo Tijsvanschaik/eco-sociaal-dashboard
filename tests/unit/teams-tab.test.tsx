@@ -62,7 +62,9 @@ describe("<TeamsTab />", () => {
       />,
     );
 
-    const [editButton] = screen.getAllByRole("button", { name: /teamnaam bewerken: lev helmond/i });
+    const [editButton] = screen.getAllByRole("button", {
+      name: /teamnaam bewerken: levgroep helmond/i,
+    });
     if (!editButton) throw new Error("Expected team edit button");
     fireEvent.click(editButton);
 

@@ -158,7 +158,7 @@ describe("<ImpactOverviewCard />", () => {
       />,
     );
 
-    const link = screen.getByRole("link", { name: /lev helmond/i });
+    const link = screen.getByRole("link", { name: /levgroep helmond/i });
     expect(link).toHaveAttribute("href", "/lev-groep/teams/team-a");
   });
 });

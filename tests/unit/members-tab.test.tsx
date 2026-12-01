@@ -69,7 +69,9 @@ describe("<MembersTab />", () => {
 
     expect(screen.getAllByRole("combobox", { name: /rol bewerken/i }).length).toBeGreaterThan(0);
 
-    const [teamButton] = screen.getAllByRole("button", { name: /team bewerken: lev helmond/i });
+    const [teamButton] = screen.getAllByRole("button", {
+      name: /team bewerken: levgroep helmond/i,
+    });
     if (!teamButton) throw new Error("Expected team edit button");
     fireEvent.click(teamButton);
 
