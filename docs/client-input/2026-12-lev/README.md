@@ -92,7 +92,7 @@ Avatars op het eiland: donkergroen van Duurzaam leven, informele mix. Geen apart
 
 ## Accounts voor 14 december
 
-Voorlopige lijst: [deelnemers-14-december.md](deelnemers-14-december.md). Iedereen logt in via QR en zet de tool als webapp op het homescreen. Er kunnen nog mensen uit Deurne en Waalre bijkomen. E-mailadressen van Sahar en Renée staan niet in Renées lijst.
+Voorlopige lijst: [deelnemers-14-december.md](deelnemers-14-december.md). Iedereen logt in via QR en zet de tool als webapp op het homescreen. Er kunnen nog mensen uit Deurne en Waalre bijkomen. De adressen blijven in de mail van Renée; deze repo is publiek.
 
 Accounts aanmaken wacht tot de lijst stabiel is en de teamnamen voor Oirschot en centraal bekend zijn.
 
