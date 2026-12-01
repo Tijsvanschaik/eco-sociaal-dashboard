@@ -1,5 +1,5 @@
 /**
- * Hand-maintained to match live schema after `0018_category_default_photos.sql` (2026-12-01).
+ * Hand-maintained to match live schema after `0019_category_default_photos.sql` (2026-12-01).
  * Regenerate from Supabase dashboard when possible; diff against this file after runs.
  */
 export type Json =

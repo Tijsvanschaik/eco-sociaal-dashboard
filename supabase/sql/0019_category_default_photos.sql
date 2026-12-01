@@ -1,5 +1,5 @@
 -- =============================================================================
--- 0018_category_default_photos.sql
+-- 0019_category_default_photos.sql
 -- Eco-sociaal Dashboard — category default photo fallback (ESD-17)
 --
 -- Datum:          2026-12-01
@@ -143,5 +143,5 @@ grant execute on function public.app_is_superadmin() to authenticated;
 
 
 -- =============================================================================
--- Einde 0018_category_default_photos.sql
+-- Einde 0019_category_default_photos.sql
 -- =============================================================================
