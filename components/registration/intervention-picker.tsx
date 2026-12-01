@@ -10,19 +10,13 @@ import { sectionLabelClassName } from "@/components/settings/settings-styles";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { iconForCategory } from "@/lib/category-icons";
+import { groupInterventionsByCategory } from "@/lib/registration/group-interventions-by-category";
 import {
   deriveCategoriesFromInterventions,
   filterInterventions,
 } from "@/lib/registration/intervention-filters";
 import type { InterventionOption } from "@/lib/tenant-dashboard-data";
 import { cn } from "@/lib/utils";
-
-const categoryIconClassName =
-  "inline-flex shrink-0 items-center justify-center rounded-sm text-white shadow-sm";
-
-function categoryIconSizeClassName(size: "sm" | "md" = "md") {
-  return size === "sm" ? "h-8 w-8" : "h-9 w-9";
-}
 
 type InterventionPickerProps = {
   interventions: InterventionOption[];
@@ -49,10 +43,17 @@ export function InterventionPicker({
       filterInterventions(interventions, {
         categoryId: categoryFilter,
         searchQuery,
-        alwaysIncludeId: selectedId,
+        alwaysIncludeId: selectedId || null,
       }),
     [categoryFilter, interventions, searchQuery, selectedId],
   );
+
+  const groupedInterventions = useMemo(
+    () => groupInterventionsByCategory(filteredInterventions),
+    [filteredInterventions],
+  );
+
+  const showGroupHeaders = categoryFilter === null && groupedInterventions.length > 1;
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-scroll selected card when filters change
   useEffect(() => {
@@ -79,7 +80,7 @@ export function InterventionPicker({
           aria-label="Zoek activiteit"
           className="h-11 rounded-[1rem] border border-border/60 bg-card pl-11 shadow-sm focus-visible:ring-2 focus-visible:ring-primary/30"
           onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="Zoek op activiteit of categorie…"
+          placeholder="Zoek op activiteit of thema…"
           type="search"
           value={searchQuery}
         />
@@ -87,14 +88,14 @@ export function InterventionPicker({
 
       {categories.length > 0 ? (
         <div className="space-y-2.5">
-          <p className={sectionLabelClassName}>Filter op categorie</p>
+          <p className={sectionLabelClassName}>Filter op thema</p>
           <div className="flex flex-wrap items-center gap-2">
             <CategoryFilterButton
               active={categoryFilter === null}
               ariaLabel="Alle activiteiten"
               icon="apps"
+              label={`Alle (${interventions.length})`}
               onClick={() => setCategoryFilter(null)}
-              title={`Alle (${interventions.length})`}
             />
             {categories.map((category) => {
               const count = interventions.filter(
@@ -106,12 +107,11 @@ export function InterventionPicker({
                   key={category.id}
                   active={categoryFilter === category.id}
                   ariaLabel={`Filter op ${category.name}`}
-                  color={category.color}
                   icon={iconForCategory(category.name)}
+                  label={`${category.name} (${count})`}
                   onClick={() =>
                     setCategoryFilter((current) => (current === category.id ? null : category.id))
                   }
-                  title={`${category.name} (${count})`}
                 />
               );
             })}
@@ -125,18 +125,25 @@ export function InterventionPicker({
           message="Geen activiteiten gevonden. Pas je zoekterm of filter aan."
         />
       ) : (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
-          {filteredInterventions.map((intervention) => (
-            <li key={intervention.id}>
-              <InterventionCard
-                cardRef={intervention.id === selectedId ? selectedCardRef : undefined}
-                intervention={intervention}
-                onSelect={() => onSelect(intervention.id)}
-                selected={selectedId === intervention.id}
-              />
-            </li>
+        <div className="space-y-5">
+          {groupedInterventions.map((group) => (
+            <div key={group.categoryId} className="space-y-2.5">
+              {showGroupHeaders ? <SectionLabel>{group.categoryName}</SectionLabel> : null}
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
+                {group.items.map((intervention) => (
+                  <li key={intervention.id}>
+                    <InterventionCard
+                      cardRef={intervention.id === selectedId ? selectedCardRef : undefined}
+                      intervention={intervention}
+                      onSelect={() => onSelect(intervention.id)}
+                      selected={selectedId === intervention.id}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
 
       {hasActiveFilter && filteredInterventions.length > 0 ? (
@@ -154,44 +161,32 @@ export function InterventionPicker({
 function CategoryFilterButton({
   active,
   ariaLabel,
-  color,
   icon,
+  label,
   onClick,
-  title,
 }: {
   active: boolean;
   ariaLabel: string;
-  color?: string;
   icon: string;
+  label: string;
   onClick: () => void;
-  title: string;
 }) {
-  const isColored = Boolean(color);
-
   return (
     <button
       type="button"
       aria-label={ariaLabel}
       aria-pressed={active}
       onClick={onClick}
-      title={title}
       className={cn(
-        categoryIconClassName,
-        categoryIconSizeClassName("sm"),
-        "transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-        isColored ? "border border-black/5" : "border border-border/50 bg-card text-primary",
-        active && "ring-2 ring-primary ring-offset-2 ring-offset-surface-container-low",
-        !active && isColored && "hover:brightness-95",
-        !active && !isColored && "hover:border-primary/30",
+        "inline-flex min-h-10 items-center gap-2 rounded-[1rem] border px-3.5 text-sm font-semibold transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        active
+          ? "border-primary bg-primary text-primary-foreground shadow-sm"
+          : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
       )}
-      style={isColored ? { backgroundColor: color } : undefined}
     >
-      <Icon
-        name={icon}
-        className={cn("text-base", isColored ? "text-white" : undefined)}
-        filled={active}
-      />
-      <span className="sr-only">{title}</span>
+      <Icon name={icon} className="text-base" filled={active} />
+      <span>{label}</span>
     </button>
   );
 }

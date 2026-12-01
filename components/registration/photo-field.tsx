@@ -21,10 +21,10 @@ export function PhotoField({ onChange, onRemove, state }: PhotoFieldProps) {
   return (
     <div className="space-y-2">
       <SectionLabel>
-        Foto <span className="font-normal text-muted-foreground">(optioneel)</span>
+        Foto <span className="font-normal text-muted-foreground">(Niet verplicht)</span>
       </SectionLabel>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Laat de community zien wat je hebt bereikt.
+        Laat zien wat jullie hebben gedaan
       </p>
       <input
         ref={inputRef}

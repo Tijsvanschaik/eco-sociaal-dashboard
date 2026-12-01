@@ -11,19 +11,27 @@ import { updateRegistration } from "@/app/(app)/[orgSlug]/activiteiten/actions";
 import { ImpactPreview } from "@/components/registration/impact-preview";
 import { InterventionPicker } from "@/components/registration/intervention-picker";
 import { PhotoField } from "@/components/registration/photo-field";
+import { PrivacyConsentFields } from "@/components/registration/privacy-consent-fields";
 import { QuantityFields } from "@/components/registration/quantity-fields";
 import { RegistrationDetailsFields } from "@/components/registration/registration-details-fields";
+import { SectionLabel } from "@/components/registration/registration-section";
 import type { FormUiState, PhotoState } from "@/components/registration/types";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
+import { iconForCategory } from "@/lib/category-icons";
 import { fireActivityConfetti } from "@/lib/celebration/confetti";
 import {
   deleteRegistrationPhoto,
   uploadRegistrationPhoto,
   validatePhotoFile,
 } from "@/lib/registrations/photo-upload";
-import { type RegistrationInput, registrationSchema } from "@/lib/registrations/schema";
+import {
+  type RegistrationCreateInput,
+  type RegistrationInput,
+  registrationCreateSchema,
+  registrationSchema,
+} from "@/lib/registrations/schema";
 import { createClient } from "@/lib/supabase/client";
 import type { InterventionOption, TeamOption } from "@/lib/tenant-dashboard-data";
 import { cn } from "@/lib/utils";
@@ -31,6 +39,13 @@ import { cn } from "@/lib/utils";
 function todayAsInputValue(): string {
   return new Date().toISOString().slice(0, 10);
 }
+
+type RegistrationStep = 1 | 2;
+
+type RegistrationFormValues = RegistrationInput & {
+  privacyPhotoOk?: boolean;
+  privacyShareOk?: boolean;
+};
 
 type RegistrationFormProps = {
   interventions: InterventionOption[];
@@ -60,6 +75,8 @@ export function RegistrationForm({
   const initialPhotoPathRef = useRef<string | null>(initialValues?.photoPath ?? null);
   const [state, setState] = useState<FormUiState>({ status: "idle" });
   const [isPending, startTransition] = useTransition();
+  const isEdit = mode === "edit";
+  const [step, setStep] = useState<RegistrationStep>(isEdit ? 2 : 1);
   const [photo, setPhoto] = useState<PhotoState>(() => {
     if (mode === "edit" && initialValues?.photoPath && initialPhotoUrl) {
       return {
@@ -77,22 +94,31 @@ export function RegistrationForm({
     return supabaseRef.current;
   }
 
-  const defaultValues = useMemo<RegistrationInput>(
+  const defaultValues = useMemo<RegistrationFormValues>(
     () =>
-      initialValues ?? {
-        happenedOn: todayAsInputValue(),
-        interventionId: interventions[0]?.id ?? "",
-        note: "",
-        photoPath: undefined,
-        quantity: 0,
-        socialQuantity: 0,
-        teamId: teams[0]?.id ?? "",
-      },
-    [initialValues, interventions, teams],
+      initialValues
+        ? {
+            ...initialValues,
+            privacyPhotoOk: false,
+            privacyShareOk: false,
+          }
+        : {
+            happenedOn: todayAsInputValue(),
+            // Create starts without a preselected activity so step 1 is meaningful.
+            interventionId: "",
+            note: "",
+            photoPath: undefined,
+            privacyPhotoOk: false,
+            privacyShareOk: false,
+            quantity: 0,
+            socialQuantity: 0,
+            teamId: teams[0]?.id ?? "",
+          },
+    [initialValues, teams],
   );
 
-  const form = useForm<RegistrationInput>({
-    resolver: zodResolver(registrationSchema),
+  const form = useForm<RegistrationFormValues>({
+    resolver: zodResolver(isEdit ? registrationSchema : registrationCreateSchema),
     defaultValues,
     mode: "onChange",
   });
@@ -100,13 +126,17 @@ export function RegistrationForm({
   const selectedInterventionId = form.watch("interventionId");
   const quantity = form.watch("quantity");
   const socialQuantity = form.watch("socialQuantity");
+  const privacyPhotoOk = form.watch("privacyPhotoOk") ?? false;
+  const privacyShareOk = form.watch("privacyShareOk") ?? false;
   const selectedIntervention = interventions.find(
     (intervention) => intervention.id === selectedInterventionId,
   );
   const selectedTeamId = form.watch("teamId");
+  const hasValidIntervention =
+    registrationSchema.shape.interventionId.safeParse(selectedInterventionId).success;
   const canSubmit = teams.length > 0 && interventions.length > 0 && photo.status !== "uploading";
   const submitDisabled = isPending || !form.formState.isValid || !canSubmit;
-  const isEdit = mode === "edit";
+  const showDetailsStep = step === 2;
 
   useEffect(() => {
     const current =
@@ -167,12 +197,35 @@ export function RegistrationForm({
 
   function handleRegisterAnother() {
     setState({ status: "idle" });
-    form.reset(defaultValues);
+    form.reset({
+      ...defaultValues,
+      interventionId: "",
+      privacyPhotoOk: false,
+      privacyShareOk: false,
+      quantity: 0,
+      socialQuantity: 0,
+      note: "",
+      photoPath: undefined,
+      happenedOn: todayAsInputValue(),
+      teamId: teams[0]?.id ?? "",
+    });
     setPhoto({ status: "idle" });
+    setStep(1);
     formTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
   }
 
-  function onSubmit(values: RegistrationInput) {
+  function goToStep2() {
+    if (!hasValidIntervention) return;
+    setStep(2);
+    formTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }
+
+  function goToStep1() {
+    setStep(1);
+    formTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }
+
+  function onSubmit(values: RegistrationFormValues) {
     startTransition(async () => {
       const formData = new FormData();
       formData.set("teamId", values.teamId);
@@ -198,19 +251,28 @@ export function RegistrationForm({
         return;
       }
 
+      const createValues = values as RegistrationCreateInput;
+      formData.set("privacyPhotoOk", createValues.privacyPhotoOk ? "true" : "false");
+      formData.set("privacyShareOk", createValues.privacyShareOk ? "true" : "false");
+
       const result = await createRegistration(orgSlug, formData);
       if (result.status === "ok") {
         void fireActivityConfetti();
         setState({ status: "success", message: result.message });
         form.reset({
-          ...values,
+          ...defaultValues,
           happenedOn: todayAsInputValue(),
+          interventionId: "",
           note: "",
           photoPath: undefined,
+          privacyPhotoOk: false,
+          privacyShareOk: false,
           quantity: 0,
           socialQuantity: 0,
+          teamId: teams[0]?.id ?? "",
         });
         setPhoto({ status: "idle" });
+        setStep(1);
         router.refresh();
         formTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
         return;
@@ -224,100 +286,150 @@ export function RegistrationForm({
     <div ref={formTopRef}>
       <Form {...form}>
         <form className="space-y-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-muted-foreground">
+              Stap {step} van 2{isEdit ? " · bewerken" : null}
+            </p>
+            {showDetailsStep && selectedIntervention ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="min-h-10 rounded-full border-border/70 bg-card px-4"
+                onClick={goToStep1}
+              >
+                <Icon name="swap_horiz" className="text-base" />
+                Wijzig activiteit
+              </Button>
+            ) : null}
+          </div>
+
           <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
             <div className="space-y-8">
-              <FormField
-                control={form.control}
-                name="interventionId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <InterventionPicker
-                        interventions={interventions}
-                        onSelect={field.onChange}
-                        selectedId={field.value}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="space-y-3">
+              {step === 1 ? (
                 <FormField
                   control={form.control}
-                  name="quantity"
-                  render={({ field: ecoField }) => (
-                    <FormField
-                      control={form.control}
-                      name="socialQuantity"
-                      render={({ field: socialField }) => (
-                        <>
-                          <QuantityFields
-                            onEcoBlur={ecoField.onBlur}
-                            onEcoChange={ecoField.onChange}
-                            onSocialBlur={socialField.onBlur}
-                            onSocialChange={socialField.onChange}
-                            quantity={ecoField.value}
-                            selectedIntervention={selectedIntervention}
-                            socialQuantity={socialField.value}
-                          />
-                          <FormMessage>{form.formState.errors.quantity?.message}</FormMessage>
-                          <FormMessage>{form.formState.errors.socialQuantity?.message}</FormMessage>
-                        </>
-                      )}
-                    />
+                  name="interventionId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <InterventionPicker
+                          interventions={interventions}
+                          onSelect={field.onChange}
+                          selectedId={field.value}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
                   )}
                 />
-              </div>
+              ) : null}
 
-              <ImpactPreview
-                className="xl:hidden"
-                intervention={selectedIntervention}
-                quantity={quantity}
-                socialQuantity={socialQuantity}
-                variant="inline"
-              />
+              {showDetailsStep ? (
+                <>
+                  {selectedIntervention ? (
+                    <SelectedActivitySummary intervention={selectedIntervention} />
+                  ) : null}
 
-              <FormField
-                control={form.control}
-                name="happenedOn"
-                render={({ field: dateField }) => (
+                  <div className="space-y-3">
+                    <FormField
+                      control={form.control}
+                      name="quantity"
+                      render={({ field: ecoField }) => (
+                        <FormField
+                          control={form.control}
+                          name="socialQuantity"
+                          render={({ field: socialField }) => (
+                            <>
+                              <QuantityFields
+                                onEcoBlur={ecoField.onBlur}
+                                onEcoChange={ecoField.onChange}
+                                onSocialBlur={socialField.onBlur}
+                                onSocialChange={socialField.onChange}
+                                quantity={ecoField.value}
+                                selectedIntervention={selectedIntervention}
+                                socialQuantity={socialField.value}
+                              />
+                              <FormMessage>{form.formState.errors.quantity?.message}</FormMessage>
+                              <FormMessage>
+                                {form.formState.errors.socialQuantity?.message}
+                              </FormMessage>
+                            </>
+                          )}
+                        />
+                      )}
+                    />
+                  </div>
+
+                  <ImpactPreview
+                    className="xl:hidden"
+                    intervention={selectedIntervention}
+                    quantity={quantity}
+                    socialQuantity={socialQuantity}
+                    variant="inline"
+                  />
+
                   <FormField
                     control={form.control}
-                    name="note"
-                    render={({ field: noteField }) => (
-                      <div className="space-y-3">
-                        <RegistrationDetailsFields
-                          happenedOn={dateField.value}
-                          note={noteField.value}
-                          onDateBlur={dateField.onBlur}
-                          onDateChange={dateField.onChange}
-                          onNoteBlur={noteField.onBlur}
-                          onNoteChange={noteField.onChange}
-                          onTeamSelect={(teamId) =>
-                            form.setValue("teamId", teamId, {
-                              shouldDirty: true,
-                              shouldValidate: true,
-                            })
-                          }
-                          photoField={
-                            <PhotoField
-                              onChange={handlePhotoChange}
-                              onRemove={handleRemovePhoto}
-                              state={photo}
+                    name="happenedOn"
+                    render={({ field: dateField }) => (
+                      <FormField
+                        control={form.control}
+                        name="note"
+                        render={({ field: noteField }) => (
+                          <div className="space-y-3">
+                            <RegistrationDetailsFields
+                              happenedOn={dateField.value}
+                              note={noteField.value}
+                              onDateBlur={dateField.onBlur}
+                              onDateChange={dateField.onChange}
+                              onNoteBlur={noteField.onBlur}
+                              onNoteChange={noteField.onChange}
+                              onTeamSelect={(teamId) =>
+                                form.setValue("teamId", teamId, {
+                                  shouldDirty: true,
+                                  shouldValidate: true,
+                                })
+                              }
+                              photoField={
+                                <PhotoField
+                                  onChange={handlePhotoChange}
+                                  onRemove={handleRemovePhoto}
+                                  state={photo}
+                                />
+                              }
+                              selectedTeamId={selectedTeamId}
+                              teams={teams}
                             />
-                          }
-                          selectedTeamId={selectedTeamId}
-                          teams={teams}
-                        />
-                        <FormMessage>{form.formState.errors.happenedOn?.message}</FormMessage>
-                        <FormMessage>{form.formState.errors.note?.message}</FormMessage>
-                      </div>
+                            <FormMessage>{form.formState.errors.happenedOn?.message}</FormMessage>
+                            <FormMessage>{form.formState.errors.note?.message}</FormMessage>
+                          </div>
+                        )}
+                      />
                     )}
                   />
-                )}
-              />
+
+                  {!isEdit ? (
+                    <PrivacyConsentFields
+                      onPrivacyPhotoChange={(checked) =>
+                        form.setValue("privacyPhotoOk", checked, {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                      onPrivacyShareChange={(checked) =>
+                        form.setValue("privacyShareOk", checked, {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                      photoError={form.formState.errors.privacyPhotoOk?.message}
+                      privacyPhotoOk={privacyPhotoOk}
+                      privacyShareOk={privacyShareOk}
+                      shareError={form.formState.errors.privacyShareOk?.message}
+                    />
+                  ) : null}
+                </>
+              ) : null}
 
               {teams.length <= 1 ? (
                 <input type="hidden" {...form.register("teamId")} value={selectedTeamId} />
@@ -342,49 +454,123 @@ export function RegistrationForm({
               ) : null}
             </div>
 
-            <ImpactPreview
-              className="hidden xl:block"
-              intervention={selectedIntervention}
-              quantity={quantity}
-              socialQuantity={socialQuantity}
-              variant="sidebar"
-            />
+            {showDetailsStep ? (
+              <ImpactPreview
+                className="hidden xl:block"
+                intervention={selectedIntervention}
+                quantity={quantity}
+                socialQuantity={socialQuantity}
+                variant="sidebar"
+              />
+            ) : null}
           </div>
 
-          <div className="hidden justify-center gap-3 pt-2 md:flex">
-            {isEdit ? (
-              <Button
-                asChild
-                type="button"
-                variant="outline"
-                className="min-h-12 rounded-full border-border/70 bg-card px-6"
-              >
-                <Link href={`/${orgSlug}/activiteiten`}>Annuleren</Link>
-              </Button>
-            ) : null}
-            <SubmitButton disabled={submitDisabled} isEdit={isEdit} isPending={isPending} />
-          </div>
+          {step === 1 ? (
+            <>
+              <div className="hidden justify-center gap-3 pt-2 md:flex">
+                <Button
+                  type="button"
+                  variant="brand"
+                  size="lg"
+                  className="min-h-12 w-full max-w-sm gap-2 rounded-full text-base font-bold"
+                  disabled={!hasValidIntervention}
+                  onClick={goToStep2}
+                >
+                  Verder
+                  <Icon name="arrow_forward" className="text-lg" />
+                </Button>
+              </div>
+              <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
+                <Button
+                  type="button"
+                  variant="brand"
+                  size="lg"
+                  className="pointer-events-auto min-h-12 w-full max-w-sm gap-2 rounded-full text-base font-bold"
+                  disabled={!hasValidIntervention}
+                  onClick={goToStep2}
+                >
+                  Verder
+                  <Icon name="arrow_forward" className="text-lg" />
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="hidden justify-center gap-3 pt-2 md:flex">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="min-h-12 rounded-full border-border/70 bg-card px-6"
+                  onClick={goToStep1}
+                >
+                  Terug
+                </Button>
+                {isEdit ? (
+                  <Button
+                    asChild
+                    type="button"
+                    variant="outline"
+                    className="min-h-12 rounded-full border-border/70 bg-card px-6"
+                  >
+                    <Link href={`/${orgSlug}/activiteiten`}>Annuleren</Link>
+                  </Button>
+                ) : null}
+                <SubmitButton disabled={submitDisabled} isEdit={isEdit} isPending={isPending} />
+              </div>
 
-          <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
-            {isEdit ? (
-              <Button
-                asChild
-                type="button"
-                variant="outline"
-                className="pointer-events-auto min-h-12 rounded-full border-border/70 bg-card px-5"
-              >
-                <Link href={`/${orgSlug}/activiteiten`}>Annuleren</Link>
-              </Button>
-            ) : null}
-            <SubmitButton
-              className="pointer-events-auto max-w-sm flex-1"
-              disabled={submitDisabled}
-              isEdit={isEdit}
-              isPending={isPending}
-            />
-          </div>
+              <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="pointer-events-auto min-h-12 rounded-full border-border/70 bg-card px-5"
+                  onClick={goToStep1}
+                >
+                  Terug
+                </Button>
+                {isEdit ? (
+                  <Button
+                    asChild
+                    type="button"
+                    variant="outline"
+                    className="pointer-events-auto min-h-12 rounded-full border-border/70 bg-card px-5"
+                  >
+                    <Link href={`/${orgSlug}/activiteiten`}>Annuleren</Link>
+                  </Button>
+                ) : null}
+                <SubmitButton
+                  className="pointer-events-auto max-w-sm flex-1"
+                  disabled={submitDisabled}
+                  isEdit={isEdit}
+                  isPending={isPending}
+                />
+              </div>
+            </>
+          )}
         </form>
       </Form>
+    </div>
+  );
+}
+
+function SelectedActivitySummary({ intervention }: { intervention: InterventionOption }) {
+  const icon = iconForCategory(intervention.categoryName);
+
+  return (
+    <div className="flex items-center gap-3 rounded-[1.25rem] border-2 border-primary bg-primary/10 px-4 py-3 shadow-sm">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.875rem] bg-primary text-primary-foreground">
+        <Icon name={icon} filled className="text-xl" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <SectionLabel>Gekozen activiteit</SectionLabel>
+        <p className="truncate text-sm font-extrabold text-foreground">{intervention.name}</p>
+        <p className="text-xs font-semibold text-muted-foreground">{intervention.categoryName}</p>
+      </div>
+      <span
+        aria-hidden
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+      >
+        <Icon name="check" className="text-sm" filled />
+      </span>
     </div>
   );
 }

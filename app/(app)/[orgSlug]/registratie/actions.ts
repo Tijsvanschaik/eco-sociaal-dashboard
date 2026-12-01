@@ -3,7 +3,7 @@
 import { calculateCo2, calculateSocialScore } from "@/lib/impact";
 import { getOrgContextBySlug } from "@/lib/organizations";
 import { cleanupStoragePhoto } from "@/lib/registrations/photo-upload";
-import { registrationInputFromFormData } from "@/lib/registrations/schema";
+import { registrationCreateFromFormData } from "@/lib/registrations/schema";
 import { revalidateOrgPaths } from "@/lib/revalidate-org-paths";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
@@ -22,7 +22,8 @@ export async function createRegistration(
 ): Promise<CreateRegistrationResult> {
   try {
     const { orgSlug } = paramsSchema.parse({ orgSlug: orgSlugInput });
-    const input = registrationInputFromFormData(formData);
+    // Privacy flags are validated here and intentionally not inserted below.
+    const input = registrationCreateFromFormData(formData);
     const supabase = await createClient();
     const context = await getOrgContextBySlug(supabase, orgSlug);
 

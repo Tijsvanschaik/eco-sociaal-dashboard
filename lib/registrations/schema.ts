@@ -39,14 +39,37 @@ export const registrationSchema = z.object({
 
 export type RegistrationInput = z.infer<typeof registrationSchema>;
 
+/**
+ * Privacy checkboxes are required on create only. They gate submit in UI +
+ * server action and are intentionally NOT persisted to the database.
+ *
+ * Temporary Dutch placeholder copy lives in `privacy-consent-fields.tsx`
+ * until the instructie-PDF arrives.
+ */
+const privacyChecked = z.preprocess(
+  (value) => value === true || value === "on" || value === "true",
+  z.literal(true, {
+    errorMap: () => ({ message: "Bevestig beide privacyverklaringen." }),
+  }),
+);
+
+export const registrationPrivacySchema = z.object({
+  privacyPhotoOk: privacyChecked,
+  privacyShareOk: privacyChecked,
+});
+
+export const registrationCreateSchema = registrationSchema.and(registrationPrivacySchema);
+
+export type RegistrationCreateInput = z.infer<typeof registrationCreateSchema>;
+
 export const registrationUpdateSchema = registrationSchema.extend({
   registrationId: z.string().uuid("Ongeldige registratie."),
 });
 
 export type RegistrationUpdateInput = z.infer<typeof registrationUpdateSchema>;
 
-export function registrationInputFromFormData(formData: FormData): RegistrationInput {
-  return registrationSchema.parse({
+function registrationFieldsFromFormData(formData: FormData) {
+  return {
     teamId: formData.get("teamId"),
     interventionId: formData.get("interventionId"),
     quantity: formData.get("quantity"),
@@ -57,19 +80,25 @@ export function registrationInputFromFormData(formData: FormData): RegistrationI
     // alleen undefined. We fallen bewust terug op undefined zodat een
     // registratie-zonder-foto netjes door de schema heen komt.
     photoPath: formData.get("photoPath") ?? undefined,
+  };
+}
+
+export function registrationInputFromFormData(formData: FormData): RegistrationInput {
+  return registrationSchema.parse(registrationFieldsFromFormData(formData));
+}
+
+export function registrationCreateFromFormData(formData: FormData): RegistrationCreateInput {
+  return registrationCreateSchema.parse({
+    ...registrationFieldsFromFormData(formData),
+    privacyPhotoOk: formData.get("privacyPhotoOk") ?? false,
+    privacyShareOk: formData.get("privacyShareOk") ?? false,
   });
 }
 
 export function registrationUpdateFromFormData(formData: FormData): RegistrationUpdateInput {
   return registrationUpdateSchema.parse({
     registrationId: formData.get("registrationId"),
-    teamId: formData.get("teamId"),
-    interventionId: formData.get("interventionId"),
-    quantity: formData.get("quantity"),
-    socialQuantity: formData.get("socialQuantity"),
-    happenedOn: formData.get("happenedOn"),
-    note: formData.get("note"),
-    photoPath: formData.get("photoPath") ?? undefined,
+    ...registrationFieldsFromFormData(formData),
   });
 }
 

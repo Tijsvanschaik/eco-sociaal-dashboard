@@ -35,7 +35,7 @@ export function RegistrationDetailsFields({
   return (
     <DashboardPanel
       contentClassName="space-y-6"
-      description="Datum, team, notitie en optionele foto."
+      description="Datum, team, notitie en foto."
       icon="edit_note"
       iconTone="neutral"
       title="Overige gegevens"
@@ -70,12 +70,12 @@ export function RegistrationDetailsFields({
                   className={cn(
                     "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
                     selected
-                      ? "border-primary bg-primary-container text-on-primary-container shadow-sm"
+                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
                       : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
                   )}
                 >
                   <Icon
-                    name={selected ? "check_circle" : "groups"}
+                    name={selected ? "check" : "groups"}
                     className="text-base"
                     filled={selected}
                   />
@@ -89,7 +89,7 @@ export function RegistrationDetailsFields({
 
       <div className="space-y-2">
         <SectionLabel>
-          Notitie <span className="font-normal text-muted-foreground">(optioneel)</span>
+          Notitie <span className="font-normal text-muted-foreground">(Niet verplicht)</span>
         </SectionLabel>
         <Textarea
           className={cn("min-h-24 w-full text-base md:text-base", inputSurfaceClassName)}
