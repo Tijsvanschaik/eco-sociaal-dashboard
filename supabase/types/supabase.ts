@@ -1,5 +1,5 @@
 /**
- * Hand-maintained to match live schema after `0009_eco_social_units.sql` (2026-05-21).
+ * Hand-maintained to match live schema after `0016_intervention_team_scope.sql` (2026-12-01).
  * Regenerate from Supabase dashboard when possible; diff against this file after runs.
  */
 export type Json =
@@ -22,6 +22,7 @@ export type Database = {
         Row: {
           color: string
           created_at: string
+          icon_key: string | null
           id: string
           is_archived: boolean
           name: string
@@ -31,6 +32,7 @@ export type Database = {
         Insert: {
           color?: string
           created_at?: string
+          icon_key?: string | null
           id?: string
           is_archived?: boolean
           name: string
@@ -40,6 +42,7 @@ export type Database = {
         Update: {
           color?: string
           created_at?: string
+          icon_key?: string | null
           id?: string
           is_archived?: boolean
           name?: string
@@ -81,6 +84,52 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "public_team_breakdown"
             referencedColumns: ["org_id"]
+          },
+        ]
+      }
+      intervention_teams: {
+        Row: {
+          created_at: string
+          id: string
+          intervention_id: string
+          org_id: string
+          team_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          intervention_id: string
+          org_id: string
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          intervention_id?: string
+          org_id?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intervention_teams_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "intervention_teams_org_id_intervention_id_fkey"
+            columns: ["org_id", "intervention_id"]
+            isOneToOne: false
+            referencedRelation: "interventions"
+            referencedColumns: ["org_id", "id"]
+          },
+          {
+            foreignKeyName: "intervention_teams_org_id_team_id_fkey"
+            columns: ["org_id", "team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["org_id", "id"]
           },
         ]
       }
@@ -607,6 +656,10 @@ export type Database = {
       }
     }
     Functions: {
+      app_intervention_allowed_for_team: {
+        Args: { p_intervention: string; p_team: string }
+        Returns: boolean
+      }
       app_is_admin: { Args: { p_org: string }; Returns: boolean }
       app_is_in_team: { Args: { p_team: string }; Returns: boolean }
       app_is_member: { Args: { p_org: string }; Returns: boolean }

@@ -842,6 +842,10 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 | `0010_fix_intervention_social_units.sql` | 2026-05-26 | ✅ 2026-05-26 | n.v.t. |
 | `0011_lev_social_metrics.sql` | 2026-05-26 | ✅ 2026-05-26 | n.v.t. |
 | `0013_lev_dashboard_profile_copy.sql` | — | — | n.v.t. |
+| `0014_lev_teams_december.sql` | — | — | n.v.t. |
+| `0015_lev_themes_sahar.sql` | — | — | n.v.t. |
+| `0016_intervention_team_scope.sql` | — | — | n.v.t. |
+| `runbooks/c0_wipe_lev_registrations.sql` | — | — | n.v.t. |
 | `9000_seed.sql` | 2026-05-21 | ✅ 2026-05-26 | n.v.t. |
 
 **Productie** bestaat nog niet. Staging is de referentie-omgeving voor UAT/LEV.
@@ -878,3 +882,15 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Feedback: zachtere chrome-surfaces; Sahar welkomstband (blad-in-cirkel +
       witte “Over de cijfers”); LEVgroep-logo bovenaan sidebar (mark bij inklappen)
 - [ ] Smoke login/dashboard/tv/embed op seed-org (handmatig na deploy)
+
+## Fase — Pakket C1–C3 (org data december 2026)
+
+- [x] `0014_lev_teams_december.sql`: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal ongewijzigd
+- [x] `0015_lev_themes_sahar.sql`: Sahar 6 thema’s + `icon_key`; merge Afval; interventie-remap (geen `description`)
+- [x] `0016_intervention_team_scope.sql`: junction + RLS + INSERT-check ≥1 team; lev-groep active×active seed
+- [x] C0 wipe-runbook: `docs/runbooks/lev-c0-wipe-reseed-december.md` + `supabase/sql/runbooks/c0_wipe_lev_registrations.sql`
+- [x] `9000_seed.sql` gespiegeld (Sahar themes, Waalre, junction)
+- [x] ADR `0014-intervention-team-scope.md`; `docs/database.md` + types stubs
+- [x] Integration tests voor intervention-team scope (na SQL run op test-DB)
+- [ ] SQL Editor run op staging (handmatig; zie runbook)
+- [ ] Starterregs + C5b user sync scripts (dry-run); live pas na user-OK
