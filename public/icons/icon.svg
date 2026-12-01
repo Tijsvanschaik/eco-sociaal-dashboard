@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Eco-sociaal Dashboard">
-  <rect width="512" height="512" rx="112" fill="#ffa6d2"/>
-  <g transform="translate(96, 119) scale(1.763) translate(-213.553, -230.883)">
-    <rect x="213.553" y="346.23" width="116.43" height="39.3806" rx="2.85226" fill="#af1e7b"/>
-    <rect x="329.793" y="230.883" width="65.7583" height="39.3806" rx="2.85226" fill="#af1e7b"/>
-    <rect x="287.244" y="288.905" width="108.308" height="39.3806" rx="2.85226" fill="#22222B"/>
-    <rect x="348.814" y="346.23" width="46.2294" height="39.3806" rx="2.85226" fill="#22222B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="EcoSociaal">
+  <rect width="512" height="512" rx="96" fill="#EDF7D9"/>
+  <g transform="translate(56 72) scale(0.78)">
+    <path d="M200,380 C140,350 40,270 40,160 C40,100 80,60 130,60 C168,60 190,82 200,110 C210,82 232,60 270,60 C320,60 360,100 360,160 C360,270 260,350 200,380 Z" fill="#485F09"/>
+    <path d="M148,210 C170,150 230,120 268,148 C290,164 292,200 270,230 C240,270 190,300 160,290 C130,278 132,250 148,210 Z" fill="#FFFFFF"/>
+    <path d="M168,250 C200,210 240,185 255,195" stroke="#485F09" stroke-width="18" stroke-linecap="round" fill="none"/>
   </g>
 </svg>

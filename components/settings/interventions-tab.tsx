@@ -164,7 +164,7 @@ export function InterventionsTab({ categories, interventions, orgSlug }: Interve
                 className="min-h-10 w-full rounded-full px-4 sm:w-auto"
                 onClick={() => setCreateModal({ type: "create-intervention" })}
               >
-                <Icon name="add" className="text-base" />
+                <Icon name="add" tone="wit" className="text-base" />
                 Nieuwe activiteit
               </Button>
             </div>

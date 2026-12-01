@@ -65,7 +65,7 @@ export function InterventionPicker({
 
   return (
     <DashboardPanel
-      contentClassName="space-y-5"
+      contentClassName="space-y-6"
       description="Kies de activiteit die het best past bij wat je hebt gedaan."
       icon="eco"
       iconTone="primary"
@@ -125,11 +125,11 @@ export function InterventionPicker({
           message="Geen activiteiten gevonden. Pas je zoekterm of filter aan."
         />
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-7">
           {groupedInterventions.map((group) => (
-            <div key={group.categoryId} className="space-y-2.5">
+            <div key={group.categoryId} className="space-y-3">
               {showGroupHeaders ? <SectionLabel>{group.categoryName}</SectionLabel> : null}
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
                 {group.items.map((intervention) => (
                   <li key={intervention.id}>
                     <InterventionCard
@@ -182,10 +182,10 @@ function CategoryFilterButton({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         active
           ? "border-primary bg-primary text-primary-foreground shadow-sm"
-          : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
+          : "border-border/80 bg-card text-foreground/80 hover:border-primary/40 hover:bg-primary/5 hover:text-foreground",
       )}
     >
-      <Icon name={icon} className="text-base" filled={active} />
+      <Icon name={icon} className="text-base" filled={active} tone={active ? "wit" : "groen"} />
       <span>{label}</span>
     </button>
   );

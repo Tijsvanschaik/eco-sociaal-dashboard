@@ -31,7 +31,12 @@ export function PeriodToggle({ current }: { current: DashboardPeriod }) {
           type="button"
           size="sm"
           variant={current === option.value ? "default" : "outline"}
-          className={cn("min-h-11", current === option.value && "shadow-sm")}
+          className={cn(
+            "min-h-11 rounded-full px-4",
+            current === option.value
+              ? "shadow-sm"
+              : "border-border/80 bg-card text-foreground hover:bg-primary/5",
+          )}
           onClick={() => handleSelect(option.value)}
         >
           {option.label}

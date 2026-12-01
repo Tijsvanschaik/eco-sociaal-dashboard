@@ -3,12 +3,15 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TenantAppShell } from "@/components/app-shell/tenant-app-shell";
 
+const pathnameMock = vi.fn(() => "/lev-groep/dashboard");
+
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/lev-groep/dashboard",
+  usePathname: () => pathnameMock(),
   useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }));
 
 beforeEach(() => {
+  pathnameMock.mockReturnValue("/lev-groep/dashboard");
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: vi.fn().mockImplementation((query: string) => ({
@@ -155,6 +158,39 @@ describe("<TenantAppShell />", () => {
     const ctaLinks = screen.getAllByRole("link", { name: /activiteit registreren/i });
     expect(ctaLinks.length).toBeGreaterThan(0);
     expect(ctaLinks[0]).toHaveAttribute("href", "/lev-groep/activiteit/nieuw");
+  });
+
+  it("hides the registration CTA on create and edit registration pages", () => {
+    pathnameMock.mockReturnValue("/lev-groep/activiteit/nieuw");
+    const { unmount } = render(
+      <TenantAppShell
+        org={org}
+        memberRole="worker"
+        isSuperadmin={false}
+        userDisplayName="medewerker@example.com"
+        switchableOrgs={[org]}
+      >
+        <p>content</p>
+      </TenantAppShell>,
+    );
+
+    expect(screen.queryAllByRole("link", { name: /activiteit registreren/i })).toHaveLength(0);
+    unmount();
+
+    pathnameMock.mockReturnValue("/lev-groep/activiteiten/reg-1/bewerken");
+    render(
+      <TenantAppShell
+        org={org}
+        memberRole="worker"
+        isSuperadmin={false}
+        userDisplayName="medewerker@example.com"
+        switchableOrgs={[org]}
+      >
+        <p>content</p>
+      </TenantAppShell>,
+    );
+
+    expect(screen.queryAllByRole("link", { name: /activiteit registreren/i })).toHaveLength(0);
   });
 
   it("shows the LEVgroep wordmark at the sidebar top with user and org name", () => {

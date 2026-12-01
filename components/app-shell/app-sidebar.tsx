@@ -167,7 +167,7 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
         </div>
       </nav>
 
-      {isCollapsed && cta && (
+      {isCollapsed && cta && !shouldHideRegistrationCta(pathname) && (
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:flex">
           <Button
             asChild
@@ -175,7 +175,7 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
             className="pointer-events-auto h-auto gap-2 px-6 py-3.5 text-base shadow-lg"
           >
             <Link href={cta.href}>
-              <Icon name={cta.icon} />
+              <Icon name={cta.icon} tone="wit" />
               <span>{cta.label}</span>
             </Link>
           </Button>
@@ -220,18 +220,18 @@ function SidebarBody({
         ))}
       </div>
 
-      {cta && (
+      {cta && !shouldHideRegistrationCta(pathname) && (
         <div className={cn("pt-2", isCollapsed && "flex justify-center")}>
           {isCollapsed ? (
             <Button asChild variant="brand" className="h-11 w-11 shrink-0 p-0">
               <Link href={cta.href} title={cta.label} aria-label={cta.label} onClick={onNavigate}>
-                <Icon name={cta.icon} />
+                <Icon name={cta.icon} tone="wit" />
               </Link>
             </Button>
           ) : (
             <Button asChild variant="brand" className="h-auto w-full gap-2 px-6 py-3.5 text-base">
               <Link href={cta.href} onClick={onNavigate}>
-                <Icon name={cta.icon} />
+                <Icon name={cta.icon} tone="wit" />
                 <span>{cta.label}</span>
               </Link>
             </Button>
@@ -330,4 +330,12 @@ function isItemActive(item: SidebarLinkItem, pathname: string) {
   const prefix = item.matchPrefix ?? item.href;
   if (prefix === "/") return pathname === "/";
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+/** Hide the “Activiteit registreren” CTA while already in the registration flow. */
+function shouldHideRegistrationCta(pathname: string) {
+  return (
+    pathname.includes("/activiteit/nieuw") ||
+    /\/activiteiten\/[^/]+\/bewerken(?:\/|$)/.test(pathname)
+  );
 }

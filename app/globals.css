@@ -85,20 +85,20 @@
   --tertiary-container: #f3eafa;
   --on-tertiary-container: #4c1365;
 
-  /* Near-white chrome surfaces — reserve full mint (#edf7d9) for
-     primary-container / welcome / eco tiles, not every shell card. */
-  --muted: #f5f6f2;
+  /* Soft mint chrome — strong enough to read against white page bg,
+     while full mint (#edf7d9) stays for welcome / eco tiles. */
+  --muted: #eef3e3;
   --muted-foreground: #5c5a57;
   --accent: #d5e6a5;
   --accent-foreground: #485f09;
   --destructive: #ac3149;
   --destructive-foreground: #fff7f7;
 
-  --border: #e3e7d8;
-  --input: #f0f3e8;
+  --border: #d7e0c4;
+  --input: #e8efd8;
   --ring: #5b7711;
 
-  --surface-container-low: #f6f8f2;
+  --surface-container-low: #e8f0d8;
 
   --chart-1: #5b7711;
   --chart-2: #4c1365;
@@ -159,11 +159,28 @@
     border-color: var(--border);
   }
 
+  html {
+    font-family: var(--font-sans);
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  /* Google Sans ships Regular/Medium/Bold — map heavier weights to Bold. */
+  .font-extrabold,
+  .font-black {
+    font-weight: 700;
   }
 }
 

@@ -285,9 +285,9 @@ export function RegistrationForm({
   return (
     <div ref={formTopRef}>
       <Form {...form}>
-        <form className="space-y-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-muted-foreground">
+        <form className="space-y-6 sm:space-y-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+          <div className="flex items-center justify-between gap-3 px-1">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
               Stap {step} van 2{isEdit ? " · bewerken" : null}
             </p>
             {showDetailsStep && selectedIntervention ? (
@@ -477,7 +477,7 @@ export function RegistrationForm({
                   onClick={goToStep2}
                 >
                   Verder
-                  <Icon name="arrow_forward" className="text-lg" />
+                  <Icon name="arrow_forward" tone="wit" className="text-lg" />
                 </Button>
               </div>
               <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
@@ -490,7 +490,7 @@ export function RegistrationForm({
                   onClick={goToStep2}
                 >
                   Verder
-                  <Icon name="arrow_forward" className="text-lg" />
+                  <Icon name="arrow_forward" tone="wit" className="text-lg" />
                 </Button>
               </div>
             </>
@@ -558,7 +558,7 @@ function SelectedActivitySummary({ intervention }: { intervention: InterventionO
   return (
     <div className="flex items-center gap-3 rounded-[1.25rem] border-2 border-primary bg-primary/10 px-4 py-3 shadow-sm">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.875rem] bg-primary text-primary-foreground">
-        <Icon name={icon} filled className="text-xl" />
+        <Icon name={icon} filled tone="wit" className="text-xl" />
       </span>
       <div className="min-w-0 flex-1">
         <SectionLabel>Gekozen activiteit</SectionLabel>
@@ -569,7 +569,7 @@ function SelectedActivitySummary({ intervention }: { intervention: InterventionO
         aria-hidden
         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
       >
-        <Icon name="check" className="text-sm" filled />
+        <Icon name="check" tone="wit" className="text-sm" filled />
       </span>
     </div>
   );
@@ -597,9 +597,9 @@ function SubmitButton({
       )}
       disabled={disabled}
     >
-      <Icon name={isEdit ? "save" : "eco"} filled className="text-lg" />
+      <Icon name={isEdit ? "save" : "eco"} filled tone="wit" className="text-lg" />
       {isPending ? "Opslaan..." : isEdit ? "Wijzigingen opslaan" : "Impact opslaan"}
-      {!isEdit ? <Icon name="arrow_forward" className="text-lg" /> : null}
+      {!isEdit ? <Icon name="arrow_forward" tone="wit" className="text-lg" /> : null}
     </Button>
   );
 }
@@ -632,7 +632,7 @@ function SuccessBanner({
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button asChild variant="brand" className="min-h-11 flex-1 rounded-full">
           <Link href={`/${orgSlug}/dashboard`}>
-            <Icon name="dashboard" className="text-base" />
+            <Icon name="dashboard" tone="wit" className="text-base" />
             Bekijk dashboard
           </Link>
         </Button>

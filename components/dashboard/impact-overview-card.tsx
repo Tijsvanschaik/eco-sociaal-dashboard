@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ImpactHeroSection } from "@/components/dashboard/impact-hero-section";
 import {
@@ -19,33 +19,8 @@ import { cn } from "@/lib/utils";
 
 const MAX_VISIBLE_TEAMS_MOBILE = DEFAULT_FIT_LIST_ITEM_COUNT;
 
-/** Minimum segment width (px) before icon + label are shown. */
-const BAR_SEGMENT_CONTENT_MIN_WIDTH_PX = 28;
-
-function useBarSegmentContentVisibility(segmentRef: RefObject<HTMLSpanElement | null>): boolean {
-  const [visible, setVisible] = useState(false);
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: ref attachment is stable; measure runs on mount
-  useLayoutEffect(() => {
-    const node = segmentRef.current;
-    if (!node) return;
-
-    const measure = () => {
-      setVisible(node.clientWidth >= BAR_SEGMENT_CONTENT_MIN_WIDTH_PX);
-    };
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return visible;
-}
-
 /** Zelfde hoek en schaduw als het impact-overview-blok; witte inset-panelen. */
-const impactInsetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)]";
+const impactInsetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.06)]";
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 
@@ -142,12 +117,12 @@ export function ImpactOverviewCard({
     return teamBreakdown.slice(0, collapsedTeamLimit);
   }, [collapsedTeamLimit, forceShowAllTeams, showAllTeams, teamBreakdown]);
 
-  const maxCombinedImpact = useMemo(
-    () =>
-      teamBreakdown.reduce(
-        (max, team) => Math.max(max, team.co2SavedKg + team.socialScoreTotal),
-        0,
-      ),
+  const maxCo2Kg = useMemo(
+    () => teamBreakdown.reduce((max, team) => Math.max(max, team.co2SavedKg), 0),
+    [teamBreakdown],
+  );
+  const maxSocialScore = useMemo(
+    () => teamBreakdown.reduce((max, team) => Math.max(max, team.socialScoreTotal), 0),
     [teamBreakdown],
   );
 
@@ -170,6 +145,7 @@ export function ImpactOverviewCard({
           <ImpactHeroSection
             fitToContainer={fitToContainer}
             hasData={hasData}
+            periodLabel={periodLabel}
             totalCo2Kg={totalCo2Kg}
             totalSocialScore={totalSocialScore}
           />
@@ -182,7 +158,8 @@ export function ImpactOverviewCard({
           }
           listContainerRef={useMeasuredTeamFit ? teamListContainerRef : undefined}
           matchedHeight={useHeroHeightMatch && heroColumnHeight > 0 ? heroColumnHeight : undefined}
-          maxCombinedImpact={maxCombinedImpact}
+          maxCo2Kg={maxCo2Kg}
+          maxSocialScore={maxSocialScore}
           teamLinkBase={teamLinkBase}
           teams={visibleTeams}
           onToggleShowAll={() => setShowAllTeams((value) => !value)}
@@ -202,7 +179,8 @@ function TeamBreakdownPanel({
   hasMore,
   listContainerRef,
   matchedHeight,
-  maxCombinedImpact,
+  maxCo2Kg,
+  maxSocialScore,
   teamLinkBase,
   teams,
   onToggleShowAll,
@@ -217,7 +195,8 @@ function TeamBreakdownPanel({
   listContainerRef?: (node: HTMLDivElement | null) => void;
   /** Match the hero column height on desktop (fill, not just cap). */
   matchedHeight?: number;
-  maxCombinedImpact: number;
+  maxCo2Kg: number;
+  maxSocialScore: number;
   teamLinkBase?: string;
   teams: TeamBreakdownRow[];
   onToggleShowAll: () => void;
@@ -243,9 +222,9 @@ function TeamBreakdownPanel({
           <Icon name="groups" filled />
         </span>
         <div className="min-w-0">
-          <h3 className="text-xl font-extrabold tracking-tight text-foreground">Top teams</h3>
+          <h3 className="text-xl font-extrabold tracking-tight text-foreground">Teams</h3>
           <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-            kg CO<sub>2</sub> en sociale punten per team · {periodLabel}
+            Bespaarde CO<sub>2</sub> en sociale punten per team · {periodLabel}
           </p>
         </div>
       </div>
@@ -266,7 +245,7 @@ function TeamBreakdownPanel({
           <ol
             className={cn(
               "flex min-h-0 flex-col",
-              teamLinkBase ? "gap-2.5" : "gap-4",
+              teamLinkBase ? "gap-3.5" : "gap-5",
               showAll &&
                 (fitToContainer || fillMatchedHeight) &&
                 "min-h-0 flex-1 overflow-y-auto overscroll-y-contain pr-1",
@@ -276,7 +255,8 @@ function TeamBreakdownPanel({
               <TeamBar
                 key={team.id}
                 href={teamLinkBase ? `${teamLinkBase}/${team.id}` : undefined}
-                maxCombinedImpact={maxCombinedImpact}
+                maxCo2Kg={maxCo2Kg}
+                maxSocialScore={maxSocialScore}
                 rank={showRanks ? index + 1 : undefined}
                 team={team}
               />
@@ -289,11 +269,11 @@ function TeamBreakdownPanel({
         <div className={cn("mt-auto flex shrink-0 flex-col gap-3", fillMatchedHeight && "pt-1")}>
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Icon aria-hidden name="eco" filled className="text-sm text-primary" />
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
               Eco · kg CO<sub>2</sub>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Icon aria-hidden name="favorite" filled className="text-sm text-tertiary" />
+              <span className="h-2.5 w-2.5 rounded-full bg-tertiary" aria-hidden />
               Sociaal · punten
             </span>
           </div>
@@ -321,40 +301,20 @@ function TeamBreakdownPanel({
 
 function TeamBar({
   href,
-  maxCombinedImpact,
+  maxCo2Kg,
+  maxSocialScore,
   team,
   rank,
 }: {
   href?: string;
-  maxCombinedImpact: number;
+  maxCo2Kg: number;
+  maxSocialScore: number;
   team: TeamBreakdownRow;
   rank?: number;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [trackWidthPx, setTrackWidthPx] = useState(0);
-
-  useLayoutEffect(() => {
-    const node = trackRef.current;
-    if (!node) return;
-
-    const measure = () => setTrackWidthPx(node.clientWidth);
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const combined = team.co2SavedKg + team.socialScoreTotal;
-  const barWidthPercent =
-    maxCombinedImpact > 0 ? Math.min(100, (combined / maxCombinedImpact) * 100) : 0;
-  const filledBarWidthPx = trackWidthPx * (barWidthPercent / 100);
-  const socialSegmentWidthPx =
-    combined > 0 ? filledBarWidthPx * (team.socialScoreTotal / combined) : 0;
-  const showSocialSegment =
-    team.socialScoreTotal > 0 &&
-    (trackWidthPx === 0 || socialSegmentWidthPx >= BAR_SEGMENT_CONTENT_MIN_WIDTH_PX);
+  const ecoWidthPercent = maxCo2Kg > 0 ? Math.min(100, (team.co2SavedKg / maxCo2Kg) * 100) : 0;
+  const socialWidthPercent =
+    maxSocialScore > 0 ? Math.min(100, (team.socialScoreTotal / maxSocialScore) * 100) : 0;
 
   const content = (
     <>
@@ -374,37 +334,22 @@ function TeamBar({
         ) : null}
       </div>
       <div
-        ref={trackRef}
         aria-label={`${team.name}: ${formatKg(team.co2SavedKg)} kilogram CO2, ${formatScore(team.socialScoreTotal)} sociale punten`}
-        className="relative h-6 w-full overflow-hidden rounded-full bg-card shadow-[inset_0_1px_2px_rgba(54,50,45,0.04)]"
+        className="space-y-1.5"
         role="img"
       >
-        {combined > 0 ? (
-          <div className="flex h-full min-w-0" style={{ width: `${barWidthPercent}%` }}>
-            {team.co2SavedKg > 0 ? (
-              <BarSegment
-                flexGrow={team.co2SavedKg}
-                icon="eco"
-                label={formatKg(team.co2SavedKg)}
-                roundedEnd={!showSocialSegment}
-                roundedStart
-                title={`${formatKg(team.co2SavedKg)} kg CO₂`}
-                tone="eco"
-              />
-            ) : null}
-            {showSocialSegment ? (
-              <BarSegment
-                flexGrow={team.socialScoreTotal}
-                icon="favorite"
-                label={formatScore(team.socialScoreTotal)}
-                roundedEnd
-                roundedStart={team.co2SavedKg <= 0}
-                title={`${formatScore(team.socialScoreTotal)} punten`}
-                tone="social"
-              />
-            ) : null}
-          </div>
-        ) : null}
+        <MetricBar
+          label={`${formatKg(team.co2SavedKg)} kg CO₂`}
+          title={`${formatKg(team.co2SavedKg)} kg CO₂`}
+          tone="eco"
+          widthPercent={ecoWidthPercent}
+        />
+        <MetricBar
+          label={`${formatScore(team.socialScoreTotal)} punten`}
+          title={`${formatScore(team.socialScoreTotal)} punten`}
+          tone="social"
+          widthPercent={socialWidthPercent}
+        />
       </div>
     </>
   );
@@ -413,7 +358,7 @@ function TeamBar({
     return (
       <li>
         <Link
-          className="group/team-link -mx-1 block space-y-1 rounded-lg px-1 py-0.5 transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group/team-link -mx-1 block space-y-1.5 rounded-lg px-1 py-0.5 transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           href={href}
         >
           {content}
@@ -422,49 +367,44 @@ function TeamBar({
     );
   }
 
-  return <li className="space-y-1">{content}</li>;
+  return <li className="space-y-1.5">{content}</li>;
 }
 
-function BarSegment({
-  flexGrow,
-  icon,
+function MetricBar({
   label,
-  roundedEnd = false,
-  roundedStart = false,
   title,
   tone,
+  widthPercent,
 }: {
-  flexGrow: number;
-  icon: string;
   label: string;
-  roundedEnd?: boolean;
-  roundedStart?: boolean;
   title: string;
   tone: "eco" | "social";
+  widthPercent: number;
 }) {
-  const segmentRef = useRef<HTMLSpanElement>(null);
-  const showContent = useBarSegmentContentVisibility(segmentRef);
-  const toneClassName =
-    tone === "eco" ? "bg-primary text-primary-foreground" : "bg-tertiary text-tertiary-foreground";
+  const isEco = tone === "eco";
+  const fillClassName = isEco ? "bg-primary" : "bg-tertiary";
+  const trackClassName = isEco ? "bg-primary-container" : "bg-tertiary-container";
+  const valueClassName = isEco ? "text-primary" : "text-tertiary";
 
   return (
-    <span
-      ref={segmentRef}
-      className={cn(
-        "flex h-full min-w-0 items-center justify-center overflow-hidden",
-        toneClassName,
-        roundedStart && "rounded-l-full",
-        roundedEnd && "rounded-r-full",
-      )}
-      style={{ flex: `${flexGrow} 1 0%` }}
-      title={title}
-    >
-      {showContent ? (
-        <span className="flex items-center justify-center gap-px px-0.5 text-[8px] font-extrabold leading-none sm:gap-0.5 sm:text-[9px]">
-          <Icon aria-hidden name={icon} filled className="shrink-0 text-[5px] sm:text-[6px]" />
-          <span className="whitespace-nowrap">{label}</span>
-        </span>
-      ) : null}
-    </span>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+      <div
+        className={cn("h-3.5 w-full overflow-hidden rounded-full sm:h-4", trackClassName)}
+        title={title}
+      >
+        <div
+          className={cn("h-full rounded-full transition-[width]", fillClassName)}
+          style={{ width: `${Math.max(widthPercent, widthPercent > 0 ? 4 : 0)}%` }}
+        />
+      </div>
+      <span
+        className={cn(
+          "whitespace-nowrap text-xs font-bold tabular-nums sm:text-sm",
+          valueClassName,
+        )}
+      >
+        {label}
+      </span>
+    </div>
   );
 }

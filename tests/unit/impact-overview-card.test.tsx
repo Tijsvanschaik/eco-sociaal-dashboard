@@ -67,19 +67,21 @@ describe("<ImpactOverviewCard />", () => {
     expect(
       screen.getByRole("heading", { name: /191\s*bomen geplant/i, level: 2 }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Eco score")).toBeInTheDocument();
+    expect(screen.getByText("Ecoscore")).toBeInTheDocument();
     expect(screen.getByText("Sociale score")).toBeInTheDocument();
     expect(
-      screen.getByText(/Dit is de som van de CO₂-impact van alle registraties/i),
+      screen.getByText(/Zoveel CO₂ hebben we samen bespaard in 2026/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Dit is de som van alle sociale impact van alle registraties/i),
+      screen.getByText(/Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen/i),
     ).toBeInTheDocument();
     expect(screen.getByText("4.200")).toBeInTheDocument();
     expect(screen.getByText("LEV Helmond")).toBeInTheDocument();
     expect(screen.getByText("LEV Asten")).toBeInTheDocument();
     expect(screen.getByTitle("3.000 kg CO₂")).toBeInTheDocument();
     expect(screen.getByTitle("40 punten")).toBeInTheDocument();
+    expect(screen.getByText("3.000 kg CO₂")).toBeInTheDocument();
+    expect(screen.getByText("40 punten")).toBeInTheDocument();
     expect(screen.getByText(/Eco · kg CO/i)).toBeInTheDocument();
     expect(screen.getByText("Sociaal · punten")).toBeInTheDocument();
   });

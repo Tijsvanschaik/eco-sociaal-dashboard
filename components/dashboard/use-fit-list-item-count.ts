@@ -5,13 +5,13 @@ import { useEffect, useState } from "react";
 /** Default visible rows before layout measurement (SSR, tests, mobile). */
 export const DEFAULT_FIT_LIST_ITEM_COUNT = 5;
 
-/** Approximate row height for team bars in the impact overview panel. */
-export const TEAM_BAR_ROW_HEIGHT_PX = 58;
-/** Slightly taller estimate on kiosk/TV (rank badge + bar + gaps). */
-export const KIOSK_TEAM_BAR_ROW_HEIGHT_PX = 62;
-export const TEAM_BAR_ROW_GAP_PX = 10;
+/** Approximate row height for stacked eco+social team bars. */
+export const TEAM_BAR_ROW_HEIGHT_PX = 78;
+/** Slightly taller estimate on kiosk/TV (rank badge + stacked bars + gaps). */
+export const KIOSK_TEAM_BAR_ROW_HEIGHT_PX = 84;
+export const TEAM_BAR_ROW_GAP_PX = 14;
 /** List gap when team rows are not links (TV / embed). */
-export const KIOSK_TEAM_BAR_ROW_GAP_PX = 16;
+export const KIOSK_TEAM_BAR_ROW_GAP_PX = 20;
 
 export function computeFitListItemCount({
   containerHeightPx,

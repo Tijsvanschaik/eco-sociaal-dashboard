@@ -42,7 +42,7 @@ export function DashboardPanel({
   return (
     <section
       className={cn(
-        "rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-8",
+        "rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.06)] sm:p-8",
         className,
       )}
     >

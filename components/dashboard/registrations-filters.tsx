@@ -51,7 +51,8 @@ export function RegistrationsFilters({
               variant={filters.period === option.value ? "brand" : "outline"}
               className={cn(
                 "min-h-9 rounded-full px-4",
-                filters.period !== option.value && "border-border/60 bg-card",
+                filters.period !== option.value &&
+                  "border-border/80 bg-card text-foreground hover:bg-primary/5",
               )}
               onClick={() => navigate({ ...filters, period: option.value })}
             >

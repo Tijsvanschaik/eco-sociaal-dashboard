@@ -28,12 +28,12 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 | `--secondary`            | `#edf7d9`      | Zachte pill-buttons / subtiele surfaces          |
 | `--tertiary`             | `#4c1365`      | Sociale score-cijfers/balken                     |
 | `--tertiary-container`   | `#f3eafa`      | Sociale score-tegel, menuknop-accent             |
-| `--muted`                | `#f5f6f2`      | Subtiele backgrounds                             |
+| `--muted`                | `#eef3e3`      | Subtiele mint backgrounds                        |
 | `--muted-foreground`     | `#5c5a57`      | Secundaire tekst                                 |
 | `--accent`               | `#d5e6a5`      | Steun/rand-accent (themalabels)                  |
 | `--destructive`          | `#ac3149`      | Error-states                                     |
-| `--border` / `--input`   | `#e3e7d8` / `#f0f3e8` | Zachte randen / input-achtergrond (niet mint) |
-| `--surface-container-low`| `#f6f8f2`      | Sidebar / chrome; mint alleen via primary-container |
+| `--border` / `--input`   | `#d7e0c4` / `#e8efd8` | Zachte randen / input-achtergrond (niet full mint) |
+| `--surface-container-low`| `#e8f0d8`      | Sidebar / chrome; full mint blijft primary-container |
 | `--ring`                 | `#5b7711`      | Focus-ring                                       |
 | `--chart-1`              | `#5b7711`      | Eco-series                                       |
 | `--chart-2`              | `#4c1365`      | Sociaal-series                                   |
@@ -55,8 +55,11 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Sidebar top: LEVgroep wordmark; collapsed rail: clover mark
   (`LevFooterMark` → `/brand/logo-levgroep.png` / `/brand/mark-levgroep.png`).
 - Public/kiosk footers & mail afzender: LEVgroep wordmark.
-- Welcome band: `primary-container` + leaf-in-circle beeldmerk + witte
+- Welcome band: `primary-container` + ECO SOCIAAL wordmark + witte
   “Over de cijfers”-strip (`OrgWelcomePanel`).
+- Favicon / PWA icons: ECO SOCIAAL hart+blad-beeldmerk (niet CFTF).
+- Score cards: Sahar ecoscore (mint) / sociale score (lavender) tegels.
+- Team ranking: aparte gestapelde eco- + social-balken per team.
 - Spelling in UI-copy: **LEVgroep** (één woord).
 
 ## Componenten

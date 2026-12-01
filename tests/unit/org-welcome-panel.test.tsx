@@ -61,11 +61,14 @@ describe("OrgWelcomePanel", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Over de cijfers" })).toBeInTheDocument();
   });
 
-  it("uses the leaf-in-circle brand mark and primary-container welcome band", () => {
+  it("uses the ECO SOCIAAL logo and primary-container welcome band", () => {
     render(<OrgWelcomePanel orgName="LEV Groep" />);
 
     const panel = screen.getByTestId("org-welcome-panel");
     expect(panel.className).toContain("bg-primary-container");
-    expect(panel.querySelector('img[src*="ecosociaal_beeldmerk_cirkel_licht"]')).toBeTruthy();
+    expect(screen.getByRole("img", { name: "EcoSociaal" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("logo-ecosociaal-groen"),
+    );
   });
 });

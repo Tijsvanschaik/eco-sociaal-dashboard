@@ -8,8 +8,6 @@ import { buildMetaphorUnits } from "@/lib/impact-metaphors";
 import type { IslandTuning } from "@/lib/impact-metaphors/island-tuning";
 import { cn } from "@/lib/utils";
 
-const impactInsetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)]";
-
 function formatKg(kg: number): string {
   return new Intl.NumberFormat("nl-NL", {
     maximumFractionDigits: kg >= 100 ? 0 : 1,
@@ -29,6 +27,8 @@ export type ImpactHeroSectionProps = {
   fitToContainer?: boolean;
   hasData?: boolean;
   islandTuning?: IslandTuning;
+  /** Shown in the Ecoscore description, e.g. "2026". */
+  periodLabel?: string;
   totalCo2Kg: number;
   totalSocialScore: number;
 };
@@ -40,6 +40,7 @@ export function ImpactHeroSection({
   fitToContainer = false,
   hasData: hasDataProp,
   islandTuning,
+  periodLabel,
   totalCo2Kg,
   totalSocialScore,
 }: ImpactHeroSectionProps) {
@@ -49,6 +50,9 @@ export function ImpactHeroSection({
   );
 
   const hasData = hasDataProp ?? (totalCo2Kg > 0 || totalSocialScore > 0 || units.length > 0);
+  const ecoDescription = periodLabel
+    ? `Zoveel CO₂ hebben we samen bespaard in ${periodLabel}.`
+    : "Zoveel CO₂ hebben we samen bespaard.";
 
   return (
     <div className={cn("flex min-h-0 flex-col gap-3 sm:gap-5 lg:h-full lg:gap-6", className)}>
@@ -81,17 +85,17 @@ export function ImpactHeroSection({
         )}
       </div>
 
-      <dl className="mt-1 grid grid-cols-2 gap-2.5 sm:mt-2 sm:gap-4">
+      <dl className="mt-1 grid grid-cols-1 gap-3 sm:mt-2 sm:grid-cols-2 sm:gap-4">
         <ImpactFactTile
-          description="Dit is de som van de CO₂-impact van alle registraties."
+          description={ecoDescription}
           icon="eco"
-          label="Eco score"
+          label="Ecoscore"
           tone="primary"
           unit="kg CO₂"
           value={formatKg(totalCo2Kg)}
         />
         <ImpactFactTile
-          description="Dit is de som van alle sociale impact van alle registraties."
+          description="Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen, hoe hoger de score."
           icon="favorite"
           label="Sociale score"
           tone="tertiary"
@@ -118,41 +122,64 @@ function ImpactFactTile({
   unit?: string;
   value: string;
 }) {
-  const iconTone =
-    tone === "tertiary"
-      ? "bg-tertiary-container text-tertiary"
-      : "bg-primary-container text-primary";
+  const isSocial = tone === "tertiary";
 
   return (
     <div
       className={cn(
-        "group relative flex min-w-0 flex-col gap-2 overflow-hidden p-3.5 transition-transform hover:-translate-y-0.5 sm:gap-3 sm:p-5",
-        impactInsetPanelClassName,
+        "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-[1.5rem] p-4 transition-transform hover:-translate-y-0.5 sm:gap-3.5 sm:p-5",
+        isSocial
+          ? "bg-tertiary-container text-on-tertiary-container"
+          : "bg-primary-container text-on-primary-container",
       )}
     >
-      <span
-        className={cn(
-          "inline-flex h-8 w-8 items-center justify-center rounded-[0.75rem] shadow-sm sm:h-10 sm:w-10 sm:rounded-[0.875rem]",
-          iconTone,
-        )}
-      >
-        <Icon name={icon} filled className="text-lg sm:text-xl" />
-      </span>
-      <div className="space-y-1 sm:space-y-2">
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-1 gap-y-0.5">
-          <dd className="text-xl font-extrabold leading-none tracking-tight text-foreground sm:text-3xl md:text-4xl">
-            {value}
-          </dd>
-          {unit ? (
-            <span className="text-[11px] font-semibold text-muted-foreground sm:text-sm">
-              {unit}
-            </span>
-          ) : null}
+      <div className="flex items-start gap-3">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card shadow-sm sm:h-11 sm:w-11">
+          <Icon
+            name={icon}
+            filled
+            tone={isSocial ? "paars" : "groen"}
+            className={cn("text-xl sm:text-2xl", isSocial ? "text-tertiary" : "text-primary")}
+          />
+        </span>
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <dt
+            className={cn(
+              "text-sm font-extrabold tracking-tight sm:text-base",
+              isSocial ? "text-tertiary" : "text-primary",
+            )}
+          >
+            {label}
+          </dt>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+            <dd
+              className={cn(
+                "text-2xl font-extrabold leading-none tracking-tight sm:text-3xl",
+                isSocial ? "text-tertiary" : "text-primary-dim",
+              )}
+            >
+              {value}
+            </dd>
+            {unit ? (
+              <span
+                className={cn(
+                  "text-sm font-bold sm:text-base",
+                  isSocial ? "text-tertiary" : "text-primary-dim",
+                )}
+              >
+                {unit}
+              </span>
+            ) : null}
+          </div>
+          <p
+            className={cn(
+              "text-xs leading-relaxed sm:text-sm",
+              isSocial ? "text-tertiary/85" : "text-on-primary-container/85",
+            )}
+          >
+            {description}
+          </p>
         </div>
-        <dt className="text-xs font-bold tracking-tight text-foreground sm:text-sm">{label}</dt>
-        <p className="hidden text-xs leading-relaxed text-muted-foreground/90 sm:block">
-          {description}
-        </p>
       </div>
     </div>
   );

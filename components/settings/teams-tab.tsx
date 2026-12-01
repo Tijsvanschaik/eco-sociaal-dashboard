@@ -73,7 +73,7 @@ export function TeamsTab({ orgSlug, teamMemberships, teams }: TeamsTabProps) {
             className="min-h-10 rounded-full px-4"
             onClick={() => setCreateOpen(true)}
           >
-            <Icon name="add" className="text-base" />
+            <Icon name="add" tone="wit" className="text-base" />
             Nieuw team
           </Button>
         }
