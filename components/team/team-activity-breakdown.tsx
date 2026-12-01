@@ -57,7 +57,7 @@ export function TeamActivityBreakdown({ periodLabel, segments }: TeamActivityBre
     <DashboardPanel
       description={`Impact per activiteit · ${periodLabel}`}
       icon="list_alt"
-      iconTone="tertiary"
+      iconTone="primary"
       title="Registraties per activiteit"
       action={
         hasEco && hasSocial ? (
@@ -113,7 +113,7 @@ export function TeamActivityBreakdown({ periodLabel, segments }: TeamActivityBre
                     <span
                       className={cn(
                         "block h-full rounded-full",
-                        tab === "eco" ? "bg-tertiary" : "bg-primary",
+                        tab === "eco" ? "bg-primary" : "bg-tertiary",
                       )}
                       style={{ width: `${barWidthPercent}%` }}
                     />
@@ -128,11 +128,11 @@ export function TeamActivityBreakdown({ periodLabel, segments }: TeamActivityBre
       {sortedSegments.length > 0 ? (
         <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <Icon aria-hidden name="eco" filled className="text-sm text-tertiary" />
+            <Icon aria-hidden name="eco" filled className="text-sm text-primary" />
             Eco · kg CO<sub>2</sub>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Icon aria-hidden name="favorite" filled className="text-sm text-primary" />
+            <Icon aria-hidden name="favorite" filled className="text-sm text-tertiary" />
             Sociaal · punten
           </span>
         </div>

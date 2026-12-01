@@ -69,12 +69,12 @@ export function RegistrationListRowCard({
           </div>
 
           <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-tertiary">Eco</span>
+            <span className="font-semibold text-primary">Eco</span>
             {" · "}
             {formatRegistrationQuantity(row.quantity)}
             {row.ecoUnit ? ` ${formatRegistrationUnit(row.ecoUnit)}` : ""}
             {" · "}
-            <span className="font-semibold text-primary">Sociaal</span>
+            <span className="font-semibold text-tertiary">Sociaal</span>
             {" · "}
             {formatRegistrationQuantity(row.socialQuantity)}
             {row.socialUnit ? ` ${formatRegistrationUnit(row.socialUnit)}` : ""}
@@ -108,8 +108,8 @@ function ImpactPill({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold shadow-sm",
         tone === "eco"
-          ? "bg-tertiary-container/70 text-tertiary"
-          : "bg-primary-container/70 text-primary",
+          ? "bg-primary-container/70 text-primary"
+          : "bg-tertiary-container/70 text-tertiary",
       )}
     >
       <Icon name={icon} filled className="shrink-0 text-sm" />

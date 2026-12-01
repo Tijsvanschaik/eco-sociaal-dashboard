@@ -85,7 +85,7 @@ export function LandscapeMetaphorStage({
         : `elk poppetje ≈ ${activeUnit.unitsPerIcon} personen`
       : null;
 
-  const toneClass = activeUnit?.tone === "eco" ? "text-tertiary" : "text-primary";
+  const toneClass = activeUnit?.tone === "eco" ? "text-primary" : "text-tertiary";
   const headlineClass =
     viewport === "tv"
       ? "text-[4.5rem] leading-[0.92] sm:text-[5.5rem]"

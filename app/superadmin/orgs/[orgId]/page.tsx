@@ -161,11 +161,11 @@ export default async function SuperadminOrgDetailPage({ params }: { params: Para
                       <p className="text-sm text-muted-foreground">{registration.teamLabel}</p>
                     </div>
                     <p className="shrink-0 text-right text-sm font-semibold">
-                      <span className="text-tertiary">
+                      <span className="text-primary">
                         {formatRegistrationCo2Kg(registration.co2KgCached)} kg
                       </span>
                       {" · "}
-                      <span className="text-primary">
+                      <span className="text-tertiary">
                         {formatRegistrationSocialScore(registration.socialScoreCached)} punten
                       </span>
                     </p>
@@ -250,7 +250,7 @@ function BreakdownPanel({
               <p className="font-bold text-foreground">{item.name}</p>
               <div className="text-right text-sm">
                 <p className="font-semibold">
-                  <span className="text-tertiary">{formatKg(item.co2SavedKg)} kg</span>
+                  <span className="text-primary">{formatKg(item.co2SavedKg)} kg</span>
                   {" · "}
                   <span className="text-primary">
                     {formatSocialScoreMetric(item.socialScoreTotal)} punten

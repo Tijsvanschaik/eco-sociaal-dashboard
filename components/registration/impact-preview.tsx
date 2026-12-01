@@ -54,14 +54,14 @@ export function ImpactPreview({
             <FactTile
               icon="eco"
               label="Eco score"
-              tone="tertiary"
+              tone="primary"
               unit="kg CO₂"
               value={formatMetric(co2Kg)}
             />
             <FactTile
               icon="favorite"
               label="Sociale score"
-              tone="primary"
+              tone="tertiary"
               unit="punten"
               value={formatMetric(socialScore)}
             />

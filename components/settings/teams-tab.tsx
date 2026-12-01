@@ -239,7 +239,7 @@ function TeamRow({
           <div className="flex min-w-0 flex-1 items-start gap-3">
             <span
               aria-hidden
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-tertiary-container text-tertiary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-primary-container text-primary"
             >
               <Icon name="groups" filled className="text-base" />
             </span>
@@ -280,7 +280,7 @@ function TeamRow({
           <div className="flex min-w-0 items-center gap-3">
             <span
               aria-hidden
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-tertiary-container text-tertiary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-primary-container text-primary"
             >
               <Icon name="groups" filled className="text-base" />
             </span>

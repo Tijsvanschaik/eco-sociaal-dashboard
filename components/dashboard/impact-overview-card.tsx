@@ -289,11 +289,11 @@ function TeamBreakdownPanel({
         <div className={cn("mt-auto flex shrink-0 flex-col gap-3", fillMatchedHeight && "pt-1")}>
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Icon aria-hidden name="eco" filled className="text-sm text-tertiary" />
+              <Icon aria-hidden name="eco" filled className="text-sm text-primary" />
               Eco · kg CO<sub>2</sub>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Icon aria-hidden name="favorite" filled className="text-sm text-primary" />
+              <Icon aria-hidden name="favorite" filled className="text-sm text-tertiary" />
               Sociaal · punten
             </span>
           </div>
@@ -445,7 +445,7 @@ function BarSegment({
   const segmentRef = useRef<HTMLSpanElement>(null);
   const showContent = useBarSegmentContentVisibility(segmentRef);
   const toneClassName =
-    tone === "eco" ? "bg-tertiary text-tertiary-foreground" : "bg-primary text-primary-foreground";
+    tone === "eco" ? "bg-primary text-primary-foreground" : "bg-tertiary text-tertiary-foreground";
 
   return (
     <span

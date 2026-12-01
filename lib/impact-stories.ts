@@ -48,7 +48,7 @@ export function buildImpactStories({
     stories.push({
       id: "trees",
       icon: "forest",
-      iconTone: "tertiary",
+      iconTone: "primary",
       numericValue: trees,
       formattedValue: integerFormatter.format(trees),
       title: "bomen geplant",
@@ -61,7 +61,7 @@ export function buildImpactStories({
     stories.push({
       id: "hearts",
       icon: "favorite",
-      iconTone: "primary",
+      iconTone: "tertiary",
       numericValue: hearts,
       formattedValue: integerFormatter.format(hearts),
       title: "mensen bereikt",
@@ -75,7 +75,7 @@ export function buildImpactStories({
     stories.push({
       id: "km",
       icon: "directions_car",
-      iconTone: "tertiary",
+      iconTone: "primary",
       numericValue: km,
       formattedValue: integerFormatter.format(km),
       title: "km autorijden vermeden",

@@ -94,7 +94,7 @@ export function IslandFinetunePanel({ onChange, tuning }: IslandFinetunePanelPro
               key={shape}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                 tuning.islandShape === shape
-                  ? "bg-tertiary text-tertiary-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-foreground hover:bg-accent"
               }`}
               onClick={() => onChange({ ...tuning, islandShape: shape })}
@@ -114,7 +114,7 @@ export function IslandFinetunePanel({ onChange, tuning }: IslandFinetunePanelPro
               key={size}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                 tuning.maxGridSize === size
-                  ? "bg-tertiary text-tertiary-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-foreground hover:bg-accent"
               }`}
               onClick={() => onChange({ ...tuning, maxGridSize: size })}
@@ -171,7 +171,7 @@ export function IslandFinetunePanel({ onChange, tuning }: IslandFinetunePanelPro
           Reset defaults
         </button>
         <button
-          className="rounded-full bg-tertiary px-4 py-2 text-sm font-bold text-tertiary-foreground"
+          className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
           onClick={() => void copyJson()}
           type="button"
         >

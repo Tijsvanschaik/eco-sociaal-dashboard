@@ -70,7 +70,7 @@ function TrendLegend({ hasSocial }: { hasSocial: boolean }) {
   if (!hasSocial) {
     return (
       <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-        <Icon aria-hidden name="eco" filled className="text-sm text-tertiary" />
+        <Icon aria-hidden name="eco" filled className="text-sm text-primary" />
         kg CO<sub>2</sub>
       </div>
     );
@@ -79,11 +79,11 @@ function TrendLegend({ hasSocial }: { hasSocial: boolean }) {
   return (
     <div className="inline-flex items-center gap-3 text-xs font-semibold text-muted-foreground">
       <span className="inline-flex items-center gap-1.5">
-        <Icon aria-hidden name="eco" filled className="text-sm text-tertiary" />
+        <Icon aria-hidden name="eco" filled className="text-sm text-primary" />
         Eco
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <Icon aria-hidden name="favorite" filled className="text-sm text-primary" />
+        <Icon aria-hidden name="favorite" filled className="text-sm text-tertiary" />
         Sociaal
       </span>
     </div>
@@ -135,13 +135,13 @@ export function TrendAreaChartBody({
   if (showEcoSeries) {
     config[co2Key] = {
       label: cumulative ? "CO₂ cumulatief (kg)" : "CO₂ per week (kg)",
-      color: "var(--tertiary)",
+      color: "var(--primary)",
     };
   }
   if (showSocialSeries) {
     config[socialKey] = {
       label: cumulative ? "Sociale punten cumulatief" : "Sociale punten per week",
-      color: "var(--primary)",
+      color: "var(--tertiary)",
     };
   }
 
@@ -167,12 +167,12 @@ export function TrendAreaChartBody({
           >
             <defs>
               <linearGradient id="trend-area-fill-eco" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="var(--tertiary)" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="var(--tertiary)" stopOpacity={0.02} />
-              </linearGradient>
-              <linearGradient id="trend-area-fill-social" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.35} />
                 <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.02} />
+              </linearGradient>
+              <linearGradient id="trend-area-fill-social" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="var(--tertiary)" stopOpacity={0.35} />
+                <stop offset="100%" stopColor="var(--tertiary)" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
@@ -230,7 +230,7 @@ export function TrendAreaChartBody({
                 type="monotone"
                 dataKey={co2Key}
                 yAxisId="co2"
-                stroke="var(--tertiary)"
+                stroke="var(--primary)"
                 fill="url(#trend-area-fill-eco)"
                 strokeWidth={2.5}
               />
@@ -240,7 +240,7 @@ export function TrendAreaChartBody({
                 type="monotone"
                 dataKey={socialKey}
                 yAxisId="social"
-                stroke="var(--primary)"
+                stroke="var(--tertiary)"
                 fill="url(#trend-area-fill-social)"
                 strokeWidth={2}
               />

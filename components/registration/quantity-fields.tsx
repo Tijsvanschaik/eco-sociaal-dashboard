@@ -67,7 +67,7 @@ export function QuantityFields({
         label="Hoeveel uur heb je besteed?"
         onBlur={onEcoBlur}
         onChange={onEcoChange}
-        tone="tertiary"
+        tone="primary"
         unitLabel={selectedIntervention?.ecoUnit}
         value={quantity}
       />
@@ -84,7 +84,7 @@ export function QuantityFields({
         label="Hoeveel mensen heb je bereikt?"
         onBlur={onSocialBlur}
         onChange={onSocialChange}
-        tone="primary"
+        tone="tertiary"
         unitLabel={selectedIntervention?.socialUnit}
         value={socialQuantity}
       />

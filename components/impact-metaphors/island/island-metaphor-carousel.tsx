@@ -158,7 +158,7 @@ export function IslandMetaphorCarousel({
                 <span
                   className={cn(
                     "text-[2.125rem] font-extrabold leading-[0.95] tracking-tight sm:text-[4.25rem]",
-                    entityTypeForUnit(unit) === "tree" ? "text-tertiary" : "text-primary",
+                    entityTypeForUnit(unit) === "tree" ? "text-primary" : "text-tertiary",
                   )}
                 >
                   {unit.formattedValue}
