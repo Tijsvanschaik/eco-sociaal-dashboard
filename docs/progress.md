@@ -906,7 +906,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] C5b sync script `sync-renee-session-users.ts` (geen mail; blockers gedocumenteerd)
 - [x] Go-live plan (store): `docs/plan-go-live-december.md` — **APPROVED** 2026-12-01
 - [x] Renée/Sahar/Ron/Ronald locked as admins → all active teams; sync script updated
-- [ ] Live C0→0018 + user APPLY + starterregs APPLY (execution); **0018 live SQL Editor apply vereist**
+- [ ] Live C0→0019 + user APPLY + starterregs APPLY (execution); **0018+0019 live SQL apply vereist**
 
 ## Fase — Design finetunes (post huisstijl #3+#4) — 2026-12-01
 
@@ -938,7 +938,6 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] SQL `0019_category_default_photos.sql`: `categories.default_photo_path`,
       public bucket `category-defaults` + admin RLS, LEV seed paths,
       `public_recent_registrations.category_default_photo_path`
-      (`0018` reserved for team-renames PR)
 - [x] Six theme assets in `public/assets/category-defaults/` (4 Sahar + 2 CC0
       placeholders for Klimaat/Kennis); Picsum retired
 - [x] Resolver: registration photo → category default → brand fallback

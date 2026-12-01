@@ -9,9 +9,8 @@
  * C0 note: Supabase blocks direct DELETE on storage.objects, so photo wipe
  * uses the Storage API (service role) after the registrations DELETE.
  *
- * Numbering note: `0018_lev_team_renames_statusupdate.sql` is owned by the
- * team-renames PR. Missing files are skipped so this runner stays safe until
- * that PR lands; `0019_category_default_photos.sql` is this PR.
+ * Missing listed files are skipped (filter) so the runner stays safe across
+ * partially applied environments.
  */
 import fs from "node:fs";
 import path from "node:path";
