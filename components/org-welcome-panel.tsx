@@ -65,7 +65,7 @@ export function OrgWelcomePanel({
       <div className="relative z-10 grid max-w-[min(100%,52rem)] gap-3.5 pr-6 sm:max-w-[min(100%,58rem)] sm:pr-10 md:max-w-[72%] md:pr-12 lg:max-w-[75%] lg:pr-16">
         <header className="flex min-w-0 flex-col items-start gap-2.5">
           <Logo className="h-9 w-auto sm:h-10" title="EcoSociaal" variant="green" />
-          <h1 className="min-w-0 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl md:text-[2.05rem]">
+          <h1 className="min-w-0 text-2xl font-extrabold tracking-[-0.02em] text-primary sm:text-3xl md:text-[2.15rem]">
             Welkom op het EcoSociaal-dashboard.
           </h1>
         </header>

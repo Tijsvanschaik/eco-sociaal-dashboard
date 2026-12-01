@@ -165,11 +165,13 @@ function TeamBreakdownPanel({
       style={fillMatchedHeight ? { height: matchedHeight, minHeight: matchedHeight } : undefined}
     >
       <div className="flex shrink-0 items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-surface-container-high text-primary shadow-sm">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container-high text-primary">
           <Icon name="groups" filled />
         </span>
         <div className="min-w-0">
-          <h3 className="text-xl font-extrabold tracking-tight text-foreground">Teams</h3>
+          <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
+            Teams
+          </h3>
         </div>
       </div>
 

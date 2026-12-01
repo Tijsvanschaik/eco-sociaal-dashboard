@@ -127,12 +127,12 @@ function ImpactFactTile({
   return (
     <div
       className={cn(
-        "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-[1.5rem] p-4 transition-transform hover:-translate-y-0.5 sm:gap-3.5 sm:p-5",
+        "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-[1.5rem] p-4 sm:gap-3.5 sm:rounded-3xl sm:p-5",
         isSocial ? "bg-tertiary-container" : "bg-primary-container",
       )}
     >
       <div className="flex items-start gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card shadow-sm sm:h-11 sm:w-11">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card sm:h-11 sm:w-11">
           <Icon
             name={icon}
             filled
@@ -143,7 +143,7 @@ function ImpactFactTile({
         <div className="min-w-0 flex-1 space-y-1.5">
           <dt
             className={cn(
-              "text-sm font-extrabold tracking-tight sm:text-base",
+              "text-sm font-extrabold tracking-[-0.02em] sm:text-base",
               isSocial ? "text-tertiary" : "text-primary",
             )}
           >
@@ -152,7 +152,7 @@ function ImpactFactTile({
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
             <dd
               className={cn(
-                "text-2xl font-extrabold leading-none tracking-tight sm:text-3xl",
+                "text-3xl font-extrabold leading-none tracking-[-0.02em] sm:text-4xl",
                 isSocial ? "text-tertiary" : "text-primary-dim",
               )}
             >
@@ -169,7 +169,7 @@ function ImpactFactTile({
               </span>
             ) : null}
           </div>
-          <p className="text-xs leading-relaxed text-foreground sm:text-sm">{description}</p>
+          <p className="text-sm leading-relaxed text-foreground sm:text-[0.95rem]">{description}</p>
         </div>
       </div>
     </div>

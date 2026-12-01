@@ -44,7 +44,7 @@ export function DashboardPanel({
         {icon ? (
           <span
             className={cn(
-              "flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] shadow-sm",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
               iconToneClass,
             )}
           >
@@ -52,7 +52,9 @@ export function DashboardPanel({
           </span>
         ) : null}
         <div className="min-w-0 flex-1">
-          <h3 className="text-xl font-extrabold tracking-tight text-foreground">{title}</h3>
+          <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
+            {title}
+          </h3>
           {description ? (
             <p className="mt-0.5 text-xs font-medium text-muted-foreground">{description}</p>
           ) : null}

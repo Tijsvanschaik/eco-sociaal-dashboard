@@ -173,11 +173,13 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
           <Button
             asChild
             variant="brand"
-            className="pointer-events-auto h-auto gap-2 px-6 py-3.5 text-base shadow-lg"
+            className="pointer-events-auto h-auto gap-3 px-3 py-2.5 text-base"
           >
             <Link href={cta.href}>
-              <Icon name={cta.icon} tone="wit" />
-              <span>{cta.label}</span>
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
+                <Icon name={cta.icon} tone="wit" />
+              </span>
+              <span className="pr-2">{cta.label}</span>
             </Link>
           </Button>
         </div>
@@ -233,10 +235,12 @@ function SidebarBody({
               <CollapsedSidebarTooltip label={cta.label} />
             </div>
           ) : (
-            <Button asChild variant="brand" className="h-auto w-full gap-2 px-6 py-3.5 text-base">
+            <Button asChild variant="brand" className="h-auto w-full gap-3 px-3 py-2.5 text-base">
               <Link href={cta.href} onClick={onNavigate}>
-                <Icon name={cta.icon} tone="wit" />
-                <span>{cta.label}</span>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
+                  <Icon name={cta.icon} tone="wit" />
+                </span>
+                <span className="pr-2">{cta.label}</span>
               </Link>
             </Button>
           )}
