@@ -35,12 +35,11 @@ export function OrgWelcomePanel({
   description,
   impactDisclaimer,
   missionShort,
-  orgName,
+  orgName: _orgName,
 }: OrgWelcomePanelProps) {
   const mission = resolveDashboardMission(description, missionShort);
   const disclaimer = resolveDashboardImpactDisclaimer(impactDisclaimer);
-  const missionCopyClassName = "text-base leading-relaxed text-foreground sm:text-[1.05rem]";
-  const disclaimerCopyClassName = "text-base leading-relaxed text-foreground sm:text-lg";
+  const bodyCopyClassName = "text-base leading-relaxed text-foreground sm:text-[1.05rem]";
 
   return (
     <section
@@ -67,11 +66,11 @@ export function OrgWelcomePanel({
         <header className="flex min-w-0 flex-col items-start gap-2">
           <Logo className="h-8 w-auto sm:h-9" title="EcoSociaal" variant="green" />
           <h1 className="min-w-0 text-xl font-extrabold tracking-tight text-primary sm:text-2xl">
-            Welkom op het <span className="text-primary-dim">{orgName}</span> impact dashboard
+            Welkom op het EcoSociaal-dashboard.
           </h1>
         </header>
 
-        <ExpandableMarkdown className={missionCopyClassName} content={mission} maxLines={3} />
+        <ExpandableMarkdown className={bodyCopyClassName} content={mission} maxLines={3} />
 
         <div className="rounded-[1.1rem] border border-primary/15 bg-card px-3.5 py-3 sm:px-4">
           <div className="flex items-start gap-2.5">
@@ -82,7 +81,7 @@ export function OrgWelcomePanel({
             />
             <div className="min-w-0 flex-1 space-y-1">
               <h2 className="text-base font-bold text-primary">Over de cijfers</h2>
-              <SafeMarkdown className={disclaimerCopyClassName} content={disclaimer} />
+              <SafeMarkdown className={bodyCopyClassName} content={disclaimer} />
             </div>
           </div>
         </div>

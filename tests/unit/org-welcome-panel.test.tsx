@@ -8,13 +8,13 @@ import {
 } from "@/lib/copy/dashboard-welcome";
 
 describe("OrgWelcomePanel", () => {
-  it("renders org name in the welcome title", () => {
+  it("renders the fixed EcoSociaal welcome title", () => {
     render(<OrgWelcomePanel orgName="LEV Groep" />);
 
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Welkom op het LEV Groep impact dashboard/i,
+        name: "Welkom op het EcoSociaal-dashboard.",
       }),
     ).toBeInTheDocument();
   });
