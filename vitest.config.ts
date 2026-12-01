@@ -7,6 +7,8 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "."),
+      // Allow unit tests to import server modules that mark themselves server-only.
+      "server-only": resolve(__dirname, "./tests/stubs/server-only.ts"),
     },
   },
   test: {
