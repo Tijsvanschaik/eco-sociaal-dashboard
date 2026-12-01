@@ -22,6 +22,8 @@ Voer elk bestand **volledig** uit, in deze volgorde. Wacht op success vóór de 
 | 2 | `supabase/sql/0015_lev_themes_sahar.sql` | Data remap | Sahar 6 thema’s + `icon_key`; merge Afval; remap interventies (o.a. Taal & Tuin → Gezond leven). **Geen** `categories.description`. |
 | 3 | `supabase/sql/0016_intervention_team_scope.sql` | Schema + seed link | Junction `intervention_teams`; RLS; registrations INSERT vereist ≥1 team-link; seed: alle actieve interventies × alle actieve teams voor `lev-groep`. |
 | 4 | `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Rename | PDF/mock-up titels voor 3 interventies (factoren ongewijzigd). |
+| 5 | `supabase/sql/0018_lev_team_renames_statusupdate.sql` | Rename | Statusupdate 1-dec teamnamen (Helmond / Centraal Kantoor / WIJzer Oirschot). Ship via team-renames PR. |
+| 6 | `supabase/sql/0019_category_default_photos.sql` | Schema + seed | `categories.default_photo_path` + public bucket `category-defaults`; LEV seed naar `/assets/category-defaults/{icon_key}.jpg`. |
 
 ### Alternatief voor stap 0 (alleen rows)
 

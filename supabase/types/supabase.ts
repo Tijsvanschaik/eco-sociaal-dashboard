@@ -1,5 +1,5 @@
 /**
- * Hand-maintained to match live schema after `0016_intervention_team_scope.sql` (2026-12-01).
+ * Hand-maintained to match live schema after `0019_category_default_photos.sql` (2026-12-01).
  * Regenerate from Supabase dashboard when possible; diff against this file after runs.
  */
 export type Json =
@@ -22,6 +22,7 @@ export type Database = {
         Row: {
           color: string
           created_at: string
+          default_photo_path: string | null
           icon_key: string | null
           id: string
           is_archived: boolean
@@ -32,6 +33,7 @@ export type Database = {
         Insert: {
           color?: string
           created_at?: string
+          default_photo_path?: string | null
           icon_key?: string | null
           id?: string
           is_archived?: boolean
@@ -42,6 +44,7 @@ export type Database = {
         Update: {
           color?: string
           created_at?: string
+          default_photo_path?: string | null
           icon_key?: string | null
           id?: string
           is_archived?: boolean
@@ -623,6 +626,7 @@ export type Database = {
       public_recent_registrations: {
         Row: {
           category_color: string | null
+          category_default_photo_path: string | null
           category_name: string | null
           co2_kg_cached: number | null
           created_at: string | null

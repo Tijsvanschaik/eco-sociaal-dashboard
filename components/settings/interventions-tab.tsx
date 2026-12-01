@@ -1,13 +1,15 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type FormEvent, useEffect, useMemo, useState, useTransition } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import {
   archiveIntervention,
+  clearCategoryDefaultPhoto,
   createCategory,
   createIntervention,
   updateIntervention,
+  uploadCategoryDefaultPhoto,
 } from "@/app/(app)/[orgSlug]/beheer/actions";
 import {
   EditableNumberCell,
@@ -54,6 +56,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { InfoHint } from "@/components/ui/info-hint";
 import { Modal, ModalActions } from "@/components/ui/modal";
+import { CATEGORY_DEFAULT_PHOTO_ACCEPTED_MIMES } from "@/lib/categories/default-photo";
 import { iconForCategory } from "@/lib/category-icons";
 import {
   CO2_FACTOR_COLUMN_HELP,
@@ -69,6 +72,8 @@ import { cn } from "@/lib/utils";
 
 export type SettingsCategory = {
   color: string;
+  defaultPhotoPath?: string | null;
+  defaultPhotoUrl?: string | null;
   id: string;
   name: string;
 };
@@ -210,6 +215,24 @@ export function InterventionsTab({ categories, interventions, orgSlug }: Interve
             )}
           </div>
         </header>
+
+        {categories.length > 0 ? (
+          <div className="mb-8 space-y-3 border-b border-border/40 pb-8">
+            <div className="space-y-1">
+              <h4 className={sectionLabelClassName}>Standaardfoto per categorie</h4>
+              <p className={sectionDescriptionClassName}>
+                Wordt getoond als een activiteit geen eigen foto heeft.
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {categories.map((category) => (
+                <li key={category.id}>
+                  <CategoryDefaultPhotoCard category={category} orgSlug={orgSlug} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
         {interventions.length === 0 ? (
           <EmptyState
@@ -644,6 +667,129 @@ function hasFieldChanged(
     default:
       return false;
   }
+}
+
+function CategoryDefaultPhotoCard({
+  category,
+  orgSlug,
+}: {
+  category: SettingsCategory;
+  orgSlug: string;
+}) {
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const accept = Array.from(CATEGORY_DEFAULT_PHOTO_ACCEPTED_MIMES).join(",");
+  const hasPhoto = Boolean(category.defaultPhotoUrl);
+
+  function handleUpload(file: File | null) {
+    if (!file || isPending) return;
+    setError(null);
+    const formData = new FormData();
+    formData.set("categoryId", category.id);
+    formData.set("photo", file);
+
+    startTransition(async () => {
+      try {
+        await uploadCategoryDefaultPhoto(orgSlug, formData);
+        router.refresh();
+      } catch (submitError) {
+        setError(getErrorMessage(submitError));
+      }
+    });
+  }
+
+  function handleClear() {
+    if (isPending || !hasPhoto) return;
+    setError(null);
+    startTransition(async () => {
+      try {
+        await clearCategoryDefaultPhoto(orgSlug, category.id);
+        router.refresh();
+      } catch (submitError) {
+        setError(getErrorMessage(submitError));
+      }
+    });
+  }
+
+  return (
+    <article className="flex gap-3 rounded-[1.25rem] border border-border/40 bg-card/60 p-3">
+      <div
+        className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-surface-container-low"
+        style={
+          hasPhoto
+            ? undefined
+            : {
+                background: `linear-gradient(145deg, color-mix(in srgb, ${category.color} 45%, white), #f6f8f2)`,
+              }
+        }
+      >
+        {hasPhoto ? (
+          <img
+            alt=""
+            className="h-full w-full object-cover"
+            src={category.defaultPhotoUrl ?? undefined}
+          />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center px-2 text-center text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Geen foto
+          </span>
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex min-w-0 items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-foreground">{category.name}</p>
+            {!hasPhoto ? (
+              <span className="mt-1 inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                Ontbreekt
+              </span>
+            ) : null}
+          </div>
+          <span
+            aria-hidden
+            className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{ backgroundColor: category.color }}
+          />
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <input
+            ref={inputRef}
+            accept={accept}
+            className="sr-only"
+            disabled={isPending}
+            type="file"
+            onChange={(event) => {
+              handleUpload(event.currentTarget.files?.[0] ?? null);
+              event.currentTarget.value = "";
+            }}
+          />
+          <Button
+            className="min-h-8 rounded-full px-3 text-xs"
+            disabled={isPending}
+            type="button"
+            variant="outline"
+            onClick={() => inputRef.current?.click()}
+          >
+            {isPending ? "Bezig…" : hasPhoto ? "Vervangen" : "Uploaden"}
+          </Button>
+          {hasPhoto ? (
+            <Button
+              className="min-h-8 rounded-full px-3 text-xs"
+              disabled={isPending}
+              type="button"
+              variant="ghost"
+              onClick={handleClear}
+            >
+              Verwijderen
+            </Button>
+          ) : null}
+        </div>
+        {error ? <FormError message={error} /> : null}
+      </div>
+    </article>
+  );
 }
 
 function CategoryIconSquare({

@@ -1,5 +1,5 @@
 /**
- * One-shot go-live SQL runner for lev-groep (C0 → 0017).
+ * One-shot go-live SQL runner for lev-groep (C0 → 0019).
  *
  * Safety:
  *   - No-op unless APPLY_GOLIVE_SQL=1
@@ -8,6 +8,10 @@
  *
  * C0 note: Supabase blocks direct DELETE on storage.objects, so photo wipe
  * uses the Storage API (service role) after the registrations DELETE.
+ *
+ * Numbering note: `0018_lev_team_renames_statusupdate.sql` is owned by the
+ * team-renames PR. Missing files are skipped so this runner stays safe until
+ * that PR lands; `0019_category_default_photos.sql` is this PR.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +30,9 @@ const SQL_AFTER_C0 = [
   "supabase/sql/0015_lev_themes_sahar.sql",
   "supabase/sql/0016_intervention_team_scope.sql",
   "supabase/sql/0017_lev_mockup_intervention_titles.sql",
-];
+  "supabase/sql/0018_lev_team_renames_statusupdate.sql",
+  "supabase/sql/0019_category_default_photos.sql",
+].filter((relativePath) => fs.existsSync(path.join(ROOT, relativePath)));
 
 function resolveConnectionString() {
   const raw =
@@ -108,7 +114,7 @@ async function main() {
     throw new Error("APPLY_GOLIVE_SQL=1 but POSTGRES_URL / POSTGRES_URL_NON_POOLING is missing");
   }
 
-  console.log("apply-golive-sql: starting C0 → 0017");
+  console.log("apply-golive-sql: starting C0 → 0019");
 
   const client = new pg.Client({
     connectionString,

@@ -21,6 +21,7 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 | `supabase/sql/0013_lev_dashboard_profile_copy.sql` | LEV dashboard-profielteksten voor slug `lev-groep` |
 | `supabase/sql/0014_lev_teams_december.sql` | LEV teams december: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal namen ongewijzigd |
 | `supabase/sql/0015_lev_themes_sahar.sql` | Sahar 6 thema’s + `categories.icon_key`; merge Afval; interventie-remap (**geen** `description`) |
+| `supabase/sql/0019_category_default_photos.sql` | `categories.default_photo_path` + public bucket `category-defaults`; LEV seed paths; recent-view kolom |
 | `supabase/sql/0016_intervention_team_scope.sql` | Junction `intervention_teams` + RLS + registrations INSERT vereist ≥1 team-link; lev-groep active×active seed |
 | `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Hernoem 3 interventies naar Sahar PDF/mock-up titels (geen factor-wijziging) |
 | `supabase/sql/runbooks/c0_wipe_lev_registrations.sql` | Optioneel destructief: wipe regs + storage-foto’s voor `lev-groep` (behoudt memberships) |
@@ -39,7 +40,7 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 - **memberships** (`id` pk, `org_id` fk, `user_id` fk -> `auth.users`, `role`, `created_at`; uniek op `(org_id, user_id)`)
 - **teams** (`id` pk, `org_id` fk, `name`, `is_archived`, timestamps; uniek op `(org_id, name)` en `(org_id, id)` voor composite FK)
 - **team_memberships** (`id` pk, `org_id` fk, `team_id` fk, `user_id` fk, `created_at`; uniek op `(team_id, user_id)`)
-- **categories** (`id` pk, `org_id` fk, `name`, `color` `#RRGGBB`, **`icon_key`** (nullable text, stable theme key), `is_archived`, timestamps; uniek op `(org_id, name)`). **Geen** `description`-kolom.
+- **categories** (`id` pk, `org_id` fk, `name`, `color` `#RRGGBB`, **`icon_key`** (nullable text, stable theme key), **`default_photo_path`** (nullable text: app-public `/assets/...` of storage-pad in bucket `category-defaults`), `is_archived`, timestamps; uniek op `(org_id, name)`). **Geen** `description`-kolom.
 - **interventions** (`id` pk, `org_id` fk, `category_id` fk via `(org_id, category_id) -> categories(org_id, id)`, `name`, **`eco_unit`** (tekst, 1–40 tekens), **`social_unit`** (tekst), `co2_factor_kg`, **`social_score_factor`** (≥ 0), `is_archived`, timestamps; uniek op `(org_id, name)`)
 - **intervention_teams** (`id` pk, `org_id` fk, `intervention_id` + `team_id` als composite FKs naar `(org_id, *)`, `created_at`; uniek op `(intervention_id, team_id)`). Scoping: **≥1 team verplicht** om te registreren (lege junction ≠ org-wide). Zie ADR 0014.
 - **registrations** (`id` pk, `org_id` fk, `team_id` + `intervention_id` als composite FKs naar `(org_id, *)`, `user_id` fk, **`quantity`** (eco, > 0), **`social_quantity`** (≥ 0), `happened_on`, `photo_path`, `note`, `co2_kg_cached`, **`social_score_cached`** (≥ 0), timestamps)
@@ -104,6 +105,7 @@ erDiagram
     text name
     text color
     text icon_key
+    text default_photo_path
     bool is_archived
   }
   interventions {

@@ -2,6 +2,7 @@
 
 import {
   archiveEntitySchema,
+  categoryDefaultPhotoSchema,
   categorySchema,
   categoryUpdateSchema,
   interventionSchema,
@@ -19,6 +20,13 @@ import { findOrCreateUserId } from "@/lib/admin-users";
 import { provisionOrgInvite } from "@/lib/auth/invite-membership";
 import { checkInviteRateLimit } from "@/lib/auth/invite-rate-limit";
 import { sendMagicLinkEmail } from "@/lib/auth/send-magic-link-email";
+import {
+  CATEGORY_DEFAULTS_BUCKET,
+  buildCategoryDefaultStoragePath,
+  isManagedCategoryDefaultStoragePath,
+  resolveCategoryDefaultPhotoUrl,
+  validateCategoryDefaultPhotoFile,
+} from "@/lib/categories/default-photo";
 import { getPublicSupabaseEnv } from "@/lib/env";
 import { getOrgContextBySlug } from "@/lib/organizations";
 import {
@@ -311,6 +319,106 @@ export async function archiveCategory(orgSlug: string, categoryId: string) {
     .eq("org_id", context.org.id)
     .eq("id", input.id);
 
+  revalidateOrgPaths(context.org.slug, context.org.publicShareSlug);
+}
+
+async function deleteManagedCategoryDefault(
+  writer: Awaited<ReturnType<typeof createClient>>,
+  path: string | null | undefined,
+  orgId: string,
+) {
+  if (!isManagedCategoryDefaultStoragePath(path, orgId) || !path) return;
+  const { error } = await writer.storage.from(CATEGORY_DEFAULTS_BUCKET).remove([path]);
+  if (error) {
+    console.error("[category-default-photo] delete failed", error.message);
+  }
+}
+
+export async function uploadCategoryDefaultPhoto(orgSlug: string, formData: FormData) {
+  const { context, writer } = await requireAdmin(orgSlug);
+  const input = categoryDefaultPhotoSchema.parse({
+    categoryId: formData.get("categoryId"),
+  });
+  const file = formData.get("photo");
+
+  if (!(file instanceof File) || file.size === 0) {
+    throw new Error("Kies een fotobestand.");
+  }
+
+  const validation = validateCategoryDefaultPhotoFile(file);
+  if (!validation.ok) {
+    throw new Error(validation.message);
+  }
+
+  const { data: category, error: categoryError } = await writer
+    .from("categories")
+    .select("id, default_photo_path")
+    .eq("org_id", context.org.id)
+    .eq("id", input.categoryId)
+    .eq("is_archived", false)
+    .maybeSingle();
+
+  if (categoryError || !category) {
+    throw new Error("Categorie niet gevonden.");
+  }
+
+  const storagePath = buildCategoryDefaultStoragePath(context.org.id, input.categoryId, file);
+  const { error: uploadError } = await writer.storage
+    .from(CATEGORY_DEFAULTS_BUCKET)
+    .upload(storagePath, file, {
+      cacheControl: "86400",
+      contentType: file.type,
+      upsert: false,
+    });
+
+  if (uploadError) {
+    console.error("[category-default-photo] upload failed", uploadError.message);
+    throw new Error("Standaardfoto uploaden lukte niet. Probeer het nog eens.");
+  }
+
+  const { error: updateError } = await writer
+    .from("categories")
+    .update({ default_photo_path: storagePath })
+    .eq("org_id", context.org.id)
+    .eq("id", input.categoryId);
+
+  if (updateError) {
+    await writer.storage.from(CATEGORY_DEFAULTS_BUCKET).remove([storagePath]);
+    console.error("[category-default-photo] update failed", updateError.message);
+    throw new Error("Standaardfoto kon niet worden opgeslagen.");
+  }
+
+  await deleteManagedCategoryDefault(writer, category.default_photo_path, context.org.id);
+  revalidateOrgPaths(context.org.slug, context.org.publicShareSlug);
+
+  const { NEXT_PUBLIC_SUPABASE_URL } = getPublicSupabaseEnv();
+  return {
+    defaultPhotoUrl: resolveCategoryDefaultPhotoUrl(storagePath, NEXT_PUBLIC_SUPABASE_URL),
+  };
+}
+
+export async function clearCategoryDefaultPhoto(orgSlug: string, categoryId: string) {
+  const { context, writer } = await requireAdmin(orgSlug);
+  const input = categoryDefaultPhotoSchema.parse({ categoryId });
+
+  const { data: category, error: categoryError } = await writer
+    .from("categories")
+    .select("id, default_photo_path")
+    .eq("org_id", context.org.id)
+    .eq("id", input.categoryId)
+    .maybeSingle();
+
+  if (categoryError || !category) {
+    throw new Error("Categorie niet gevonden.");
+  }
+
+  await writer
+    .from("categories")
+    .update({ default_photo_path: null })
+    .eq("org_id", context.org.id)
+    .eq("id", input.categoryId);
+
+  await deleteManagedCategoryDefault(writer, category.default_photo_path, context.org.id);
   revalidateOrgPaths(context.org.slug, context.org.publicShareSlug);
 }
 

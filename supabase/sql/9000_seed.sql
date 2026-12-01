@@ -132,11 +132,11 @@ cross join (values
 
 
 -- -----------------------------------------------------------------------------
--- 4. Categorieën — zes Sahar-thema's (+ icon_key; geen description)
+-- 4. Categorieën — zes Sahar-thema's (+ icon_key + default_photo_path)
 -- -----------------------------------------------------------------------------
 with org as (select id from public.organizations where slug = 'lev-groep')
-insert into public.categories (org_id, name, color, icon_key)
-select org.id, c.name, c.color, c.icon_key
+insert into public.categories (org_id, name, color, icon_key, default_photo_path)
+select org.id, c.name, c.color, c.icon_key, '/assets/category-defaults/' || c.icon_key || '.jpg'
 from org
 cross join (values
   ('Energie',                       '#ea580c', 'energie'),
