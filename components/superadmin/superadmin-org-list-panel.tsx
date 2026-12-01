@@ -24,7 +24,7 @@ export function SuperadminOrgListPanel({ organizations }: { organizations: Organ
       title="Tenant-overzicht"
     >
       {organizations.length === 0 ? (
-        <p className="rounded-[1.5rem] bg-card p-6 text-sm text-muted-foreground shadow-[0_20px_40px_rgba(54,50,45,0.04)]">
+        <p className="rounded-[1.5rem] border border-primary/15 bg-card p-6 text-sm text-muted-foreground">
           Er zijn nog geen organisaties aangemaakt.
         </p>
       ) : (

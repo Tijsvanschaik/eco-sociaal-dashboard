@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { panelShellClassName } from "@/lib/ui/panel-shell";
 import { cn } from "@/lib/utils";
 
 export function PanelSkeleton({
@@ -13,14 +14,7 @@ export function PanelSkeleton({
   contentClassName?: string;
 }) {
   return (
-    <section
-      aria-busy="true"
-      aria-label="Laden"
-      className={cn(
-        "rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-8",
-        className,
-      )}
-    >
+    <section aria-busy="true" aria-label="Laden" className={cn(panelShellClassName, className)}>
       <header className="flex items-start gap-3">
         <Skeleton className="h-10 w-10 shrink-0 rounded-xl" />
         <div className="min-w-0 flex-1 space-y-2">

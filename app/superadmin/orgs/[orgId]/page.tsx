@@ -145,7 +145,7 @@ export default async function SuperadminOrgDetailPage({ params }: { params: Para
           title="Recente registraties"
         >
           {data.recentRegistrations.length === 0 ? (
-            <p className="rounded-[1.5rem] bg-card p-6 text-sm text-muted-foreground shadow-[0_20px_40px_rgba(54,50,45,0.04)]">
+            <p className="rounded-[1.5rem] border border-primary/15 bg-card p-6 text-sm text-muted-foreground">
               Nog geen registraties beschikbaar.
             </p>
           ) : (

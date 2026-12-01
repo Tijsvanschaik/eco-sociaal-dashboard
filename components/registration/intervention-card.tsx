@@ -24,11 +24,11 @@ export function InterventionCard({
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        "group relative flex h-full w-full flex-col items-center justify-between gap-2 rounded-[1.25rem] border-2 bg-card p-3 text-center shadow-[0_12px_30px_rgba(54,50,45,0.04)] transition-all",
-        "max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-2.5 max-sm:rounded-xl max-sm:p-2.5 max-sm:text-left sm:min-h-[7.5rem]",
+        "group relative flex h-full w-full flex-col items-center justify-between gap-2.5 rounded-[1.25rem] border bg-card p-3.5 text-center shadow-[0_12px_30px_rgba(54,50,45,0.04)] transition-all",
+        "max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-2.5 max-sm:rounded-xl max-sm:p-3 max-sm:text-left sm:min-h-[8rem]",
         selected
           ? "border-primary bg-primary/10 shadow-[0_12px_30px_rgba(54,50,45,0.12)]"
-          : "border-transparent hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(54,50,45,0.08)]",
+          : "border-border/70 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_10px_24px_rgba(54,50,45,0.08)]",
       )}
     >
       {selected ? (
@@ -36,7 +36,7 @@ export function InterventionCard({
           aria-hidden
           className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm"
         >
-          <Icon name="check" className="text-sm" filled />
+          <Icon name="check" tone="wit" className="text-sm" filled />
         </span>
       ) : null}
       <span
@@ -54,7 +54,12 @@ export function InterventionCard({
               }
         }
       >
-        <Icon name={icon} filled className="text-xl sm:text-2xl" />
+        <Icon
+          name={icon}
+          filled
+          tone={selected ? "wit" : "groen"}
+          className="text-xl sm:text-2xl"
+        />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="line-clamp-2 text-xs font-extrabold leading-tight text-foreground sm:text-sm">

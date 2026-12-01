@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Icon } from "@/components/ui/icon";
+import { panelShellClassName } from "@/lib/ui/panel-shell";
 import { cn } from "@/lib/utils";
 
 type Tone = "primary" | "tertiary" | "neutral";
@@ -17,10 +18,8 @@ export type DashboardPanelProps = {
 };
 
 /**
- * Kaart-schil in dezelfde visuele taal als het impact-overzichtblok:
- * `bg-surface-container-low` (zelfde als sidebar / outer ImpactOverviewCard),
- * `rounded-[2rem]`, zachte shadow, warme icon-badge. Inset-content blijft
- * lichter via geneste `bg-card` waar nodig.
+ * Large content panel: white + thin green border (LEV feel).
+ * Mint/lavender stays on tiles and icon badges, not the outer shell.
  */
 export function DashboardPanel({
   action,
@@ -40,17 +39,12 @@ export function DashboardPanel({
         : "bg-primary-container text-primary";
 
   return (
-    <section
-      className={cn(
-        "rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-8",
-        className,
-      )}
-    >
+    <section className={cn(panelShellClassName, className)}>
       <header className="flex items-start gap-3">
         {icon ? (
           <span
             className={cn(
-              "flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] shadow-sm",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
               iconToneClass,
             )}
           >
@@ -58,7 +52,9 @@ export function DashboardPanel({
           </span>
         ) : null}
         <div className="min-w-0 flex-1">
-          <h3 className="text-xl font-extrabold tracking-tight text-foreground">{title}</h3>
+          <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
+            {title}
+          </h3>
           {description ? (
             <p className="mt-0.5 text-xs font-medium text-muted-foreground">{description}</p>
           ) : null}

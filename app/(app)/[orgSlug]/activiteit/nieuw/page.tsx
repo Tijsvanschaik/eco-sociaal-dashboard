@@ -37,7 +37,7 @@ export default async function NewActivityPage({ params }: { params: Params }) {
 
 function EmptyState({ canManage, orgSlug }: { canManage: boolean; orgSlug: string }) {
   return (
-    <div className="mx-6 flex flex-col items-center gap-4 rounded-[2rem] bg-surface-container-low px-6 py-10 text-center shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:mx-10">
+    <div className="mx-6 flex flex-col items-center gap-4 rounded-[2rem] border border-primary/15 bg-card px-6 py-10 text-center sm:mx-10">
       <span className="flex h-11 w-11 items-center justify-center rounded-[1rem] bg-primary-container text-primary shadow-sm">
         <Icon name="inventory_2" filled className="text-2xl" />
       </span>

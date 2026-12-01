@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-const insetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)]";
+const insetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";
 
 type MetricTone = "primary" | "tertiary" | "neutral";
 

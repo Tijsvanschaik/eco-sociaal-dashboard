@@ -70,8 +70,8 @@ export function RegistrationFeaturedHero({
       className={cn(
         "flex w-full min-w-0 flex-col overflow-hidden bg-card lg:flex-row",
         kiosk
-          ? "h-full min-h-0 flex-1 rounded-xl shadow-sm lg:min-h-0 lg:rounded-2xl xl:rounded-[2rem] xl:shadow-md"
-          : "min-h-[220px] rounded-[2rem] shadow-[0_20px_40px_rgba(54,50,45,0.04)]",
+          ? "h-full min-h-0 flex-1 rounded-xl border border-primary/15 lg:min-h-0 lg:rounded-2xl xl:rounded-[2rem]"
+          : "min-h-[220px] rounded-[2rem] border border-primary/15",
       )}
       data-testid="registration-featured-hero"
     >
@@ -96,9 +96,9 @@ export function RegistrationFeaturedHero({
 
         {kiosk && recentMeta ? (
           <div className="pointer-events-none absolute left-0 top-0 z-10 max-w-[min(94%,30rem)] p-3 sm:max-w-[min(92%,32rem)] sm:p-4 lg:p-5 xl:p-6">
-            <div className="rounded-[2rem] bg-surface-container-low/95 px-4 py-3 shadow-[0_20px_40px_rgba(54,50,45,0.12)] ring-1 ring-black/[0.06] backdrop-blur-sm sm:px-5 sm:py-3.5 xl:px-6 xl:py-4">
+            <div className="rounded-[2rem] border border-primary/15 bg-surface-container-low/95 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-3.5 xl:px-6 xl:py-4">
               <header className="flex items-start gap-3 xl:gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-primary-container text-primary shadow-sm xl:h-12 xl:w-12 xl:rounded-[1.1rem]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-primary-container text-primary xl:h-12 xl:w-12 xl:rounded-[1.1rem]">
                   <Icon name="history" filled className="text-[22px] xl:text-[26px]" />
                 </span>
                 <div className="min-w-0 flex-1">

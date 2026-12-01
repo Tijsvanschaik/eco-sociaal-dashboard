@@ -49,6 +49,7 @@ export function formatRegistrationDate(isoDate: string): string {
   return new Intl.DateTimeFormat("nl-NL", {
     day: "numeric",
     month: "long",
+    year: "numeric",
     timeZone: "UTC",
   }).format(date);
 }
@@ -85,12 +86,23 @@ export function RegistrationCard({
     teamLabel,
   } = registration;
 
+  const quantitySummary = [
+    `${formatRegistrationQuantity(quantity)}${ecoUnit ? ` ${formatRegistrationUnit(ecoUnit)}` : ""}`,
+    socialQuantity > 0
+      ? `${formatRegistrationQuantity(socialQuantity)}${
+          socialUnit ? ` ${formatRegistrationUnit(socialUnit)}` : ""
+        }`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
-    <article className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)] transition-transform hover:-translate-y-0.5">
+    <article className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-primary/15 bg-card transition-transform hover:-translate-y-0.5">
       <div
         className={cn(
           "relative w-full shrink-0 overflow-hidden",
-          compact ? "aspect-[4/3]" : "aspect-[4/3]",
+          compact ? "aspect-[16/10]" : "aspect-[16/10]",
         )}
       >
         {photoUrl ? (
@@ -104,40 +116,20 @@ export function RegistrationCard({
           <RegistrationPlaceholder color={categoryColor} id={id} />
         )}
         {photoCredit ? (
-          <p className="absolute bottom-3 left-4 z-10 max-w-[70%] truncate rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+          <p className="absolute bottom-3 right-3 z-10 max-w-[75%] truncate rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
             Foto: {photoCredit}
           </p>
         ) : null}
-        {categoryName ? (
-          <span
-            className="absolute left-4 top-4 z-10 md:bottom-4 md:top-auto inline-flex max-w-[calc(100%-2rem)] items-center gap-1.5 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground shadow-sm backdrop-blur-sm"
-            style={{
-              // subtiele tint naar de categoriekleur
-              boxShadow: categoryColor ? `0 0 0 1px ${categoryColor}33` : undefined,
-            }}
-          >
-            <span
-              aria-hidden
-              className="h-2 w-2 shrink-0 rounded-full"
-              style={{ backgroundColor: categoryColor ?? "var(--primary)" }}
-            />
-            <span className="truncate">{categoryName}</span>
-          </span>
-        ) : null}
-        <div className="absolute inset-x-3 bottom-3 z-10 flex items-start justify-between gap-2 sm:inset-x-4 sm:bottom-4 md:inset-x-4 md:bottom-auto md:top-4">
-          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-xs font-extrabold text-primary shadow-sm backdrop-blur-sm sm:px-3 sm:text-sm">
-            <Icon name="eco" filled className="shrink-0 text-sm sm:text-base" />
-            {formatRegistrationCo2Kg(co2KgCached)} kg
-          </span>
-          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-xs font-extrabold text-tertiary shadow-sm backdrop-blur-sm sm:px-3 sm:text-sm">
-            <Icon name="favorite" filled tone="paars" className="shrink-0 text-sm sm:text-base" />
-            {formatRegistrationSocialScore(socialScoreCached)} punten
-          </span>
-        </div>
       </div>
 
-      <div className={cn("flex min-h-0 flex-1 flex-col", compact ? "gap-2 p-4" : "gap-3 p-5")}>
-        <div>
+      <div className={cn("flex min-h-0 flex-1 flex-col", compact ? "gap-2.5 p-4" : "gap-3 p-5")}>
+        {categoryName ? (
+          <span className="inline-flex w-fit max-w-full items-center truncate rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-on-primary-container">
+            {categoryName}
+          </span>
+        ) : null}
+
+        <div className="space-y-1">
           <h3
             className={cn(
               "line-clamp-2 font-extrabold tracking-tight text-foreground",
@@ -146,38 +138,36 @@ export function RegistrationCard({
           >
             {interventionLabel}
           </h3>
-          <p className="mt-1 text-xs text-muted-foreground">
-            <span className="font-semibold text-primary">Eco</span>
-            {" · "}
-            {formatRegistrationQuantity(quantity)}
-            {ecoUnit ? ` ${formatRegistrationUnit(ecoUnit)}` : ""}
-            {socialQuantity > 0 ? (
-              <>
-                {" · "}
-                <span className="font-semibold text-tertiary">Sociaal</span>
-                {" · "}
-                {formatRegistrationQuantity(socialQuantity)}
-                {socialUnit ? ` ${formatRegistrationUnit(socialUnit)}` : ""}
-              </>
-            ) : null}
-          </p>
+          <p className="text-xs text-muted-foreground sm:text-sm">{quantitySummary}</p>
         </div>
 
         {note ? (
           <p
             className={cn(
-              "rounded-[1rem] bg-surface-container-low px-3 text-foreground leading-relaxed",
-              compact ? "py-2.5 text-xs" : "py-3.5 text-sm",
+              "text-foreground leading-relaxed",
+              compact ? "line-clamp-3 text-xs" : "line-clamp-4 text-sm",
             )}
           >
             {note}
           </p>
         ) : null}
 
+        <div className={cn("flex flex-wrap items-center gap-2", compact ? "pt-0.5" : "pt-1")}>
+          <ImpactPill
+            icon="eco"
+            label={`${formatRegistrationCo2Kg(co2KgCached)} kg CO₂`}
+            tone="eco"
+          />
+          <ImpactPill
+            icon="favorite"
+            label={`${formatRegistrationSocialScore(socialScoreCached)} punten`}
+            tone="social"
+          />
+        </div>
+
         <dl
           className={cn(
-            "mt-auto grid grid-cols-1 border-t border-border text-sm",
-            compact ? "gap-1.5 pt-2" : "gap-2 pt-3",
+            "mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-sm",
             editHref && (compact ? "pr-10" : "pr-11"),
           )}
         >
@@ -202,9 +192,39 @@ export function RegistrationCard({
   );
 }
 
+function ImpactPill({
+  icon,
+  label,
+  tone,
+}: {
+  icon: string;
+  label: string;
+  tone: "eco" | "social";
+}) {
+  const isEco = tone === "eco";
+  return (
+    <span
+      className={cn(
+        "inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold sm:text-sm",
+        isEco
+          ? "border-primary/25 bg-primary-container text-primary"
+          : "border-tertiary/25 bg-tertiary-container text-tertiary",
+      )}
+    >
+      <Icon
+        name={icon}
+        filled
+        tone={isEco ? "groen" : "paars"}
+        className="shrink-0 text-sm sm:text-base"
+      />
+      {label}
+    </span>
+  );
+}
+
 function MetaRow({ icon, label }: { icon: string; label: string }) {
   return (
-    <div className="flex items-center gap-2 text-muted-foreground">
+    <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
       <Icon name={icon} className="text-base text-primary" filled />
       <span className="truncate font-medium text-foreground">{label}</span>
     </div>

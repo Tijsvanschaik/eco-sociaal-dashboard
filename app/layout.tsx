@@ -65,7 +65,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" className={googleSans.variable} suppressHydrationWarning>
+    <html
+      lang="nl"
+      className={`${googleSans.variable} ${googleSans.className}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <PwaRoot>{children}</PwaRoot>

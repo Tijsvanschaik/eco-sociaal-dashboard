@@ -40,7 +40,7 @@ export function SuperadminResetRegistrationsPanel({ orgId, registrationCount }: 
       iconTone="neutral"
       title="Gevarenzone"
     >
-      <div className="space-y-4 rounded-[1.5rem] bg-card p-5 shadow-[0_20px_40px_rgba(54,50,45,0.04)]">
+      <div className="space-y-4 rounded-[1.5rem] border border-primary/15 bg-card p-5">
         <p className="text-sm text-muted-foreground">
           Huidig aantal registraties:{" "}
           <span className="font-semibold text-foreground">{registrationCount}</span>

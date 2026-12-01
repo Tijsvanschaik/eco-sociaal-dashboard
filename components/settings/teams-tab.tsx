@@ -40,27 +40,36 @@ export type SettingsTeam = {
 type ArchiveModalState = { type: "closed" } | { type: "archive-team"; team: SettingsTeam };
 
 type TeamsTabProps = {
+  memberships: Array<{ user_id: string; role: "admin" | "worker" | string }>;
   orgSlug: string;
   teamMemberships: Array<{ team_id: string; user_id: string }>;
   teams: SettingsTeam[];
 };
 
-export function TeamsTab({ orgSlug, teamMemberships, teams }: TeamsTabProps) {
+export function TeamsTab({ memberships, orgSlug, teamMemberships, teams }: TeamsTabProps) {
   const router = useRouter();
   const [createOpen, setCreateOpen] = useState(false);
   const [archiveModal, setArchiveModal] = useState<ArchiveModalState>({ type: "closed" });
 
+  /** Count only workers linked to a team — admins are org-wide and excluded. */
+  const workerTeamMemberships = useMemo(() => {
+    const workerIds = new Set(
+      memberships.filter((membership) => membership.role === "worker").map((m) => m.user_id),
+    );
+    return teamMemberships.filter((item) => workerIds.has(item.user_id));
+  }, [memberships, teamMemberships]);
+
   const memberCountByTeam = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const item of teamMemberships) {
+    for (const item of workerTeamMemberships) {
       counts.set(item.team_id, (counts.get(item.team_id) ?? 0) + 1);
     }
     return counts;
-  }, [teamMemberships]);
+  }, [workerTeamMemberships]);
 
   const totalMembers = useMemo(
-    () => new Set(teamMemberships.map((item) => item.user_id)).size,
-    [teamMemberships],
+    () => new Set(workerTeamMemberships.map((item) => item.user_id)).size,
+    [workerTeamMemberships],
   );
 
   return (
@@ -73,7 +82,7 @@ export function TeamsTab({ orgSlug, teamMemberships, teams }: TeamsTabProps) {
             className="min-h-10 rounded-full px-4"
             onClick={() => setCreateOpen(true)}
           >
-            <Icon name="add" className="text-base" />
+            <Icon name="add" tone="wit" className="text-base" />
             Nieuw team
           </Button>
         }

@@ -9,7 +9,7 @@ const root = resolve(__dirname, "..");
 const svgPath = resolve(root, "public/icons/icon.svg");
 const svg = await readFile(svgPath);
 
-async function writePng(outPath, size, extend = 0, extendColor = "#ffa6d2") {
+async function writePng(outPath, size, extend = 0, extendColor = "#FFFFFF") {
   let pipeline = sharp(svg).resize(size, size);
 
   if (extend > 0) {

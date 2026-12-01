@@ -13,5 +13,4 @@ export function SectionDescription({ children }: { children: React.ReactNode }) 
 }
 
 /** Witte inset-kaart — zelfde hoek/schaduw als impact-overview FactTiles. */
-export const registrationInsetPanelClassName =
-  "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)]";
+export const registrationInsetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";

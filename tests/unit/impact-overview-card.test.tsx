@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ImpactOverviewCard } from "@/components/dashboard/impact-overview-card";
@@ -67,24 +67,24 @@ describe("<ImpactOverviewCard />", () => {
     expect(
       screen.getByRole("heading", { name: /191\s*bomen geplant/i, level: 2 }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Eco score")).toBeInTheDocument();
+    expect(screen.getByText("Ecoscore")).toBeInTheDocument();
     expect(screen.getByText("Sociale score")).toBeInTheDocument();
+    expect(screen.getByText(/Zoveel CO₂ hebben we samen bespaard in 2026/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Dit is de som van de CO₂-impact van alle registraties/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Dit is de som van alle sociale impact van alle registraties/i),
+      screen.getByText(/Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen/i),
     ).toBeInTheDocument();
     expect(screen.getByText("4.200")).toBeInTheDocument();
     expect(screen.getByText("LEV Helmond")).toBeInTheDocument();
     expect(screen.getByText("LEV Asten")).toBeInTheDocument();
     expect(screen.getByTitle("3.000 kg CO₂")).toBeInTheDocument();
     expect(screen.getByTitle("40 punten")).toBeInTheDocument();
+    expect(screen.getByText("3.000 kg CO₂")).toBeInTheDocument();
+    expect(screen.getByText("40 punten")).toBeInTheDocument();
     expect(screen.getByText(/Eco · kg CO/i)).toBeInTheDocument();
     expect(screen.getByText("Sociaal · punten")).toBeInTheDocument();
   });
 
-  it("toont 'Toon alle'-knop pas bij meer dan 5 teams", () => {
+  it("toont alle teams zonder expand-toggle", () => {
     const many = Array.from({ length: 7 }, (_, i) =>
       makeTeam(`team-${i}`, `Team ${i + 1}`, 100 - i),
     );
@@ -101,13 +101,9 @@ describe("<ImpactOverviewCard />", () => {
     );
 
     expect(screen.getByText("Team 1")).toBeInTheDocument();
-    expect(screen.getByText("Team 5")).toBeInTheDocument();
-    expect(screen.queryByText("Team 6")).not.toBeInTheDocument();
-
-    const toggle = screen.getByRole("button", { name: /toon alle 7 teams/i });
-    fireEvent.click(toggle);
-    expect(screen.getByText("Team 6")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /toon minder/i })).toBeInTheDocument();
+    expect(screen.getByText("Team 7")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /toon alle/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /toon minder/i })).not.toBeInTheDocument();
   });
 
   it("toont een lege-staat wanneer er geen teamdata is", () => {
@@ -126,7 +122,7 @@ describe("<ImpactOverviewCard />", () => {
     expect(screen.getByText(/zodra de eerste registraties binnenrollen/i)).toBeInTheDocument();
   });
 
-  it("beperkt zichtbare teams op tv/kiosk aan de beschikbare lijsthoogte", () => {
+  it("toont alle teams op tv/kiosk zonder expand-toggle", () => {
     const many = Array.from({ length: 10 }, (_, i) =>
       makeTeam(`team-${i}`, `Team ${i + 1}`, 100 - i),
     );
@@ -145,9 +141,7 @@ describe("<ImpactOverviewCard />", () => {
     );
 
     expect(screen.getByText("Team 1")).toBeInTheDocument();
-    expect(screen.getByText("Team 5")).toBeInTheDocument();
-    expect(screen.queryByText("Team 6")).not.toBeInTheDocument();
-    expect(screen.queryByText("Team 10")).not.toBeInTheDocument();
+    expect(screen.getByText("Team 10")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /toon alle/i })).not.toBeInTheDocument();
   });
 

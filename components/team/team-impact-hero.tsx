@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-const impactInsetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)]";
+const impactInsetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";
 
 function formatKg(kg: number): string {
   return new Intl.NumberFormat("nl-NL", {
@@ -28,14 +28,14 @@ export type TeamImpactHeroProps = {
 };
 
 export function TeamImpactHero({
-  periodLabel,
+  periodLabel: _periodLabel,
   registrationCount,
   teamName,
   totalCo2Kg,
   totalSocialScore,
 }: TeamImpactHeroProps) {
   return (
-    <section className="rounded-[2rem] bg-surface-container-low p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-8">
+    <section className="rounded-[2rem] border border-primary/15 bg-card p-6 sm:p-8">
       <div className="space-y-6">
         <div className="space-y-2">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
@@ -44,9 +44,6 @@ export function TeamImpactHero({
           <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             {teamName}
           </h2>
-          <p className="text-sm font-medium text-muted-foreground">
-            Overzicht van registraties en impact · {periodLabel}
-          </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-3">

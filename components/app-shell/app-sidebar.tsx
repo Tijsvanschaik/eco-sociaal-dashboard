@@ -136,8 +136,8 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
         aria-label="Hoofdnavigatie"
         aria-expanded={!isCollapsed}
         className={cn(
-          "fixed top-0 left-0 z-30 hidden h-dvh flex-col rounded-r-2xl bg-surface-container-low shadow-[20px_0_40px_rgba(54,50,45,0.04)] transition-all duration-300 ease-in-out md:flex",
-          isCollapsed ? "w-[4.5rem]" : "w-72",
+          "fixed top-0 left-0 z-40 hidden h-dvh flex-col rounded-r-2xl bg-surface-container-low shadow-[20px_0_40px_rgba(54,50,45,0.04)] transition-all duration-300 ease-in-out md:flex",
+          isCollapsed ? "w-[4.5rem] overflow-visible" : "w-72",
         )}
       >
         {sidebar && (
@@ -145,15 +145,16 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
             type="button"
             onClick={sidebar.toggle}
             aria-label={isCollapsed ? "Sidebar uitklappen" : "Sidebar inklappen"}
-            className="absolute top-1/2 right-0 z-40 inline-flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border/60 bg-card text-primary shadow-md transition hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="absolute top-1/2 right-0 z-50 inline-flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border/60 bg-card text-primary shadow-md transition hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <Icon name={isCollapsed ? "chevron_right" : "chevron_left"} />
           </button>
         )}
         <div
           className={cn(
-            "flex min-h-0 flex-1 flex-col overflow-y-auto",
-            isCollapsed ? "gap-4 p-3" : "gap-8 p-6",
+            "flex min-h-0 flex-1 flex-col",
+            // Collapsed hover labels sit outside the rail; overflow-y-auto would clip them.
+            isCollapsed ? "gap-4 overflow-visible p-3" : "gap-8 overflow-y-auto p-6",
           )}
         >
           <SidebarBody
@@ -167,16 +168,18 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
         </div>
       </nav>
 
-      {isCollapsed && cta && (
+      {isCollapsed && cta && !shouldHideRegistrationCta(pathname) && (
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:flex">
           <Button
             asChild
             variant="brand"
-            className="pointer-events-auto h-auto gap-2 px-6 py-3.5 text-base shadow-lg"
+            className="pointer-events-auto h-auto gap-3 px-3 py-2.5 text-base"
           >
             <Link href={cta.href}>
-              <Icon name={cta.icon} />
-              <span>{cta.label}</span>
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
+                <Icon name={cta.icon} tone="wit" />
+              </span>
+              <span className="pr-2">{cta.label}</span>
             </Link>
           </Button>
         </div>
@@ -220,19 +223,24 @@ function SidebarBody({
         ))}
       </div>
 
-      {cta && (
+      {cta && !shouldHideRegistrationCta(pathname) && (
         <div className={cn("pt-2", isCollapsed && "flex justify-center")}>
           {isCollapsed ? (
-            <Button asChild variant="brand" className="h-11 w-11 shrink-0 p-0">
-              <Link href={cta.href} title={cta.label} aria-label={cta.label} onClick={onNavigate}>
-                <Icon name={cta.icon} />
-              </Link>
-            </Button>
+            <div className="group relative flex justify-center">
+              <Button asChild variant="brand" className="h-11 w-11 shrink-0 p-0">
+                <Link href={cta.href} aria-label={cta.label} onClick={onNavigate}>
+                  <Icon name={cta.icon} tone="wit" />
+                </Link>
+              </Button>
+              <CollapsedSidebarTooltip label={cta.label} />
+            </div>
           ) : (
-            <Button asChild variant="brand" className="h-auto w-full gap-2 px-6 py-3.5 text-base">
+            <Button asChild variant="brand" className="h-auto w-full gap-3 px-3 py-2.5 text-base">
               <Link href={cta.href} onClick={onNavigate}>
-                <Icon name={cta.icon} />
-                <span>{cta.label}</span>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
+                  <Icon name={cta.icon} tone="wit" />
+                </span>
+                <span className="pr-2">{cta.label}</span>
               </Link>
             </Button>
           )}
@@ -285,16 +293,21 @@ function SidebarItemRenderer({
   if (item.kind === "form") {
     return (
       <form action={item.action} method="post" className="block">
-        <button
-          type="submit"
-          data-slot="sidebar-item"
-          title={isCollapsed ? item.label : undefined}
-          aria-label={isCollapsed ? item.label : undefined}
-          className={cn(itemClassName, "text-muted-foreground hover:bg-card/60 hover:text-primary")}
-        >
-          <Icon className={iconClassName} name={item.icon} />
-          <span className={cn(isCollapsed && "sr-only")}>{item.label}</span>
-        </button>
+        <div className={cn(isCollapsed && "group relative flex justify-center")}>
+          <button
+            type="submit"
+            data-slot="sidebar-item"
+            aria-label={isCollapsed ? item.label : undefined}
+            className={cn(
+              itemClassName,
+              "text-muted-foreground hover:bg-card/60 hover:text-primary",
+            )}
+          >
+            <Icon className={iconClassName} name={item.icon} />
+            <span className={cn(isCollapsed && "sr-only")}>{item.label}</span>
+          </button>
+          {isCollapsed ? <CollapsedSidebarTooltip label={item.label} /> : null}
+        </div>
       </form>
     );
   }
@@ -302,26 +315,39 @@ function SidebarItemRenderer({
   const isActive = isItemActive(item, pathname);
 
   return (
-    <Link
-      href={item.href}
-      aria-current={isActive ? "page" : undefined}
-      aria-label={isCollapsed ? item.label : undefined}
-      title={isCollapsed ? item.label : undefined}
-      target={item.external ? "_blank" : undefined}
-      rel={item.external ? "noopener noreferrer" : undefined}
-      data-slot="sidebar-item"
-      data-active={isActive ? "true" : undefined}
-      onClick={onNavigate}
-      className={cn(
-        itemClassName,
-        isActive
-          ? "bg-card font-bold text-primary shadow-sm"
-          : "text-muted-foreground hover:bg-card/60 hover:text-primary",
-      )}
+    <div className={cn(isCollapsed && "group relative flex justify-center")}>
+      <Link
+        href={item.href}
+        aria-current={isActive ? "page" : undefined}
+        aria-label={isCollapsed ? item.label : undefined}
+        target={item.external ? "_blank" : undefined}
+        rel={item.external ? "noopener noreferrer" : undefined}
+        data-slot="sidebar-item"
+        data-active={isActive ? "true" : undefined}
+        onClick={onNavigate}
+        className={cn(
+          itemClassName,
+          isActive
+            ? "bg-card font-bold text-primary shadow-sm"
+            : "text-muted-foreground hover:bg-card/60 hover:text-primary",
+        )}
+      >
+        <Icon className={iconClassName} filled={isActive} name={item.icon} />
+        <span className={cn(isCollapsed && "sr-only")}>{item.label}</span>
+      </Link>
+      {isCollapsed ? <CollapsedSidebarTooltip label={item.label} /> : null}
+    </div>
+  );
+}
+
+function CollapsedSidebarTooltip({ label }: { label: string }) {
+  return (
+    <span
+      role="tooltip"
+      className="pointer-events-none absolute left-full top-1/2 z-[60] ml-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
     >
-      <Icon className={iconClassName} filled={isActive} name={item.icon} />
-      <span className={cn(isCollapsed && "sr-only")}>{item.label}</span>
-    </Link>
+      {label}
+    </span>
   );
 }
 
@@ -330,4 +356,12 @@ function isItemActive(item: SidebarLinkItem, pathname: string) {
   const prefix = item.matchPrefix ?? item.href;
   if (prefix === "/") return pathname === "/";
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+/** Hide the “Activiteit registreren” CTA while already in the registration flow. */
+function shouldHideRegistrationCta(pathname: string) {
+  return (
+    pathname.includes("/activiteit/nieuw") ||
+    /\/activiteiten\/[^/]+\/bewerken(?:\/|$)/.test(pathname)
+  );
 }

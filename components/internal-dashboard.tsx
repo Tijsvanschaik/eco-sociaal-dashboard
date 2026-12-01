@@ -78,7 +78,7 @@ export function InternalDashboard({
           className="pointer-events-auto h-auto gap-2 px-6 py-3.5 text-base"
         >
           <Link href={`/${orgSlug}/activiteit/nieuw`}>
-            <Icon name="add" />
+            <Icon name="add" tone="wit" />
             <span>Activiteit registreren</span>
           </Link>
         </Button>

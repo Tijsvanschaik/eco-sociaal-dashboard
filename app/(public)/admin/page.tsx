@@ -34,7 +34,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: S
   return (
     <div className="min-h-dvh bg-background p-4 md:p-6">
       <div className="mx-auto flex h-[calc(100dvh-2rem)] w-full max-w-screen-2xl flex-col md:h-[calc(100dvh-3rem)] md:flex-row md:gap-6">
-        <main className="relative flex h-full w-full flex-col rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)] md:w-1/2">
+        <main className="relative flex h-full w-full flex-col rounded-[2rem] border border-primary/15 bg-card md:w-1/2">
           <header className="flex flex-row items-center justify-between gap-3 p-6 md:p-8">
             <Link
               href="/"

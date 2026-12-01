@@ -47,13 +47,14 @@ export function LevFooterMark({ className, height = 40, variant = "wordmark" }: 
   const isMark = variant === "mark";
   return (
     <Image
-      src={isMark ? "/brand/mark-levgroep.png" : "/brand/logo-levgroep.png"}
+      src={isMark ? "/brand/mark-levgroep.svg" : "/brand/logo-levgroep.svg"}
       alt="LEVgroep"
       width={isMark ? 48 : 200}
       height={height}
       className={cn("block w-auto", className)}
       style={{ height }}
       priority
+      unoptimized
     />
   );
 }

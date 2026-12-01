@@ -905,3 +905,28 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Go-live plan (store): `docs/plan-go-live-december.md` — **APPROVED** 2026-12-01
 - [x] Renée/Sahar/Ron/Ronald locked as admins → all active teams; sync script updated
 - [ ] Live C0→0017 + user APPLY + starterregs APPLY (execution)
+
+## Fase — Design finetunes (post huisstijl #3+#4) — 2026-12-01
+
+- [x] Favicon/PWA-icons → ECO SOCIAAL hart+blad; LEV-mark sidebar transparant
+- [x] CTA-contrast: witte iconen/tekst op donkergroene buttons; duidelijkere inactive pills
+- [x] Google Sans forceren (`next/font` className + inherit op form controls)
+- [x] Gestapelde aparte eco/social team-balken (Sahar 03)
+- [x] Sterkere mint dashboard-surface vs witte page bg
+- [x] Ecoscore/Sociale-score tegels in Sahar-stijl + copy
+- [x] Welkomstcallout met ECO SOCIAAL-logo
+- [x] Activiteitenkaarten Sahar-layout (categoriepill, impactpills, meta)
+- [x] Registratieflow: rustiger hiërarchie; CTA verborgen op registratiepagina’s
+
+## Fase — Design finetunes 2 (PR #6 rebase) — 2026-12-01
+
+- [x] Pagina-achtergrond wit (geen mint island)
+- [x] Favicon: LEV-klaver op wit
+- [x] Activiteitspills inline; 4 kolommen PC; kortere foto’s
+- [x] Welcome: logo + titel gestapeld; kortere band
+- [x] Settings: EOD-baseline UI weg; org-logo-upload weg (LEVgroep fixed)
+- [x] Missie kort: gelabeld als fallback
+- [x] Teamleden-telling: alleen workers gekoppeld aan team
+- [x] Feel: witte panelen + dunne groene rand; island crop; sidebar tooltips; paarse footer in main; filters/subtitles cleanup
+- [x] Favicon terug naar EcoSociaal beeldmerk (LEV-klaver = sidebar chrome)
+- [x] Welcome-band: decor links groot; meer rechter padding; flat panels (geen drop-shadow)

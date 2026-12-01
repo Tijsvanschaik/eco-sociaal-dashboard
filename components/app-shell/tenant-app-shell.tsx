@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { LevContentFooter } from "@/components/brand/lev-content-footer";
 import { InstallHintBanner } from "@/components/pwa/install-hint-banner";
 import { AppSidebarLayout, type SidebarCta, type SidebarItem } from "./app-sidebar";
 import { OrgBadge } from "./org-badge";
@@ -131,7 +132,10 @@ export function TenantAppShell({
         cta={cta}
         footerItems={footerItems}
       >
-        {children}
+        <div className="flex min-h-dvh flex-col">
+          <div className="min-h-0 flex-1">{children}</div>
+          <LevContentFooter />
+        </div>
       </AppSidebarLayout>
     </>
   );

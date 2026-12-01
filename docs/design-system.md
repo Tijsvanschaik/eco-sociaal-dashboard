@@ -18,7 +18,7 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 
 | Token (shadcn)           | Waarde (light) | Rol                                              |
 | ------------------------ | -------------- | ------------------------------------------------ |
-| `--background`           | `#ffffff`      | Pagina-achtergrond                               |
+| `--background`           | `#ffffff`      | Pagina-achtergrond (tenant pages: wit, geen mint-band) |
 | `--foreground`           | `#1f1a24`      | Lopende tekst                                    |
 | `--card`                 | `#ffffff`      | Card/paneel-oppervlakken                         |
 | `--primary`              | `#5b7711`      | CTA, eco-cijfers, focus-ring, brand-koppen       |
@@ -28,12 +28,12 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 | `--secondary`            | `#edf7d9`      | Zachte pill-buttons / subtiele surfaces          |
 | `--tertiary`             | `#4c1365`      | Sociale score-cijfers/balken                     |
 | `--tertiary-container`   | `#f3eafa`      | Sociale score-tegel, menuknop-accent             |
-| `--muted`                | `#f5f6f2`      | Subtiele backgrounds                             |
+| `--muted`                | `#eef3e3`      | Subtiele mint backgrounds                        |
 | `--muted-foreground`     | `#5c5a57`      | Secundaire tekst                                 |
 | `--accent`               | `#d5e6a5`      | Steun/rand-accent (themalabels)                  |
 | `--destructive`          | `#ac3149`      | Error-states                                     |
-| `--border` / `--input`   | `#e3e7d8` / `#f0f3e8` | Zachte randen / input-achtergrond (niet mint) |
-| `--surface-container-low`| `#f6f8f2`      | Sidebar / chrome; mint alleen via primary-container |
+| `--border` / `--input`   | `#d7e0c4` / `#e8efd8` | Zachte randen / input-achtergrond (niet full mint) |
+| `--surface-container-low`| `#e8f0d8`      | Sidebar / chrome; full mint blijft primary-container |
 | `--ring`                 | `#5b7711`      | Focus-ring                                       |
 | `--chart-1`              | `#5b7711`      | Eco-series                                       |
 | `--chart-2`              | `#4c1365`      | Sociaal-series                                   |
@@ -53,10 +53,27 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Header / login: ECO SOCIAAL logo (`components/brand/logo.tsx` →
   `/brand/logo-ecosociaal-*.png`).
 - Sidebar top: LEVgroep wordmark; collapsed rail: clover mark
-  (`LevFooterMark` → `/brand/logo-levgroep.png` / `/brand/mark-levgroep.png`).
+  (`LevFooterMark` → `/brand/logo-levgroep.svg` / `/brand/mark-levgroep.svg`).
 - Public/kiosk footers & mail afzender: LEVgroep wordmark.
-- Welcome band: `primary-container` + leaf-in-circle beeldmerk + witte
-  “Over de cijfers”-strip (`OrgWelcomePanel`).
+- Welcome band: Sahar-accent (`primary-container`) + ECO SOCIAAL wordmark +
+  witte “Over de cijfers”-strip (`OrgWelcomePanel`) — bewust anders dan panelen.
+- Grote panelen (`DashboardPanel`, impact-outer, settings-secties): **wit +
+  dunne groene rand** (`border-primary/15`), flat (geen drop-shadow / elevation).
+- Welcome-band: Sahar-accent; grote EcoSociaal-decoratie rechts (~70% bandbreedte);
+  copy met extra rechter padding.
+- Sidebar chrome: mint `surface-container-low` OK als contrast.
+- Content-footer: lavender LEV-tint (`tertiary-container`) in **main body**
+  (`LevContentFooter`), zelfde panel-box/padding/corners als andere secties;
+  disclaimer één regel op desktop; niet in de sidebar.
+- Soft flat cards: grote radii, bijna geen shadow; brand-CTA = groene pill +
+  optionele ronde icoonchip; KPI’s typografisch zwaarder.
+- Favicon / PWA icons: EcoSociaal beeldmerk (`public/icons/icon.svg`); LEV-klaver
+  blijft sidebar/brand chrome logo, niet de tab-favicon.
+- Score cards: Sahar ecoscore (mint) / sociale score (lavender) tegels.
+- Team ranking: aparte gestapelde eco- + social-balken per team; geen
+  periode-/metric-ondertitel onder sectiekoppen.
+- Activiteitenkaarten: impactpills inline; desktop 4 kolommen; kortere foto (`16/10`).
+- Recente activiteiten: alleen Team-filter (rechtsboven); geen Periode-filter.
 - Spelling in UI-copy: **LEVgroep** (één woord).
 
 ## Componenten
@@ -73,5 +90,5 @@ Niet-functioneel in de UI: er staat nog geen toggle.
 
 ## Foto’s
 
-Registratiekaarten gebruiken aspect **4:3**. Optionele `photoCredit`-prop voor
-fotograafregel; data wiring volgt in Package C.
+Registratiekaarten gebruiken aspect **16:10** (korter dan 4:3). Optionele
+`photoCredit`-prop voor fotograafregel.

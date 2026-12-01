@@ -150,14 +150,14 @@ export function IslandMetaphorCarousel({
           )}
         >
           {headlineOverlay ? (
-            <div className="relative z-20 shrink-0 bg-surface-container-low px-1 pb-1 pt-0.5 text-center sm:px-6 sm:pb-3 sm:pt-1.5">
+            <div className="relative z-20 shrink-0 bg-transparent px-1 pb-1 pt-0.5 text-center sm:px-6 sm:pb-3 sm:pt-1.5">
               <h2
                 className="flex flex-col items-center gap-0 sm:gap-0.5"
                 {...(index === activeIndex ? { id: "impact-overview-heading" } : {})}
               >
                 <span
                   className={cn(
-                    "text-[2.125rem] font-extrabold leading-[0.95] tracking-tight sm:text-[4.25rem]",
+                    "text-[2.125rem] font-extrabold leading-[0.95] tracking-[-0.02em] sm:text-[4.25rem]",
                     entityTypeForUnit(unit) === "tree" ? "text-primary" : "text-tertiary",
                   )}
                 >
