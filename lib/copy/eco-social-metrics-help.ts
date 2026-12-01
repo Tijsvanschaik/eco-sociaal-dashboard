@@ -48,7 +48,7 @@ export const SOCIAL_SCORE_COLUMN_HELP: MetricsHelpContent = {
   title: "Sociale score-factor",
   paragraphs: [
     "Relatief gewicht per sociale eenheid t.o.v. standaard bewonersdienst (1,0).",
-    "Formule: sociale hoeveelheid × score-factor = bijdrage aan “harten bereikt” op het dashboard.",
+    "Formule: sociale hoeveelheid × score-factor = bijdrage aan “personen bereikt” op het dashboard.",
   ],
 };
 

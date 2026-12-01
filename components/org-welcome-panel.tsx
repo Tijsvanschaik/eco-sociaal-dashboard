@@ -26,9 +26,9 @@ export type OrgWelcomePanelProps = OrgWelcomeProfile & {
 };
 
 /**
- * Compact Sahar-style welcome band: stacked ECO SOCIAAL logo + title,
- * mission, and a white methodology disclaimer strip. Decorative mark sits
- * large on the right (~70% of band width); copy keeps extra right padding.
+ * Compact Sahar-style welcome band: EcoSociaal wordmark + title, mission,
+ * and a white methodology disclaimer strip. Decorative mark sits large on
+ * the right (~70% of band width); text uses most of the band width.
  */
 export function OrgWelcomePanel({
   className,
@@ -62,10 +62,10 @@ export function OrgWelcomePanel({
         />
       </div>
 
-      <div className="relative z-10 grid max-w-3xl gap-3.5 pr-10 sm:pr-16 md:pr-24 lg:pr-28">
-        <header className="flex min-w-0 flex-col items-start gap-2">
-          <Logo className="h-8 w-auto sm:h-9" title="EcoSociaal" variant="green" />
-          <h1 className="min-w-0 text-xl font-extrabold tracking-tight text-primary sm:text-2xl">
+      <div className="relative z-10 grid max-w-[min(100%,52rem)] gap-3.5 pr-6 sm:max-w-[min(100%,58rem)] sm:pr-10 md:max-w-[72%] md:pr-12 lg:max-w-[75%] lg:pr-16">
+        <header className="flex min-w-0 flex-col items-start gap-2.5">
+          <Logo className="h-9 w-auto sm:h-10" title="EcoSociaal" variant="green" />
+          <h1 className="min-w-0 text-2xl font-extrabold tracking-tight text-primary sm:text-3xl md:text-[2.05rem]">
             Welkom op het EcoSociaal-dashboard.
           </h1>
         </header>

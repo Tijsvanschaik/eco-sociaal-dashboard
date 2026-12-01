@@ -137,7 +137,7 @@ export function buildMetaphorUnits({
             tone: "social",
             numericValue,
             formattedValue: integerFormatter.format(numericValue),
-            title: "harten bereikt",
+            title: "personen bereikt",
             description:
               "Zoveel keer maakte jullie inzet verschil voor inwoners, buren of vrijwilligers.",
           }),

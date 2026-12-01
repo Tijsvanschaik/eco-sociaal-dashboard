@@ -4,22 +4,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ImpactHeroSection } from "@/components/dashboard/impact-hero-section";
-import {
-  DEFAULT_FIT_LIST_ITEM_COUNT,
-  KIOSK_TEAM_BAR_ROW_GAP_PX,
-  KIOSK_TEAM_BAR_ROW_HEIGHT_PX,
-  TEAM_BAR_ROW_GAP_PX,
-  TEAM_BAR_ROW_HEIGHT_PX,
-  useFitListItemCount,
-  useLargeScreenLayout,
-} from "@/components/dashboard/use-fit-list-item-count";
+import { useLargeScreenLayout } from "@/components/dashboard/use-fit-list-item-count";
 import { Icon } from "@/components/ui/icon";
 import type { TeamBreakdownRow } from "@/lib/dashboard";
 import { cn } from "@/lib/utils";
 
-const MAX_VISIBLE_TEAMS_MOBILE = DEFAULT_FIT_LIST_ITEM_COUNT;
-
-/** Zelfde hoek en schaduw als het impact-overview-blok; witte inset-panelen. */
+/** Zelfde hoek als het impact-overview-blok; witte inset-panelen. */
 const impactInsetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
@@ -40,6 +30,7 @@ export type ImpactOverviewCardProps = {
   className?: string;
   eodDays: number;
   fitToContainer?: boolean;
+  /** @deprecated Teams are always shown; kept for call-site compatibility. */
   forceShowAllTeams?: boolean;
   showTeamRanks?: boolean;
   /** Basis-URL voor team drill-down, bijv. `/lev-groep/teams`. */
@@ -55,7 +46,7 @@ export function ImpactOverviewCard({
   className,
   eodDays: _eodDays,
   fitToContainer = false,
-  forceShowAllTeams = false,
+  forceShowAllTeams: _forceShowAllTeams = false,
   showTeamRanks = false,
   teamLinkBase,
   teamBreakdown,
@@ -64,12 +55,10 @@ export function ImpactOverviewCard({
   totalCo2Kg,
   totalSocialScore,
 }: ImpactOverviewCardProps) {
-  const [showAllTeams, setShowAllTeams] = useState(false);
   const heroColumnRef = useRef<HTMLDivElement>(null);
   const [heroColumnHeight, setHeroColumnHeight] = useState(0);
   const isLargeScreen = useLargeScreenLayout(!fitToContainer);
-  const useMeasuredTeamFit = !forceShowAllTeams && (fitToContainer || isLargeScreen);
-  const useHeroHeightMatch = isLargeScreen && !fitToContainer && !forceShowAllTeams;
+  const useHeroHeightMatch = isLargeScreen && !fitToContainer;
 
   const hasData =
     totalCo2Kg > 0 ||
@@ -94,28 +83,6 @@ export function ImpactOverviewCard({
 
     return () => observer.disconnect();
   }, [useHeroHeightMatch]);
-
-  const teamRowGapPx = teamLinkBase ? TEAM_BAR_ROW_GAP_PX : KIOSK_TEAM_BAR_ROW_GAP_PX;
-  const teamRowHeightPx = fitToContainer ? KIOSK_TEAM_BAR_ROW_HEIGHT_PX : TEAM_BAR_ROW_HEIGHT_PX;
-
-  const { containerRef: teamListContainerRef, fitCount: dynamicFitCount } = useFitListItemCount({
-    enabled: useMeasuredTeamFit && !showAllTeams,
-    fallbackCount: DEFAULT_FIT_LIST_ITEM_COUNT,
-    gapPx: teamRowGapPx,
-    itemCount: teamBreakdown.length,
-    itemHeightPx: teamRowHeightPx,
-  });
-
-  const collapsedTeamLimit = useMeasuredTeamFit
-    ? dynamicFitCount
-    : forceShowAllTeams
-      ? teamBreakdown.length
-      : MAX_VISIBLE_TEAMS_MOBILE;
-
-  const visibleTeams = useMemo(() => {
-    if (forceShowAllTeams || showAllTeams) return teamBreakdown;
-    return teamBreakdown.slice(0, collapsedTeamLimit);
-  }, [collapsedTeamLimit, forceShowAllTeams, showAllTeams, teamBreakdown]);
 
   const maxCo2Kg = useMemo(
     () => teamBreakdown.reduce((max, team) => Math.max(max, team.co2SavedKg), 0),
@@ -153,19 +120,12 @@ export function ImpactOverviewCard({
         <TeamBreakdownPanel
           dynamicTeamFit={useHeroHeightMatch}
           fitToContainer={fitToContainer}
-          hasMore={
-            !fitToContainer && !forceShowAllTeams && teamBreakdown.length > collapsedTeamLimit
-          }
-          listContainerRef={useMeasuredTeamFit ? teamListContainerRef : undefined}
           matchedHeight={useHeroHeightMatch && heroColumnHeight > 0 ? heroColumnHeight : undefined}
           maxCo2Kg={maxCo2Kg}
           maxSocialScore={maxSocialScore}
           teamLinkBase={teamLinkBase}
-          teams={visibleTeams}
-          onToggleShowAll={() => setShowAllTeams((value) => !value)}
-          showAll={showAllTeams}
+          teams={teamBreakdown}
           showRanks={showTeamRanks}
-          totalTeamCount={teamBreakdown.length}
         />
       </div>
     </section>
@@ -175,32 +135,22 @@ export function ImpactOverviewCard({
 function TeamBreakdownPanel({
   dynamicTeamFit = false,
   fitToContainer = false,
-  hasMore,
-  listContainerRef,
   matchedHeight,
   maxCo2Kg,
   maxSocialScore,
   teamLinkBase,
   teams,
-  onToggleShowAll,
-  showAll,
   showRanks,
-  totalTeamCount,
 }: {
   dynamicTeamFit?: boolean;
   fitToContainer?: boolean;
-  hasMore: boolean;
-  listContainerRef?: (node: HTMLDivElement | null) => void;
   /** Match the hero column height on desktop (fill, not just cap). */
   matchedHeight?: number;
   maxCo2Kg: number;
   maxSocialScore: number;
   teamLinkBase?: string;
   teams: TeamBreakdownRow[];
-  onToggleShowAll: () => void;
-  showAll: boolean;
   showRanks: boolean;
-  totalTeamCount: number;
 }) {
   const fillMatchedHeight = dynamicTeamFit && matchedHeight != null && matchedHeight > 0;
 
@@ -230,7 +180,6 @@ function TeamBreakdownPanel({
         </p>
       ) : (
         <div
-          ref={listContainerRef}
           className={cn(
             "min-h-0",
             (fillMatchedHeight || fitToContainer) && "flex min-h-0 flex-1 flex-col",
@@ -240,8 +189,7 @@ function TeamBreakdownPanel({
             className={cn(
               "flex min-h-0 flex-col",
               teamLinkBase ? "gap-3.5" : "gap-5",
-              showAll &&
-                (fitToContainer || fillMatchedHeight) &&
+              (fitToContainer || fillMatchedHeight) &&
                 "min-h-0 flex-1 overflow-y-auto overscroll-y-contain pr-1",
             )}
           >
@@ -261,7 +209,7 @@ function TeamBreakdownPanel({
 
       {teams.length > 0 ? (
         <div className={cn("mt-auto flex shrink-0 flex-col gap-3", fillMatchedHeight && "pt-1")}>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-foreground">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
               Eco · kg CO<sub>2</sub>
@@ -271,22 +219,6 @@ function TeamBreakdownPanel({
               Sociaal · punten
             </span>
           </div>
-
-          {hasMore ? (
-            <button
-              className="group/toggle inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-card px-4 py-2 text-sm font-semibold text-primary shadow-sm transition hover:bg-primary/5"
-              onClick={onToggleShowAll}
-              type="button"
-            >
-              <Icon
-                name={showAll ? "expand_less" : "expand_more"}
-                className="text-base transition-transform group-hover/toggle:-translate-y-0.5"
-              />
-              {showAll
-                ? "Toon minder"
-                : `Toon alle ${integerFormatter.format(totalTeamCount)} teams`}
-            </button>
-          ) : null}
         </div>
       ) : null}
     </div>
@@ -378,7 +310,6 @@ function MetricBar({
   const isEco = tone === "eco";
   const fillClassName = isEco ? "bg-primary" : "bg-tertiary";
   const trackClassName = isEco ? "bg-primary-container" : "bg-tertiary-container";
-  const valueClassName = isEco ? "text-primary" : "text-tertiary";
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
@@ -391,12 +322,7 @@ function MetricBar({
           style={{ width: `${Math.max(widthPercent, widthPercent > 0 ? 4 : 0)}%` }}
         />
       </div>
-      <span
-        className={cn(
-          "whitespace-nowrap text-xs font-bold tabular-nums sm:text-sm",
-          valueClassName,
-        )}
-      >
+      <span className="whitespace-nowrap text-xs font-bold tabular-nums text-foreground sm:text-sm">
         {label}
       </span>
     </div>

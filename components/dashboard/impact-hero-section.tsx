@@ -128,9 +128,7 @@ function ImpactFactTile({
     <div
       className={cn(
         "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-[1.5rem] p-4 transition-transform hover:-translate-y-0.5 sm:gap-3.5 sm:p-5",
-        isSocial
-          ? "bg-tertiary-container text-on-tertiary-container"
-          : "bg-primary-container text-on-primary-container",
+        isSocial ? "bg-tertiary-container" : "bg-primary-container",
       )}
     >
       <div className="flex items-start gap-3">
@@ -171,14 +169,7 @@ function ImpactFactTile({
               </span>
             ) : null}
           </div>
-          <p
-            className={cn(
-              "text-xs leading-relaxed sm:text-sm",
-              isSocial ? "text-tertiary/85" : "text-on-primary-container/85",
-            )}
-          >
-            {description}
-          </p>
+          <p className="text-xs leading-relaxed text-foreground sm:text-sm">{description}</p>
         </div>
       </div>
     </div>

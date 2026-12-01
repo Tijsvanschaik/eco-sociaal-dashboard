@@ -136,8 +136,8 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
         aria-label="Hoofdnavigatie"
         aria-expanded={!isCollapsed}
         className={cn(
-          "fixed top-0 left-0 z-30 hidden h-dvh flex-col rounded-r-2xl bg-surface-container-low shadow-[20px_0_40px_rgba(54,50,45,0.04)] transition-all duration-300 ease-in-out md:flex",
-          isCollapsed ? "w-[4.5rem]" : "w-72",
+          "fixed top-0 left-0 z-40 hidden h-dvh flex-col rounded-r-2xl bg-surface-container-low shadow-[20px_0_40px_rgba(54,50,45,0.04)] transition-all duration-300 ease-in-out md:flex",
+          isCollapsed ? "w-[4.5rem] overflow-visible" : "w-72",
         )}
       >
         {sidebar && (
@@ -145,15 +145,16 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
             type="button"
             onClick={sidebar.toggle}
             aria-label={isCollapsed ? "Sidebar uitklappen" : "Sidebar inklappen"}
-            className="absolute top-1/2 right-0 z-40 inline-flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border/60 bg-card text-primary shadow-md transition hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="absolute top-1/2 right-0 z-50 inline-flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border/60 bg-card text-primary shadow-md transition hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <Icon name={isCollapsed ? "chevron_right" : "chevron_left"} />
           </button>
         )}
         <div
           className={cn(
-            "flex min-h-0 flex-1 flex-col overflow-y-auto",
-            isCollapsed ? "gap-4 p-3" : "gap-8 p-6",
+            "flex min-h-0 flex-1 flex-col",
+            // Collapsed hover labels sit outside the rail; overflow-y-auto would clip them.
+            isCollapsed ? "gap-4 overflow-visible p-3" : "gap-8 overflow-y-auto p-6",
           )}
         >
           <SidebarBody
@@ -339,7 +340,7 @@ function CollapsedSidebarTooltip({ label }: { label: string }) {
   return (
     <span
       role="tooltip"
-      className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+      className="pointer-events-none absolute left-full top-1/2 z-[60] ml-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-xs font-semibold text-background opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
     >
       {label}
     </span>
