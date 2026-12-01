@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LEVgroep">
+  <g transform="translate(64 64)">
+    <path d="M0,-40 C-26,-66 -58,-58 -58,-28 C-58,-6 -32,8 0,30 C32,8 58,-6 58,-28 C58,-58 26,-66 0,-40 Z" fill="#E8B923"/>
+    <path d="M0,-40 C-26,-66 -58,-58 -58,-28 C-58,-6 -32,8 0,30 C32,8 58,-6 58,-28 C58,-58 26,-66 0,-40 Z" fill="#F18A1C" transform="rotate(90)"/>
+    <path d="M0,-40 C-26,-66 -58,-58 -58,-28 C-58,-6 -32,8 0,30 C32,8 58,-6 58,-28 C58,-58 26,-66 0,-40 Z" fill="#4C1365" transform="rotate(180)"/>
+    <path d="M0,-40 C-26,-66 -58,-58 -58,-28 C-58,-6 -32,8 0,30 C32,8 58,-6 58,-28 C58,-58 26,-66 0,-40 Z" fill="#A6C92A" transform="rotate(270)"/>
+  </g>
+</svg>
