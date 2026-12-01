@@ -170,7 +170,7 @@ function SettingsTabsNav({ activeTab, orgSlug }: { activeTab: TabId; orgSlug: st
   return (
     <nav
       aria-label="Instellingen onderwerpen"
-      className="rounded-[1.75rem] border border-primary/15 bg-card p-2"
+      className="rounded-[1.75rem] border-2 border-primary/25 bg-primary-container p-2"
     >
       <ul className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap sm:gap-1">
         {TABS.map((tab) => {
@@ -187,8 +187,8 @@ function SettingsTabsNav({ activeTab, orgSlug }: { activeTab: TabId; orgSlug: st
                 className={cn(
                   "inline-flex w-full items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors sm:w-auto sm:justify-start sm:px-4",
                   isActive
-                    ? "bg-card text-primary shadow-sm"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-card text-primary"
+                    : "text-foreground/75 hover:bg-card/50 hover:text-foreground",
                 )}
               >
                 <Icon name={tab.icon} className="shrink-0 text-base" filled={isActive} />

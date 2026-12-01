@@ -807,7 +807,12 @@ function CategoryIconSquare({
       className={cn(categoryIconClassName, categoryIconSizeClassName(size))}
       style={{ backgroundColor: color }}
     >
-      <Icon name={icon} filled className={size === "sm" ? "text-sm" : "text-base"} />
+      <Icon
+        name={icon}
+        filled
+        tone="wit"
+        className={cn(size === "sm" ? "text-sm" : "text-base", "text-white")}
+      />
     </span>
   );
 }
@@ -840,16 +845,17 @@ function CategoryFilterButton({
         categoryIconClassName,
         categoryIconSizeClassName("sm"),
         "transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-        isColored ? "border border-black/5" : "border border-border/50 bg-card text-primary",
+        isColored ? "border-0" : "border-2 border-primary/25 bg-card text-primary",
         active && "ring-2 ring-primary ring-offset-2 ring-offset-surface-container-low",
         !active && isColored && "hover:brightness-95",
-        !active && !isColored && "hover:border-primary/30",
+        !active && !isColored && "hover:border-primary/40",
       )}
       style={isColored ? { backgroundColor: color } : undefined}
     >
       <Icon
         name={icon}
         filled
+        tone={isColored ? "wit" : "groen"}
         className={cn("text-base", isColored ? "text-white" : "text-primary")}
       />
     </button>

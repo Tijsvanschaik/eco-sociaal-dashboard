@@ -1,9 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type ReactNode, useState, useTransition } from "react";
+import { type ReactNode, useRef, useState, useTransition } from "react";
 
-import { updateOrgProfile, updateOrgSettings } from "@/app/(app)/[orgSlug]/beheer/actions";
+import {
+  removeOrgLogo,
+  updateOrgProfile,
+  updateOrgSettings,
+  uploadOrgLogo,
+} from "@/app/(app)/[orgSlug]/beheer/actions";
 import { EditableTextCell } from "@/components/settings/editable-cells";
 import { EditableProfileTextareaCell } from "@/components/settings/editable-profile-field";
 import { FormError } from "@/components/settings/form-fields";
@@ -15,6 +20,8 @@ import {
   tableRowBorderClassName,
 } from "@/components/settings/settings-styles";
 import { getErrorMessage } from "@/components/settings/settings-ui";
+import { Button } from "@/components/ui/button";
+import { ORG_LOGO_ACCEPTED_MIMES } from "@/lib/organizations/logo-upload";
 import { cn } from "@/lib/utils";
 
 export type GeneralTabContext = {
@@ -43,14 +50,29 @@ type GeneralTabProps = {
   context: GeneralTabContext;
 };
 
+function orgInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const first = parts[0] ?? "";
+  const second = parts[1] ?? "";
+  if (!first) return "?";
+  if (!second) return first.slice(0, 2).toUpperCase();
+  return `${first.charAt(0)}${second.charAt(0)}`.toUpperCase();
+}
+
 export function GeneralTab({ context }: GeneralTabProps) {
   const router = useRouter();
+  const logoInputRef = useRef<HTMLInputElement>(null);
   const [editingProfileField, setEditingProfileField] = useState<ProfileField | null>(null);
   const [editingSettingsField, setEditingSettingsField] = useState<SettingsField | null>(null);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [settingsError, setSettingsError] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const [isProfilePending, startProfileTransition] = useTransition();
   const [isSettingsPending, startSettingsTransition] = useTransition();
+  const [isLogoPending, startLogoTransition] = useTransition();
+
+  const logoAccept = Array.from(ORG_LOGO_ACCEPTED_MIMES).join(",");
+  const initials = orgInitials(context.name);
 
   function saveProfileField(field: ProfileField, rawValue: string) {
     if (isProfilePending) return;
@@ -86,6 +108,37 @@ export function GeneralTab({ context }: GeneralTabProps) {
         router.refresh();
       } catch (error) {
         setProfileError(getErrorMessage(error));
+      }
+    });
+  }
+
+  function handleLogoUpload(file: File | null) {
+    if (!file || isLogoPending) return;
+
+    const formData = new FormData();
+    formData.set("logo", file);
+
+    startLogoTransition(async () => {
+      try {
+        await uploadOrgLogo(context.slug, formData);
+        setLogoError(null);
+        router.refresh();
+      } catch (error) {
+        setLogoError(getErrorMessage(error));
+      }
+    });
+  }
+
+  function handleLogoRemove() {
+    if (isLogoPending || !context.logoUrl) return;
+
+    startLogoTransition(async () => {
+      try {
+        await removeOrgLogo(context.slug);
+        setLogoError(null);
+        router.refresh();
+      } catch (error) {
+        setLogoError(getErrorMessage(error));
       }
     });
   }
@@ -142,97 +195,153 @@ export function GeneralTab({ context }: GeneralTabProps) {
         <header className="space-y-1 pb-6">
           <h3 className={sectionTitleClassName}>Organisatieprofiel</h3>
           <p className={sectionDescriptionClassName}>
-            Naam, missie en disclaimer. Klik op een waarde om te bewerken. Missie (uitgebreid) en
-            disclaimer ondersteunen eenvoudige Markdown. Branding in de app gebruikt altijd het
-            LEVgroep-logo.
+            Naam, missie, disclaimer en logo. Klik op een waarde om te bewerken. Missie (uitgebreid)
+            en disclaimer ondersteunen eenvoudige Markdown. Navigatie gebruikt LEVgroep-chrome; het
+            organisatielogo is beschikbaar voor org-oppervlakken (zoals footer later).
           </p>
         </header>
 
-        <div className={cn("divide-y", tableRowBorderClassName)}>
-          <SettingsRow
-            helper="Zichtbaar in de sidebar en op het dashboard."
-            label="Organisatienaam"
-          >
-            <EditableTextCell
-              editing={editingProfileField === "name"}
-              isPending={isProfilePending}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,16rem)]">
+          <div className={cn("order-2 divide-y lg:order-1", tableRowBorderClassName)}>
+            <SettingsRow
+              helper="Zichtbaar in de sidebar en op het dashboard."
               label="Organisatienaam"
-              onCancel={() => setEditingProfileField(null)}
-              onSave={(value) => saveProfileField("name", value)}
-              onStartEdit={() => {
-                setProfileError(null);
-                setEditingProfileField("name");
-              }}
-              value={context.name}
             >
-              <span className={cellTextClassName}>{context.name}</span>
-            </EditableTextCell>
-          </SettingsRow>
+              <EditableTextCell
+                editing={editingProfileField === "name"}
+                isPending={isProfilePending}
+                label="Organisatienaam"
+                onCancel={() => setEditingProfileField(null)}
+                onSave={(value) => saveProfileField("name", value)}
+                onStartEdit={() => {
+                  setProfileError(null);
+                  setEditingProfileField("name");
+                }}
+                value={context.name}
+              >
+                <span className={cellTextClassName}>{context.name}</span>
+              </EditableTextCell>
+            </SettingsRow>
 
-          <SettingsRow
-            helper="Alleen gebruikt als fallback wanneer missie (uitgebreid) leeg is. Max. 280 tekens."
-            label="Missie kort (fallback)"
-          >
-            <EditableProfileTextareaCell
-              editing={editingProfileField === "missionShort"}
-              emptyLabel="Geen missie kort"
-              isPending={isProfilePending}
-              label="Missie kort"
-              maxLength={PROFILE_FIELD_LIMITS.missionShort}
-              onCancel={() => setEditingProfileField(null)}
-              onSave={(value) => saveProfileField("missionShort", value)}
-              onStartEdit={() => {
-                setProfileError(null);
-                setEditingProfileField("missionShort");
-              }}
-              rows={3}
-              value={context.missionShort ?? ""}
-            />
-          </SettingsRow>
+            <SettingsRow
+              helper="Alleen gebruikt als fallback wanneer missie (uitgebreid) leeg is. Max. 280 tekens."
+              label="Missie kort (fallback)"
+            >
+              <EditableProfileTextareaCell
+                editing={editingProfileField === "missionShort"}
+                emptyLabel="Geen missie kort"
+                isPending={isProfilePending}
+                label="Missie kort"
+                maxLength={PROFILE_FIELD_LIMITS.missionShort}
+                onCancel={() => setEditingProfileField(null)}
+                onSave={(value) => saveProfileField("missionShort", value)}
+                onStartEdit={() => {
+                  setProfileError(null);
+                  setEditingProfileField("missionShort");
+                }}
+                rows={3}
+                value={context.missionShort ?? ""}
+              />
+            </SettingsRow>
 
-          <SettingsRow
-            helper="Primaire tekst op het welkomstblok. Markdown mag."
-            label="Missie (uitgebreid)"
-          >
-            <EditableProfileTextareaCell
-              editing={editingProfileField === "description"}
-              emptyLabel="Geen missie (uitgebreid)"
-              isPending={isProfilePending}
+            <SettingsRow
+              helper="Primaire tekst op het welkomstblok. Markdown mag."
               label="Missie (uitgebreid)"
-              markdown
-              maxLength={PROFILE_FIELD_LIMITS.description}
-              onCancel={() => setEditingProfileField(null)}
-              onSave={(value) => saveProfileField("description", value)}
-              onStartEdit={() => {
-                setProfileError(null);
-                setEditingProfileField("description");
-              }}
-              rows={5}
-              value={context.description ?? ""}
-            />
-          </SettingsRow>
+            >
+              <EditableProfileTextareaCell
+                editing={editingProfileField === "description"}
+                emptyLabel="Geen missie (uitgebreid)"
+                isPending={isProfilePending}
+                label="Missie (uitgebreid)"
+                markdown
+                maxLength={PROFILE_FIELD_LIMITS.description}
+                onCancel={() => setEditingProfileField(null)}
+                onSave={(value) => saveProfileField("description", value)}
+                onStartEdit={() => {
+                  setProfileError(null);
+                  setEditingProfileField("description");
+                }}
+                rows={5}
+                value={context.description ?? ""}
+              />
+            </SettingsRow>
 
-          <SettingsRow
-            helper="Toelichting bij de cijfers in het welkomstblok. Markdown mag."
-            label="Impact-disclaimer"
-          >
-            <EditableProfileTextareaCell
-              editing={editingProfileField === "impactDisclaimer"}
-              emptyLabel="Geen disclaimer ingesteld"
-              isPending={isProfilePending}
+            <SettingsRow
+              helper="Toelichting bij de cijfers in het welkomstblok. Markdown mag."
               label="Impact-disclaimer"
-              markdown
-              maxLength={PROFILE_FIELD_LIMITS.impactDisclaimer}
-              onCancel={() => setEditingProfileField(null)}
-              onSave={(value) => saveProfileField("impactDisclaimer", value)}
-              onStartEdit={() => {
-                setProfileError(null);
-                setEditingProfileField("impactDisclaimer");
-              }}
-              rows={5}
-              value={context.impactDisclaimer ?? ""}
-            />
-          </SettingsRow>
+            >
+              <EditableProfileTextareaCell
+                editing={editingProfileField === "impactDisclaimer"}
+                emptyLabel="Geen disclaimer ingesteld"
+                isPending={isProfilePending}
+                label="Impact-disclaimer"
+                markdown
+                maxLength={PROFILE_FIELD_LIMITS.impactDisclaimer}
+                onCancel={() => setEditingProfileField(null)}
+                onSave={(value) => saveProfileField("impactDisclaimer", value)}
+                onStartEdit={() => {
+                  setProfileError(null);
+                  setEditingProfileField("impactDisclaimer");
+                }}
+                rows={5}
+                value={context.impactDisclaimer ?? ""}
+              />
+            </SettingsRow>
+          </div>
+
+          <aside className="order-first flex flex-col items-center justify-center gap-4 rounded-[1.25rem] border-2 border-primary/25 bg-primary-container/60 p-5 text-center lg:order-2">
+            <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-[1.1rem] border-2 border-primary/25 bg-card">
+              {context.logoUrl ? (
+                <img
+                  alt={`Logo van ${context.name}`}
+                  src={context.logoUrl}
+                  className="h-full w-full object-contain p-3"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-primary/10 text-3xl font-bold text-primary">
+                  {initials}
+                </div>
+              )}
+            </div>
+            <div className="flex w-full flex-col gap-2">
+              <input
+                ref={logoInputRef}
+                accept={logoAccept}
+                className="sr-only"
+                disabled={isLogoPending}
+                type="file"
+                onChange={(event) => {
+                  setLogoError(null);
+                  handleLogoUpload(event.currentTarget.files?.[0] ?? null);
+                  event.currentTarget.value = "";
+                }}
+              />
+              <Button
+                className="w-full"
+                disabled={isLogoPending}
+                type="button"
+                variant="outline"
+                onClick={() => logoInputRef.current?.click()}
+              >
+                {isLogoPending ? "Bezig…" : context.logoUrl ? "Logo vervangen" : "Logo uploaden"}
+              </Button>
+              {context.logoUrl ? (
+                <Button
+                  className="w-full"
+                  disabled={isLogoPending}
+                  type="button"
+                  variant="ghost"
+                  onClick={handleLogoRemove}
+                >
+                  Logo verwijderen
+                </Button>
+              ) : null}
+            </div>
+            <p className="text-xs leading-relaxed text-foreground">
+              PNG, SVG of WEBP, max. 5 MB. Org-logo / favicon voor jullie branding.
+            </p>
+            {logoError ? <FormError message={logoError} /> : null}
+          </aside>
         </div>
 
         {profileError ? (

@@ -14,7 +14,7 @@ const paramsSchema = z.object({
 
 export type CreateRegistrationResult =
   | { message: string; status: "error" }
-  | { message: string; status: "ok" };
+  | { message: string; registrationId: string; status: "ok" };
 
 export async function createRegistration(
   orgSlugInput: string,
@@ -83,21 +83,25 @@ export async function createRegistration(
     );
     const note = input.note?.trim() ? input.note : null;
 
-    const { error } = await supabase.from("registrations").insert({
-      org_id: context.org.id,
-      team_id: input.teamId,
-      intervention_id: input.interventionId,
-      user_id: context.userId,
-      quantity: input.quantity,
-      social_quantity: input.socialQuantity,
-      happened_on: input.happenedOn,
-      note,
-      photo_path: input.photoPath ?? null,
-      co2_kg_cached: co2KgCached,
-      social_score_cached: socialScoreCached,
-    });
+    const { data: created, error } = await supabase
+      .from("registrations")
+      .insert({
+        org_id: context.org.id,
+        team_id: input.teamId,
+        intervention_id: input.interventionId,
+        user_id: context.userId,
+        quantity: input.quantity,
+        social_quantity: input.socialQuantity,
+        happened_on: input.happenedOn,
+        note,
+        photo_path: input.photoPath ?? null,
+        co2_kg_cached: co2KgCached,
+        social_score_cached: socialScoreCached,
+      })
+      .select("id")
+      .single();
 
-    if (error) {
+    if (error || !created?.id) {
       // Log concrete auth-context om RLS-falen te kunnen debuggen. We zien dan
       // of membership/role/team_membership matcht met wat de RLS-policy eist.
       const [{ data: membership }, { data: teamMembership }] = await Promise.all([
@@ -116,10 +120,10 @@ export async function createRegistration(
           .maybeSingle(),
       ]);
       console.error("createRegistration error:", {
-        message: error.message,
-        code: error.code,
-        details: error.details,
-        hint: error.hint,
+        message: error?.message ?? "missing created.id",
+        code: error?.code,
+        details: error?.details,
+        hint: error?.hint,
         context: {
           orgId: context.org.id,
           userId: context.userId,
@@ -133,12 +137,16 @@ export async function createRegistration(
       await cleanupStoragePhoto(supabase, input.photoPath);
       return {
         status: "error",
-        message: `Opslaan geweigerd door database: ${error.message}`,
+        message: `Opslaan geweigerd door database: ${error?.message ?? "onbekende fout"}`,
       };
     }
 
     revalidateOrgPaths(context.org.slug, context.org.publicShareSlug);
-    return { status: "ok", message: "Registratie opgeslagen." };
+    return {
+      status: "ok",
+      message: "Registratie opgeslagen.",
+      registrationId: created.id,
+    };
   } catch (error) {
     if (error instanceof z.ZodError) {
       return {

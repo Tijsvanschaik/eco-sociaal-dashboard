@@ -25,7 +25,9 @@ describe("ImpactPreview", () => {
       />,
     );
 
-    expect(screen.getByText(/zodra je een activiteit kiest/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/vul beide hoeveelheden in om je geschatte impact te zien/i),
+    ).toBeInTheDocument();
   });
 
   it("shows estimated impact for numeric string quantities from inputs", () => {

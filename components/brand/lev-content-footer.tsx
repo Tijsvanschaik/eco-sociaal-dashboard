@@ -12,7 +12,7 @@ export function LevContentFooter() {
       <div
         className={cn(
           panelShellClassName,
-          "border-tertiary/15 bg-tertiary-container text-foreground sm:flex sm:items-center sm:justify-between sm:gap-8",
+          "border-tertiary/35 bg-tertiary-container text-foreground sm:flex sm:items-center sm:justify-between sm:gap-8",
         )}
         data-testid="lev-content-footer"
       >

@@ -98,7 +98,13 @@ export function RegistrationCard({
     .join(" · ");
 
   return (
-    <article className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-primary/15 bg-card transition-transform hover:-translate-y-0.5">
+    <article
+      id={`registratie-${id}`}
+      className={cn(
+        "group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border-2 border-primary/25 bg-card transition-[box-shadow,transform,background-color] duration-500 hover:-translate-y-0.5",
+        "data-[celebrate=true]:scale-[1.015] data-[celebrate=true]:bg-primary-container/40 data-[celebrate=true]:shadow-[0_0_0_3px_rgba(91,119,17,0.35),0_14px_28px_rgba(91,119,17,0.16)] data-[celebrate=true]:ring-2 data-[celebrate=true]:ring-primary/50",
+      )}
+    >
       <div
         className={cn(
           "relative w-full shrink-0 overflow-hidden",

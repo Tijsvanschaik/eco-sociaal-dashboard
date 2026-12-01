@@ -553,13 +553,13 @@ export function computeIslandViewBoxBoundsFromTiles(
   const entityOverhang = computeEntityOverhangAboveSurface(t, entityType);
   const scaleCushion = t.tileHeight * Math.max(0, t.islandScale - 1) * (tightTop ? 1.35 : 2.5);
   const topMargin = tightTop
-    ? entityOverhang + scaleCushion + t.tileHeight * 0.55
+    ? entityOverhang + scaleCushion + t.tileHeight * 0.2
     : Math.max(t.tileHeight * 5, entityOverhang + scaleCushion);
   const minY = Math.min(...surfaceYs) - topMargin;
   const maxY = Math.max(...surfaceYs) + t.tileHeight * 1.35;
   const horizontalPadding = tightTop ? Math.min(padding, 36) : padding;
-  const topPadding = tightTop ? 28 : padding;
-  const bottomPadding = tightTop ? 20 : padding;
+  const topPadding = tightTop ? 8 : padding;
+  const bottomPadding = tightTop ? 16 : padding;
 
   return {
     x: minX - horizontalPadding,
@@ -644,11 +644,11 @@ export function computeSharedIslandViewBoxBounds(
   const maxOverhang = Math.max(...slideMetrics.map((metric) => metric.overhang));
   const scaleCushion = t.tileHeight * Math.max(0, t.islandScale - 1) * (tightTop ? 1.35 : 2.5);
   const topMargin = tightTop
-    ? maxOverhang + scaleCushion + t.tileHeight * 0.55
+    ? maxOverhang + scaleCushion + t.tileHeight * 0.2
     : Math.max(t.tileHeight * 5, maxOverhang + scaleCushion);
   const horizontalPadding = tightTop ? Math.min(padding, 36) : padding;
-  const topPadding = tightTop ? 28 : padding;
-  const bottomPadding = tightTop ? 20 : padding;
+  const topPadding = tightTop ? 8 : padding;
+  const bottomPadding = tightTop ? 16 : padding;
   const minY = minSurfaceY - topMargin;
   const maxY = maxSurfaceY + t.tileHeight * 1.35;
 
@@ -699,14 +699,19 @@ export function computeResponsiveIslandScale({
     return boost;
   }
 
+  // Sparse islands should zoom out: when content is a small fraction of the
+  // shared viewBox, reduce fill so the island keeps whitespace around it.
+  const spanRatio = Math.min(1, contentSpan / viewBoxWidth);
+  const adaptiveFillRatio = fillRatio * (0.48 + 0.52 * spanRatio);
+
   if (containerWidth <= 0 || containerHeight <= 0) {
-    return ((fillRatio * viewBoxWidth) / contentSpan) * boost;
+    return ((adaptiveFillRatio * viewBoxWidth) / contentSpan) * boost;
   }
 
   const viewportScale = Math.min(containerWidth / viewBoxWidth, containerHeight / viewBoxHeight);
   if (viewportScale <= 0) return boost;
 
-  return ((fillRatio * containerWidth) / (contentSpan * viewportScale)) * boost;
+  return ((adaptiveFillRatio * containerWidth) / (contentSpan * viewportScale)) * boost;
 }
 
 export function sortEntitiesForRender<T extends { depth: number; col: number }>(

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { tenantPageMainClassName } from "@/components/app-shell/tenant-page-layout";
 import { InternalRecentRegistrationsSection } from "@/components/dashboard/internal-recent-registrations-section";
+import { RegistrationCelebrationEffect } from "@/components/dashboard/registration-celebration-effect";
 import { OrgWelcomePanel } from "@/components/org-welcome-panel";
 import { ProgressSlide } from "@/components/public/progress-slide";
 import { TotalImpactSlide } from "@/components/public/total-impact-slide";
@@ -15,6 +16,7 @@ import type { WeeklyTimeseriesRow } from "@/lib/timeseries";
 export function InternalDashboard({
   feedFilters,
   description,
+  highlightRegistrationId = null,
   impactDisclaimer,
   missionShort,
   orgSlug,
@@ -28,6 +30,7 @@ export function InternalDashboard({
 }: {
   feedFilters: DashboardFeedFilters;
   description?: string | null;
+  highlightRegistrationId?: string | null;
   impactDisclaimer?: string | null;
   missionShort?: string | null;
   orgSlug: string;
@@ -43,6 +46,7 @@ export function InternalDashboard({
 
   return (
     <main className={tenantPageMainClassName}>
+      <RegistrationCelebrationEffect registrationId={highlightRegistrationId} />
       <OrgWelcomePanel
         description={description}
         impactDisclaimer={impactDisclaimer}

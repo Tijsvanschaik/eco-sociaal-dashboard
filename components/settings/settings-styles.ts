@@ -36,7 +36,7 @@ export const inlineInputClassName =
   "h-9 w-full min-w-0 rounded-sm border border-primary/50 bg-card px-2.5 text-sm font-medium text-foreground shadow-sm outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30";
 
 export const inlineSelectClassName =
-  "h-9 w-full min-w-0 appearance-none rounded-sm border border-primary/50 bg-card px-2.5 pr-7 text-sm font-medium text-foreground shadow-sm outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30";
+  "h-9 w-full min-w-0 appearance-none rounded-sm border border-primary/50 bg-card px-2.5 pr-10 text-sm font-medium text-foreground shadow-sm outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30";
 
 export const editableCellShellClassName = "flex h-9 w-full min-w-0 items-center";
 
@@ -47,5 +47,5 @@ export const modalFieldLabelClassName = "text-sm font-medium text-foreground";
 export const modalFieldInputClassName =
   "h-10 w-full rounded-sm border border-border/60 bg-background px-3 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25";
 export const modalFieldSelectClassName =
-  "h-10 w-full appearance-none rounded-sm border border-border/60 bg-background px-3 pr-9 text-sm text-foreground shadow-sm outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25";
+  "h-10 w-full appearance-none rounded-sm border border-border/60 bg-background px-3 pr-11 text-sm text-foreground shadow-sm outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25";
 export const modalFieldHelperClassName = "text-xs leading-relaxed text-muted-foreground";

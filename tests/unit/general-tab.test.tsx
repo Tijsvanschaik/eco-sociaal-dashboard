@@ -28,7 +28,7 @@ const context = {
 };
 
 describe("<GeneralTab />", () => {
-  it("renders profile and public dashboard sections without logo or EOD fields", () => {
+  it("renders profile with logo controls and public dashboard without EOD fields", () => {
     render(<GeneralTab context={context} />);
 
     expect(screen.getByRole("heading", { name: /organisatieprofiel/i })).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe("<GeneralTab />", () => {
     expect(screen.getByText("LEV Groep")).toBeInTheDocument();
     expect(screen.getByText("Welzijnsorganisatie in Brabant")).toBeInTheDocument();
     expect(screen.getByText("/p/lev-groep")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /logo uploaden/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /logo uploaden/i })).toBeInTheDocument();
     expect(screen.queryByText(/EOD-baseline/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Baseline-datum/i)).not.toBeInTheDocument();
   });

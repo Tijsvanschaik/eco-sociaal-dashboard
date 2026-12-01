@@ -199,6 +199,7 @@ export function brandKeyFromMaterialName(name: string): BrandIconKey | null {
     case "category":
       return "all_themes";
     case "schedule":
+    case "speed":
       return "hours";
     case "event":
       return "date";
@@ -208,8 +209,11 @@ export function brandKeyFromMaterialName(name: string): BrandIconKey | null {
       return "privacy";
     case "check_circle":
     case "check":
+    case "save":
       return "check";
     case "edit":
+    case "swap_horiz":
+    case "sync_alt":
       return "edit";
     case "close":
       return "close";
@@ -231,6 +235,8 @@ export function brandKeyFromMaterialName(name: string): BrandIconKey | null {
       return "mobiliteit";
     case "water_drop":
       return "klimaatadaptatie";
+    case "forest":
+      return "ecoscore";
     default:
       return null;
   }

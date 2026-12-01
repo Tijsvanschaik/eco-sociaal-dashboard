@@ -43,7 +43,7 @@ export const DEFAULT_ISLAND_TUNING: IslandTuning = {
   islandScale: 1.1,
   islandShape: "oval",
   maxGridSize: 8,
-  personScale: 0.4,
+  personScale: 0.46,
   personAnchorY: 1,
   personOffsetX: -2,
   personOffsetY: -34,

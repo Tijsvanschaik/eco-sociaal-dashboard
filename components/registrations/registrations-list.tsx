@@ -128,7 +128,7 @@ export function RegistrationsList({
                 <select
                   id="team-filter"
                   aria-labelledby="team-filter-label"
-                  className="h-10 w-full min-w-0 rounded-full border border-border/60 bg-card px-4 text-sm font-medium text-foreground shadow-sm outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 sm:min-w-[12rem] sm:w-auto"
+                  className="h-10 w-full min-w-0 appearance-none rounded-full border-2 border-primary/25 bg-card bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat py-2 pl-4 pr-11 text-sm font-medium text-foreground outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 sm:min-w-[12rem] sm:w-auto [background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%235b7711%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m4 6 4 4 4-4%22/%3E%3C/svg%3E')]"
                   value={selectedTeamId ?? "all"}
                   onChange={(event) =>
                     navigateFilters(year, event.target.value === "all" ? null : event.target.value)

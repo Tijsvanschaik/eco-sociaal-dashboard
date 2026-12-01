@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
 import { formatRegistrationUnit } from "@/components/dashboard/registration-card";
-import { registrationInsetPanelClassName } from "@/components/registration/registration-section";
 import { Icon } from "@/components/ui/icon";
 import { InfoHint } from "@/components/ui/info-hint";
 import { Input } from "@/components/ui/input";
@@ -18,7 +17,7 @@ import type { InterventionOption } from "@/lib/tenant-dashboard-data";
 import { cn } from "@/lib/utils";
 
 export const inputSurfaceClassName =
-  "rounded-[1rem] border border-border/60 bg-background shadow-sm focus-visible:ring-2 focus-visible:ring-primary/25";
+  "rounded-[1rem] border-2 border-primary/20 bg-card focus-visible:ring-2 focus-visible:ring-primary/25";
 
 type QuantityFieldsProps = {
   onEcoBlur: () => void;
@@ -48,15 +47,13 @@ export function QuantityFields({
           side="left"
         />
       }
-      contentClassName="grid gap-4 lg:grid-cols-2"
-      description="Eco en sociaal tellen apart — vul beide velden in."
-      icon="speed"
-      iconTone="neutral"
+      contentClassName="grid gap-3 sm:gap-4 lg:grid-cols-2"
+      icon="schedule"
+      iconTone="primary"
       title="Hoeveelheden"
     >
       <QuantityInset
         ariaLabel="Hoeveel uur heb je besteed?"
-        description="Voor de CO₂-berekening van deze activiteit."
         helpContent={getEcoQuantityHelp(selectedIntervention?.ecoUnit)}
         factorHint={
           selectedIntervention
@@ -73,7 +70,6 @@ export function QuantityFields({
       />
       <QuantityInset
         ariaLabel="Hoeveel mensen heb je bereikt?"
-        description="Voor de sociale score (kan afwijken van eco)."
         helpContent={getSocialQuantityHelp(selectedIntervention?.ecoUnit)}
         factorHint={
           selectedIntervention
@@ -94,7 +90,6 @@ export function QuantityFields({
 
 function QuantityInset({
   ariaLabel,
-  description,
   factorHint,
   helpContent,
   icon,
@@ -106,7 +101,6 @@ function QuantityInset({
   value,
 }: {
   ariaLabel: string;
-  description: string;
   factorHint?: string;
   helpContent: MetricsHelpContent;
   icon: string;
@@ -126,27 +120,35 @@ function QuantityInset({
     }
   }, [isFocused, value]);
 
-  const iconTone =
-    tone === "tertiary"
-      ? "bg-tertiary-container text-tertiary"
-      : "bg-primary-container text-primary";
+  const isSocial = tone === "tertiary";
 
   return (
-    <div className={cn("flex flex-col gap-4 p-5", registrationInsetPanelClassName)}>
-      <span
-        className={cn(
-          "inline-flex h-10 w-10 items-center justify-center rounded-[0.875rem] shadow-sm",
-          iconTone,
-        )}
-      >
-        <Icon name={icon} filled className="text-xl" />
-      </span>
-      <div className="space-y-1">
-        <div className="flex items-center gap-1.5">
-          <p className="text-sm font-bold tracking-tight text-foreground">{label}</p>
-          <InfoHint content={helpContent} label={`Uitleg ${label.toLowerCase()}`} side="top" />
+    <div
+      className={cn(
+        "flex flex-col gap-4 rounded-[1.5rem] border-2 p-5",
+        isSocial
+          ? "border-tertiary/25 bg-tertiary-container"
+          : "border-primary/25 bg-primary-container",
+      )}
+    >
+      <div className="flex items-start gap-3">
+        <span
+          className={cn(
+            "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card",
+            isSocial ? "text-tertiary" : "text-primary",
+          )}
+        >
+          <Icon name={icon} filled tone={isSocial ? "paars" : "groen"} className="text-xl" />
+        </span>
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex items-center gap-1.5">
+            <p className="text-sm font-bold tracking-tight text-foreground">{label}</p>
+            <InfoHint content={helpContent} label={`Uitleg ${label.toLowerCase()}`} side="top" />
+          </div>
+          {factorHint ? (
+            <p className="text-xs font-medium text-foreground/70">{factorHint}</p>
+          ) : null}
         </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
       </div>
       <div className="flex items-center gap-3">
         <Input
@@ -180,13 +182,8 @@ function QuantityInset({
           value={isFocused ? draft : formatQuantityDisplay(value)}
         />
         {unitLabel ? (
-          <span className="flex min-w-[4rem] flex-col items-center justify-center px-2 text-center text-sm font-semibold text-muted-foreground">
-            <span>{formatRegistrationUnit(unitLabel)}</span>
-            {factorHint ? (
-              <span className="mt-0.5 block text-[0.68rem] font-medium leading-snug text-muted-foreground/80">
-                {factorHint}
-              </span>
-            ) : null}
+          <span className="min-w-[3.5rem] text-center text-sm font-semibold text-foreground">
+            {formatRegistrationUnit(unitLabel)}
           </span>
         ) : null}
       </div>

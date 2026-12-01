@@ -9,8 +9,10 @@ import { Icon } from "@/components/ui/icon";
 import type { TeamBreakdownRow } from "@/lib/dashboard";
 import { cn } from "@/lib/utils";
 
-/** Zelfde hoek als het impact-overview-blok; witte inset-panelen. */
-const impactInsetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";
+/** Soft mint inset matching dashboard soft fills. */
+const impactInsetPanelClassName = "rounded-[2rem] border-2 border-primary/25 bg-primary-container";
+
+const TOP_TEAMS_COLLAPSED = 5;
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 
@@ -30,7 +32,7 @@ export type ImpactOverviewCardProps = {
   className?: string;
   eodDays: number;
   fitToContainer?: boolean;
-  /** @deprecated Teams are always shown; kept for call-site compatibility. */
+  /** When true (TV/kiosk), always show the full team list. */
   forceShowAllTeams?: boolean;
   showTeamRanks?: boolean;
   /** Basis-URL voor team drill-down, bijv. `/lev-groep/teams`. */
@@ -46,7 +48,7 @@ export function ImpactOverviewCard({
   className,
   eodDays: _eodDays,
   fitToContainer = false,
-  forceShowAllTeams: _forceShowAllTeams = false,
+  forceShowAllTeams = false,
   showTeamRanks = false,
   teamLinkBase,
   teamBreakdown,
@@ -55,6 +57,7 @@ export function ImpactOverviewCard({
   totalCo2Kg,
   totalSocialScore,
 }: ImpactOverviewCardProps) {
+  const [showAllTeams, setShowAllTeams] = useState(false);
   const heroColumnRef = useRef<HTMLDivElement>(null);
   const [heroColumnHeight, setHeroColumnHeight] = useState(0);
   const isLargeScreen = useLargeScreenLayout(!fitToContainer);
@@ -84,6 +87,14 @@ export function ImpactOverviewCard({
     return () => observer.disconnect();
   }, [useHeroHeightMatch]);
 
+  const visibleTeams = useMemo(() => {
+    if (forceShowAllTeams || fitToContainer || showAllTeams) return teamBreakdown;
+    return teamBreakdown.slice(0, TOP_TEAMS_COLLAPSED);
+  }, [fitToContainer, forceShowAllTeams, showAllTeams, teamBreakdown]);
+
+  const hasMoreTeams =
+    !fitToContainer && !forceShowAllTeams && teamBreakdown.length > TOP_TEAMS_COLLAPSED;
+
   const maxCo2Kg = useMemo(
     () => teamBreakdown.reduce((max, team) => Math.max(max, team.co2SavedKg), 0),
     [teamBreakdown],
@@ -97,7 +108,7 @@ export function ImpactOverviewCard({
     <section
       aria-labelledby="impact-overview-heading"
       className={cn(
-        "relative overflow-visible rounded-[2rem] border border-primary/15 bg-card p-6 sm:p-10",
+        "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card p-6 sm:p-10",
         fitToContainer && "flex h-full min-h-0 flex-col overflow-hidden",
         className,
       )}
@@ -120,12 +131,16 @@ export function ImpactOverviewCard({
         <TeamBreakdownPanel
           dynamicTeamFit={useHeroHeightMatch}
           fitToContainer={fitToContainer}
+          hasMore={hasMoreTeams}
           matchedHeight={useHeroHeightMatch && heroColumnHeight > 0 ? heroColumnHeight : undefined}
           maxCo2Kg={maxCo2Kg}
           maxSocialScore={maxSocialScore}
+          onToggleShowAll={() => setShowAllTeams((value) => !value)}
+          showAll={showAllTeams}
           teamLinkBase={teamLinkBase}
-          teams={teamBreakdown}
+          teams={visibleTeams}
           showRanks={showTeamRanks}
+          totalTeamCount={teamBreakdown.length}
         />
       </div>
     </section>
@@ -135,22 +150,30 @@ export function ImpactOverviewCard({
 function TeamBreakdownPanel({
   dynamicTeamFit = false,
   fitToContainer = false,
+  hasMore,
   matchedHeight,
   maxCo2Kg,
   maxSocialScore,
+  onToggleShowAll,
+  showAll,
   teamLinkBase,
   teams,
   showRanks,
+  totalTeamCount,
 }: {
   dynamicTeamFit?: boolean;
   fitToContainer?: boolean;
+  hasMore: boolean;
   /** Match the hero column height on desktop (fill, not just cap). */
   matchedHeight?: number;
   maxCo2Kg: number;
   maxSocialScore: number;
+  onToggleShowAll: () => void;
+  showAll: boolean;
   teamLinkBase?: string;
   teams: TeamBreakdownRow[];
   showRanks: boolean;
+  totalTeamCount: number;
 }) {
   const fillMatchedHeight = dynamicTeamFit && matchedHeight != null && matchedHeight > 0;
 
@@ -164,19 +187,34 @@ function TeamBreakdownPanel({
       )}
       style={fillMatchedHeight ? { height: matchedHeight, minHeight: matchedHeight } : undefined}
     >
-      <div className="flex shrink-0 items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container-high text-primary">
-          <Icon name="groups" filled />
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
-            Teams
-          </h3>
+      <div className="flex shrink-0 items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-card text-primary">
+            <Icon name="groups" filled />
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
+              Teams
+            </h3>
+          </div>
         </div>
+
+        {teams.length > 0 ? (
+          <div className="flex shrink-0 flex-col items-end gap-1 text-xs font-medium text-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
+              Eco · kg CO<sub>2</sub>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-tertiary" aria-hidden />
+              Sociaal · punten
+            </span>
+          </div>
+        ) : null}
       </div>
 
       {teams.length === 0 ? (
-        <p className="rounded-[1.25rem] border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
+        <p className="rounded-[1.25rem] border border-dashed border-primary/30 bg-card/70 p-5 text-sm text-foreground">
           Nog geen registraties gekoppeld aan een team. Zodra teams registraties toevoegen,
           verschijnt hier de impact per team.
         </p>
@@ -191,7 +229,7 @@ function TeamBreakdownPanel({
             className={cn(
               "flex min-h-0 flex-col",
               teamLinkBase ? "gap-3.5" : "gap-5",
-              (fitToContainer || fillMatchedHeight) &&
+              (fitToContainer || fillMatchedHeight || showAll) &&
                 "min-h-0 flex-1 overflow-y-auto overscroll-y-contain pr-1",
             )}
           >
@@ -209,19 +247,15 @@ function TeamBreakdownPanel({
         </div>
       )}
 
-      {teams.length > 0 ? (
-        <div className={cn("mt-auto flex shrink-0 flex-col gap-3", fillMatchedHeight && "pt-1")}>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden />
-              Eco · kg CO<sub>2</sub>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-tertiary" aria-hidden />
-              Sociaal · punten
-            </span>
-          </div>
-        </div>
+      {hasMore ? (
+        <button
+          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-card/80 px-3.5 py-1.5 text-sm font-semibold text-primary transition hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          onClick={onToggleShowAll}
+          type="button"
+        >
+          <Icon name={showAll ? "expand_less" : "expand_more"} className="text-base" />
+          {showAll ? "Toon minder" : `Toon alle ${integerFormatter.format(totalTeamCount)} teams`}
+        </button>
       ) : null}
     </div>
   );
@@ -286,7 +320,7 @@ function TeamBar({
     return (
       <li>
         <Link
-          className="group/team-link -mx-1 block space-y-1.5 rounded-lg px-1 py-0.5 transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group/team-link -mx-1 block space-y-1.5 rounded-lg px-1 py-0.5 transition hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           href={href}
         >
           {content}
@@ -311,7 +345,7 @@ function MetricBar({
 }) {
   const isEco = tone === "eco";
   const fillClassName = isEco ? "bg-primary" : "bg-tertiary";
-  const trackClassName = isEco ? "bg-primary-container" : "bg-tertiary-container";
+  const trackClassName = isEco ? "bg-card/80" : "bg-tertiary-container";
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">

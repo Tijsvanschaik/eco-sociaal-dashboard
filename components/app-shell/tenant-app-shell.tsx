@@ -132,7 +132,7 @@ export function TenantAppShell({
         cta={cta}
         footerItems={footerItems}
       >
-        <div className="flex min-h-dvh flex-col">
+        <div className="flex min-h-dvh flex-col pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0">
           <div className="min-h-0 flex-1">{children}</div>
           <LevContentFooter />
         </div>

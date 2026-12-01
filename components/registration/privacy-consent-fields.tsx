@@ -1,10 +1,8 @@
 "use client";
 
 import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
-import { registrationInsetPanelClassName } from "@/components/registration/registration-section";
 import { Icon } from "@/components/ui/icon";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 
 /**
  * Temporary privacy copy until the instructie-PDF arrives.
@@ -36,29 +34,26 @@ export function PrivacyConsentFields({
   return (
     <DashboardPanel
       contentClassName="space-y-3"
-      description="Bevestig beide verklaringen voordat je opslaat."
       icon="privacy_tip"
       iconTone="neutral"
       title="Privacy"
     >
-      <div className={cn("space-y-3 p-4 sm:p-5", registrationInsetPanelClassName)}>
-        <PrivacyCheckbox
-          checked={privacyPhotoOk}
-          error={photoError}
-          id="privacyPhotoOk"
-          label={PRIVACY_PHOTO_PLACEHOLDER}
-          name="privacyPhotoOk"
-          onCheckedChange={onPrivacyPhotoChange}
-        />
-        <PrivacyCheckbox
-          checked={privacyShareOk}
-          error={shareError}
-          id="privacyShareOk"
-          label={PRIVACY_SHARE_PLACEHOLDER}
-          name="privacyShareOk"
-          onCheckedChange={onPrivacyShareChange}
-        />
-      </div>
+      <PrivacyCheckbox
+        checked={privacyPhotoOk}
+        error={photoError}
+        id="privacyPhotoOk"
+        label={PRIVACY_PHOTO_PLACEHOLDER}
+        name="privacyPhotoOk"
+        onCheckedChange={onPrivacyPhotoChange}
+      />
+      <PrivacyCheckbox
+        checked={privacyShareOk}
+        error={shareError}
+        id="privacyShareOk"
+        label={PRIVACY_SHARE_PLACEHOLDER}
+        name="privacyShareOk"
+        onCheckedChange={onPrivacyShareChange}
+      />
     </DashboardPanel>
   );
 }
@@ -79,7 +74,7 @@ function PrivacyCheckbox({
   onCheckedChange: (checked: boolean) => void;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1.5 rounded-[1.25rem] border-2 border-primary/20 bg-card px-4 py-3">
       <div className="flex items-start gap-3">
         <input
           checked={checked}

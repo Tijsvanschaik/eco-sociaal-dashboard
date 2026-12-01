@@ -309,6 +309,8 @@ describe("island-grid", () => {
   });
 
   it("computes responsive island scale from container and content span", () => {
+    const spanRatio = 280 / 600;
+    const adaptiveFill = 0.92 * (0.48 + 0.52 * spanRatio);
     const scale = computeResponsiveIslandScale({
       boost: 1.25,
       containerHeight: 320,
@@ -319,7 +321,26 @@ describe("island-grid", () => {
     });
 
     expect(scale).toBeGreaterThan(1);
-    expect(scale).toBeCloseTo(1.25 * ((0.92 * 512) / (280 * Math.min(512 / 600, 320 / 400))), 5);
+    expect(scale).toBeCloseTo(
+      1.25 * ((adaptiveFill * 512) / (280 * Math.min(512 / 600, 320 / 400))),
+      5,
+    );
+  });
+
+  it("zooms out sparse islands relative to fuller islands", () => {
+    const shared = {
+      boost: 1,
+      containerHeight: 320,
+      containerWidth: 512,
+      viewBoxHeight: 400,
+      viewBoxWidth: 600,
+    };
+    const sparse = computeResponsiveIslandScale({ ...shared, contentSpan: 160 });
+    const dense = computeResponsiveIslandScale({ ...shared, contentSpan: 480 });
+
+    // Sparse still scales up vs 1:1 content, but less aggressively than before adaptive fill.
+    expect(sparse).toBeGreaterThan(dense);
+    expect(sparse / dense).toBeLessThan(480 / 160);
   });
 
   it("uses one shared viewBox envelope for carousel slides", () => {
