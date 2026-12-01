@@ -12,8 +12,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import pg from "pg";
 import { createClient } from "@supabase/supabase-js";
+import pg from "pg";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -44,14 +44,7 @@ function resolveConnectionString() {
   }
   try {
     const u = new URL(value);
-    for (const key of [
-      "sslmode",
-      "ssl",
-      "sslrootcert",
-      "sslcert",
-      "sslkey",
-      "uselibpqcompat",
-    ]) {
+    for (const key of ["sslmode", "ssl", "sslrootcert", "sslcert", "sslkey", "uselibpqcompat"]) {
       u.searchParams.delete(key);
     }
     return u.toString();
@@ -68,9 +61,7 @@ async function wipeStoragePhotos(orgId) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
-    throw new Error(
-      "Storage wipe needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY",
-    );
+    throw new Error("Storage wipe needs NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY");
   }
   const supabase = createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -87,9 +78,7 @@ async function wipeStoragePhotos(orgId) {
     const files = (data ?? []).filter((f) => f.name && f.id);
     if (files.length === 0) break;
     const paths = files.map((f) => `${orgId}/${f.name}`);
-    const { error: delError } = await supabase.storage
-      .from("registrations")
-      .remove(paths);
+    const { error: delError } = await supabase.storage.from("registrations").remove(paths);
     if (delError) throw delError;
     removed += paths.length;
     if (files.length < pageSize) break;
@@ -116,9 +105,7 @@ async function main() {
 
   const connectionString = resolveConnectionString();
   if (!connectionString) {
-    throw new Error(
-      "APPLY_GOLIVE_SQL=1 but POSTGRES_URL / POSTGRES_URL_NON_POOLING is missing",
-    );
+    throw new Error("APPLY_GOLIVE_SQL=1 but POSTGRES_URL / POSTGRES_URL_NON_POOLING is missing");
   }
 
   console.log("apply-golive-sql: starting C0 → 0017");
@@ -145,7 +132,7 @@ async function main() {
     console.log(`✓ C0 regs deleted: ${wipeRegs.rowCount ?? 0}`);
 
     const orgRes = await client.query(
-      `select id::text as id from public.organizations where slug = $1 limit 1`,
+      "select id::text as id from public.organizations where slug = $1 limit 1",
       [ORG_SLUG],
     );
     if (!orgRes.rows[0]?.id) throw new Error(`Org not found: ${ORG_SLUG}`);
