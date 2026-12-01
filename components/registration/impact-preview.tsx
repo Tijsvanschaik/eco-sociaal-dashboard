@@ -1,5 +1,4 @@
 import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
-import { registrationInsetPanelClassName } from "@/components/registration/registration-section";
 import { Icon } from "@/components/ui/icon";
 import { calculateCo2, calculateSocialScore, treesEquivalent } from "@/lib/impact";
 import type { InterventionOption } from "@/lib/tenant-dashboard-data";
@@ -38,19 +37,14 @@ export function ImpactPreview({
   return (
     <DashboardPanel
       className={cn(variant === "sidebar" && "lg:sticky lg:top-6", className)}
-      contentClassName="space-y-4"
-      description={
-        showPreview
-          ? "Geschat op basis van je invoer."
-          : "Vul een activiteit en beide hoeveelheden in."
-      }
+      contentClassName="space-y-3"
       icon="insights"
       iconTone="primary"
       title="Jouw impact"
     >
       {showPreview ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <FactTile
               icon="eco"
               label="Eco score"
@@ -67,13 +61,13 @@ export function ImpactPreview({
             />
           </div>
           {trees > 0 ? (
-            <div className={cn("flex items-center gap-3 p-4", registrationInsetPanelClassName)}>
-              <span className="flex h-10 w-10 items-center justify-center rounded-[0.875rem] bg-muted text-muted-foreground shadow-sm">
-                <Icon name="forest" filled className="text-xl" />
+            <div className="flex items-center gap-3 rounded-[1.25rem] border-2 border-primary/25 bg-primary-container px-4 py-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-card text-primary">
+                <Icon name="eco" filled className="text-xl" />
               </span>
               <div>
                 <p className="text-sm font-bold text-foreground">Bomen-equivalent</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-foreground/70">
                   ≈ {trees} {trees === 1 ? "boom" : "bomen"} per jaar
                 </p>
               </div>
@@ -81,9 +75,8 @@ export function ImpactPreview({
           ) : null}
         </>
       ) : (
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Zodra je een activiteit kiest en beide hoeveelheden invult, zie je hier je geschatte
-          CO₂-besparing en sociale punten — net als op het dashboard.
+        <p className="text-sm leading-relaxed text-foreground/75">
+          Vul beide hoeveelheden in om je geschatte impact te zien.
         </p>
       )}
     </DashboardPanel>
@@ -103,27 +96,31 @@ function FactTile({
   unit: string;
   value: string;
 }) {
-  const iconTone =
-    tone === "tertiary"
-      ? "bg-tertiary-container text-tertiary"
-      : "bg-primary-container text-primary";
+  const isSocial = tone === "tertiary";
 
   return (
-    <div className={cn("flex flex-col gap-3 p-5", registrationInsetPanelClassName)}>
+    <div
+      className={cn(
+        "flex flex-col gap-3 rounded-[1.25rem] border-2 p-4",
+        isSocial
+          ? "border-tertiary/25 bg-tertiary-container"
+          : "border-primary/25 bg-primary-container",
+      )}
+    >
       <span
         className={cn(
-          "inline-flex h-10 w-10 items-center justify-center rounded-[0.875rem] shadow-sm",
-          iconTone,
+          "inline-flex h-10 w-10 items-center justify-center rounded-full bg-card",
+          isSocial ? "text-tertiary" : "text-primary",
         )}
       >
-        <Icon name={icon} filled className="text-xl" />
+        <Icon name={icon} filled tone={isSocial ? "paars" : "groen"} className="text-xl" />
       </span>
       <div className="space-y-1">
         <div className="flex items-baseline gap-1.5">
           <p className="text-3xl font-extrabold leading-none tracking-tight text-foreground">
             {value}
           </p>
-          <span className="text-sm font-semibold text-muted-foreground">{unit}</span>
+          <span className="text-sm font-semibold text-foreground/70">{unit}</span>
         </div>
         <p className="text-sm font-bold tracking-tight text-foreground">{label}</p>
       </div>

@@ -14,7 +14,6 @@ import { PhotoField } from "@/components/registration/photo-field";
 import { PrivacyConsentFields } from "@/components/registration/privacy-consent-fields";
 import { QuantityFields } from "@/components/registration/quantity-fields";
 import { RegistrationDetailsFields } from "@/components/registration/registration-details-fields";
-import { SectionLabel } from "@/components/registration/registration-section";
 import type { FormUiState, PhotoState } from "@/components/registration/types";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
@@ -286,30 +285,15 @@ export function RegistrationForm({
     <div ref={formTopRef}>
       <Form {...form}>
         <form className="space-y-6 sm:space-y-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-          <div className="flex items-center justify-between gap-3 px-1">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-              Stap {step} van 2{isEdit ? " · bewerken" : null}
-            </p>
-            {showDetailsStep && selectedIntervention ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="min-h-10 rounded-full border-border/70 bg-card px-4"
-                onClick={goToStep1}
-              >
-                <Icon name="swap_horiz" className="text-base" />
-                Wijzig activiteit
-              </Button>
-            ) : null}
-          </div>
+          <RegistrationStepHeader isEdit={isEdit} step={step} />
 
           <div
             className={cn(
-              "grid gap-8",
-              showDetailsStep && "xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start",
+              "grid gap-6 lg:gap-8",
+              showDetailsStep && "xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start",
             )}
           >
-            <div className="space-y-8">
+            <div className="min-w-0 space-y-6">
               {step === 1 ? (
                 <FormField
                   control={form.control}
@@ -332,38 +316,39 @@ export function RegistrationForm({
               {showDetailsStep ? (
                 <>
                   {selectedIntervention ? (
-                    <SelectedActivitySummary intervention={selectedIntervention} />
+                    <SelectedActivitySummary
+                      intervention={selectedIntervention}
+                      onChangeActivity={goToStep1}
+                    />
                   ) : null}
 
-                  <div className="space-y-3">
-                    <FormField
-                      control={form.control}
-                      name="quantity"
-                      render={({ field: ecoField }) => (
-                        <FormField
-                          control={form.control}
-                          name="socialQuantity"
-                          render={({ field: socialField }) => (
-                            <>
-                              <QuantityFields
-                                onEcoBlur={ecoField.onBlur}
-                                onEcoChange={ecoField.onChange}
-                                onSocialBlur={socialField.onBlur}
-                                onSocialChange={socialField.onChange}
-                                quantity={ecoField.value}
-                                selectedIntervention={selectedIntervention}
-                                socialQuantity={socialField.value}
-                              />
-                              <FormMessage>{form.formState.errors.quantity?.message}</FormMessage>
-                              <FormMessage>
-                                {form.formState.errors.socialQuantity?.message}
-                              </FormMessage>
-                            </>
-                          )}
-                        />
-                      )}
-                    />
-                  </div>
+                  <FormField
+                    control={form.control}
+                    name="quantity"
+                    render={({ field: ecoField }) => (
+                      <FormField
+                        control={form.control}
+                        name="socialQuantity"
+                        render={({ field: socialField }) => (
+                          <>
+                            <QuantityFields
+                              onEcoBlur={ecoField.onBlur}
+                              onEcoChange={ecoField.onChange}
+                              onSocialBlur={socialField.onBlur}
+                              onSocialChange={socialField.onChange}
+                              quantity={ecoField.value}
+                              selectedIntervention={selectedIntervention}
+                              socialQuantity={socialField.value}
+                            />
+                            <FormMessage>{form.formState.errors.quantity?.message}</FormMessage>
+                            <FormMessage>
+                              {form.formState.errors.socialQuantity?.message}
+                            </FormMessage>
+                          </>
+                        )}
+                      />
+                    )}
+                  />
 
                   <ImpactPreview
                     className="xl:hidden"
@@ -381,7 +366,7 @@ export function RegistrationForm({
                         control={form.control}
                         name="note"
                         render={({ field: noteField }) => (
-                          <div className="space-y-3">
+                          <>
                             <RegistrationDetailsFields
                               happenedOn={dateField.value}
                               note={noteField.value}
@@ -407,7 +392,7 @@ export function RegistrationForm({
                             />
                             <FormMessage>{form.formState.errors.happenedOn?.message}</FormMessage>
                             <FormMessage>{form.formState.errors.note?.message}</FormMessage>
-                          </div>
+                          </>
                         )}
                       />
                     )}
@@ -443,7 +428,7 @@ export function RegistrationForm({
               {state.status === "error" ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-[1rem] border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
+                  className="flex items-start gap-2 rounded-[1.25rem] border-2 border-destructive/25 bg-destructive/10 p-4 text-sm text-destructive"
                 >
                   <Icon name="error" className="text-base" filled />
                   <span>{state.message}</span>
@@ -505,7 +490,7 @@ export function RegistrationForm({
                 <Button
                   type="button"
                   variant="outline"
-                  className="min-h-12 rounded-full border-border/70 bg-card px-6"
+                  className="min-h-12 rounded-full border-2 border-primary/25 bg-card px-6"
                   onClick={goToStep1}
                 >
                   Terug
@@ -515,7 +500,7 @@ export function RegistrationForm({
                     asChild
                     type="button"
                     variant="outline"
-                    className="min-h-12 rounded-full border-border/70 bg-card px-6"
+                    className="min-h-12 rounded-full border-2 border-primary/25 bg-card px-6"
                   >
                     <Link href={`/${orgSlug}/activiteiten`}>Annuleren</Link>
                   </Button>
@@ -527,7 +512,7 @@ export function RegistrationForm({
                 <Button
                   type="button"
                   variant="outline"
-                  className="pointer-events-auto min-h-12 rounded-full border-border/70 bg-card px-5"
+                  className="pointer-events-auto min-h-12 rounded-full border-2 border-primary/25 bg-card px-5"
                   onClick={goToStep1}
                 >
                   Terug
@@ -537,7 +522,7 @@ export function RegistrationForm({
                     asChild
                     type="button"
                     variant="outline"
-                    className="pointer-events-auto min-h-12 rounded-full border-border/70 bg-card px-5"
+                    className="pointer-events-auto min-h-12 rounded-full border-2 border-primary/25 bg-card px-5"
                   >
                     <Link href={`/${orgSlug}/activiteiten`}>Annuleren</Link>
                   </Button>
@@ -557,25 +542,92 @@ export function RegistrationForm({
   );
 }
 
-function SelectedActivitySummary({ intervention }: { intervention: InterventionOption }) {
+function RegistrationStepHeader({ isEdit, step }: { isEdit: boolean; step: RegistrationStep }) {
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <nav aria-label="Registratiestappen" className="flex items-center gap-2 sm:gap-3">
+        <StepMarker active={step === 1} complete={step > 1} label="Activiteit" number={1} />
+        <span aria-hidden className="h-px w-6 bg-primary/30 sm:w-10" />
+        <StepMarker active={step === 2} complete={false} label="Gegevens" number={2} />
+      </nav>
+      {isEdit ? (
+        <p className="text-sm font-medium text-foreground/70">Bewerken</p>
+      ) : (
+        <p className="text-sm font-medium text-foreground/70">Stap {step} van 2</p>
+      )}
+    </div>
+  );
+}
+
+function StepMarker({
+  active,
+  complete,
+  label,
+  number,
+}: {
+  active: boolean;
+  complete: boolean;
+  label: string;
+  number: number;
+}) {
+  return (
+    <div
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold",
+        active
+          ? "bg-primary text-primary-foreground"
+          : complete
+            ? "bg-primary-container text-primary"
+            : "bg-card text-foreground/55 ring-2 ring-primary/15",
+      )}
+    >
+      <span
+        className={cn(
+          "inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold",
+          active ? "bg-card/20 text-primary-foreground" : "bg-card text-primary",
+        )}
+      >
+        {complete ? <Icon name="check" className="text-sm" filled /> : number}
+      </span>
+      <span>{label}</span>
+    </div>
+  );
+}
+
+function SelectedActivitySummary({
+  intervention,
+  onChangeActivity,
+}: {
+  intervention: InterventionOption;
+  onChangeActivity: () => void;
+}) {
   const icon = iconForCategory(intervention.categoryName);
 
   return (
-    <div className="flex items-center gap-3 rounded-[1.25rem] border-2 border-primary bg-primary/10 px-4 py-3 shadow-sm">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.875rem] bg-primary text-primary-foreground">
-        <Icon name={icon} filled tone="wit" className="text-xl" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <SectionLabel>Gekozen activiteit</SectionLabel>
-        <p className="truncate text-sm font-extrabold text-foreground">{intervention.name}</p>
-        <p className="text-xs font-semibold text-muted-foreground">{intervention.categoryName}</p>
+    <div className="flex flex-col gap-3 rounded-[1.5rem] border-2 border-primary/25 bg-primary-container px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Icon name={icon} filled tone="wit" className="text-xl" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-primary">
+            Gekozen activiteit
+          </p>
+          <p className="truncate text-base font-extrabold tracking-[-0.02em] text-foreground">
+            {intervention.name}
+          </p>
+          <p className="text-sm font-medium text-foreground/70">{intervention.categoryName}</p>
+        </div>
       </div>
-      <span
-        aria-hidden
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+      <Button
+        type="button"
+        variant="outline"
+        className="min-h-10 shrink-0 rounded-full border-2 border-primary/30 bg-card px-4"
+        onClick={onChangeActivity}
       >
-        <Icon name="check" tone="wit" className="text-sm" filled />
-      </span>
+        <Icon name="edit" className="text-base" />
+        Wijzig activiteit
+      </Button>
     </div>
   );
 }
@@ -602,7 +654,7 @@ function SubmitButton({
       )}
       disabled={disabled}
     >
-      <Icon name={isEdit ? "save" : "eco"} filled tone="wit" className="text-lg" />
+      <Icon name={isEdit ? "check" : "eco"} filled tone="wit" className="text-lg" />
       {isPending ? "Opslaan..." : isEdit ? "Wijzigingen opslaan" : "Impact opslaan"}
       {!isEdit ? <Icon name="arrow_forward" tone="wit" className="text-lg" /> : null}
     </Button>
@@ -621,15 +673,15 @@ function SuccessBanner({
   return (
     <div
       aria-live="polite"
-      className="space-y-4 rounded-[2rem] border-2 border-primary/25 bg-card p-6 sm:p-8"
+      className="space-y-4 rounded-[2rem] border-2 border-primary/25 bg-primary-container p-6 sm:p-8"
     >
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-primary-container text-primary shadow-sm">
-          <Icon name="check_circle" filled className="text-xl" />
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Icon name="check" filled tone="wit" className="text-xl" />
         </span>
         <div className="space-y-1">
           <p className="text-lg font-extrabold text-foreground">{message}</p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-foreground">
             Je impact staat nu op het dashboard en de publieke schermen.
           </p>
         </div>
@@ -644,7 +696,7 @@ function SuccessBanner({
         <Button
           type="button"
           variant="outline"
-          className="min-h-11 flex-1 rounded-full border-border/70 bg-card"
+          className="min-h-11 flex-1 rounded-full border-2 border-primary/25 bg-card"
           onClick={onRegisterAnother}
         >
           <Icon name="add" className="text-base" />

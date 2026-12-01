@@ -34,62 +34,61 @@ export function RegistrationDetailsFields({
 }: RegistrationDetailsFieldsProps) {
   return (
     <DashboardPanel
-      contentClassName="space-y-6"
-      description="Datum, team, notitie en foto."
+      contentClassName="space-y-5"
       icon="edit_note"
       iconTone="neutral"
-      title="Overige gegevens"
+      title="Details"
     >
-      <div className="max-w-md space-y-2">
-        <SectionLabel>Wanneer?</SectionLabel>
-        <Input
-          className={cn("h-12 w-full text-base font-medium", inputSurfaceClassName)}
-          name="happenedOn"
-          onBlur={onDateBlur}
-          onChange={onDateChange}
-          type="date"
-          value={happenedOn}
-        />
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Op welke datum is de activiteit uitgevoerd.
-        </p>
-      </div>
-
-      {teams.length > 1 ? (
+      <div className={cn("grid gap-5", teams.length > 1 && "md:grid-cols-2")}>
         <div className="space-y-2">
-          <SectionLabel>Voor welk team?</SectionLabel>
-          <div className="flex flex-wrap gap-2">
-            {teams.map((team) => {
-              const selected = selectedTeamId === team.id;
-              return (
-                <button
-                  key={team.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => onTeamSelect(team.id)}
-                  className={cn(
-                    "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
-                    selected
-                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                      : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
-                  )}
-                >
-                  <Icon
-                    name={selected ? "check" : "groups"}
-                    className="text-base"
-                    filled={selected}
-                  />
-                  {team.name}
-                </button>
-              );
-            })}
-          </div>
+          <SectionLabel>Wanneer?</SectionLabel>
+          <Input
+            className={cn("h-12 w-full text-base font-medium", inputSurfaceClassName)}
+            name="happenedOn"
+            onBlur={onDateBlur}
+            onChange={onDateChange}
+            type="date"
+            value={happenedOn}
+          />
         </div>
-      ) : null}
+
+        {teams.length > 1 ? (
+          <div className="space-y-2">
+            <SectionLabel>Voor welk team?</SectionLabel>
+            <div className="flex flex-wrap gap-2">
+              {teams.map((team) => {
+                const selected = selectedTeamId === team.id;
+                return (
+                  <button
+                    key={team.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => onTeamSelect(team.id)}
+                    className={cn(
+                      "inline-flex min-h-10 items-center gap-2 rounded-full border-2 px-4 text-sm font-semibold transition-colors",
+                      selected
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-primary/20 bg-card text-foreground/75 hover:border-primary/40 hover:text-foreground",
+                    )}
+                  >
+                    <Icon
+                      name={selected ? "check" : "groups"}
+                      className="text-base"
+                      filled={selected}
+                      tone={selected ? "wit" : "groen"}
+                    />
+                    {team.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+      </div>
 
       <div className="space-y-2">
         <SectionLabel>
-          Notitie <span className="font-normal text-muted-foreground">(Niet verplicht)</span>
+          Notitie <span className="font-normal text-muted-foreground">(optioneel)</span>
         </SectionLabel>
         <Textarea
           className={cn("min-h-24 w-full text-base md:text-base", inputSurfaceClassName)}

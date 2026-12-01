@@ -309,12 +309,15 @@ describe("RegistrationForm", () => {
       />,
     );
 
-    expect(screen.getByText(/stap 2 van 2/i)).toBeInTheDocument();
+    expect(screen.getByText(/bewerken/i)).toBeInTheDocument();
     expect(
       screen.getByRole("textbox", { name: "Hoeveel uur heb je besteed?" }),
     ).toBeInTheDocument();
     expect(screen.queryByLabelText(/toestemming om eventuele foto/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /wijzig activiteit/i })).toBeInTheDocument();
+    const changeActivity = screen.getByRole("button", { name: /wijzig activiteit/i });
+    expect(changeActivity).toBeInTheDocument();
+    expect(changeActivity.querySelector('[data-brand-icon="edit"]')).not.toBeNull();
+    expect(changeActivity).not.toHaveTextContent(/swap_horiz/i);
   });
 
   it("shows theme filter chips with visible names", () => {

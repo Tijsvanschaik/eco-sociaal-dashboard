@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
 import { InterventionCard } from "@/components/registration/intervention-card";
 import { EmptyState } from "@/components/settings/form-fields";
 import { Icon } from "@/components/ui/icon";
@@ -14,6 +13,7 @@ import {
   filterInterventions,
 } from "@/lib/registration/intervention-filters";
 import type { InterventionOption } from "@/lib/tenant-dashboard-data";
+import { panelShellClassName } from "@/lib/ui/panel-shell";
 import { cn } from "@/lib/utils";
 
 type InterventionPickerProps = {
@@ -62,13 +62,16 @@ export function InterventionPicker({
   const hasActiveFilter = Boolean(categoryFilter || searchQuery.trim());
 
   return (
-    <DashboardPanel
-      contentClassName="space-y-5"
-      description="Kies de activiteit die het best past bij wat je hebt gedaan."
-      icon="eco"
-      iconTone="primary"
-      title="Kies je activiteit"
-    >
+    <section className={cn(panelShellClassName, "space-y-5")}>
+      <header className="space-y-1">
+        <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
+          Kies je activiteit
+        </h2>
+        <p className="text-sm leading-relaxed text-foreground/75">
+          Kies wat het best past bij wat je hebt gedaan.
+        </p>
+      </header>
+
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
         <div className="relative min-w-0 flex-1">
           <Icon
@@ -77,7 +80,7 @@ export function InterventionPicker({
           />
           <Input
             aria-label="Zoek activiteit"
-            className="h-11 rounded-[1rem] border-2 border-primary/25 bg-card pl-11 focus-visible:ring-2 focus-visible:ring-primary/30"
+            className="h-11 rounded-full border-2 border-primary/25 bg-card pl-11 focus-visible:ring-2 focus-visible:ring-primary/30"
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Zoek op activiteit of thema…"
             type="search"
@@ -88,7 +91,7 @@ export function InterventionPicker({
         {categories.length > 0 ? (
           <div
             aria-label="Filter op thema"
-            className="flex min-w-0 flex-wrap items-center gap-2 lg:max-w-[55%] lg:justify-end"
+            className="flex min-w-0 flex-wrap items-center gap-2 lg:max-w-[58%] lg:justify-end"
           >
             <CategoryFilterButton
               active={categoryFilter === null}
@@ -149,14 +152,14 @@ export function InterventionPicker({
       )}
 
       {hasActiveFilter && filteredInterventions.length > 0 ? (
-        <p className="text-sm font-medium text-muted-foreground">
+        <p className="text-sm font-medium text-foreground/70">
           {filteredInterventions.length} van {interventions.length} activiteiten
           {selectedId && !filteredInterventions.some((item) => item.id === selectedId)
             ? " (inclusief je huidige keuze)"
             : ""}
         </p>
       ) : null}
-    </DashboardPanel>
+    </section>
   );
 }
 

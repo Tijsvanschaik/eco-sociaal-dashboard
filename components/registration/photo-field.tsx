@@ -38,7 +38,7 @@ export function PhotoField({ onChange, onRemove, state }: PhotoFieldProps) {
         }}
       />
       {hasPreview ? (
-        <div className="relative overflow-hidden rounded-[1.25rem] bg-card shadow-[0_12px_30px_rgba(54,50,45,0.06)]">
+        <div className="relative overflow-hidden rounded-[1.25rem] border-2 border-primary/25 bg-card">
           <img
             alt="Voorbeeld van je foto"
             src={state.previewUrl}
@@ -47,7 +47,7 @@ export function PhotoField({ onChange, onRemove, state }: PhotoFieldProps) {
           {state.status === "uploading" ? (
             <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-white">
               <div className="flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
-                <Icon name="progress_activity" className="animate-spin text-base" />
+                <Icon name="upload" className="animate-pulse text-base" tone="wit" />
                 Uploaden…
               </div>
             </div>
@@ -57,17 +57,17 @@ export function PhotoField({ onChange, onRemove, state }: PhotoFieldProps) {
                 type="button"
                 variant="secondary"
                 size="sm"
-                className="rounded-full bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white"
+                className="rounded-full border-2 border-primary/20 bg-card hover:bg-primary-container"
                 onClick={() => inputRef.current?.click()}
               >
-                <Icon name="cached" className="text-base" />
+                <Icon name="upload" className="text-base" />
                 Andere foto
               </Button>
               <Button
                 type="button"
                 variant="destructive"
                 size="sm"
-                className="rounded-full shadow-sm"
+                className="rounded-full"
                 onClick={onRemove}
               >
                 <Icon name="close" className="text-base" />
@@ -80,15 +80,15 @@ export function PhotoField({ onChange, onRemove, state }: PhotoFieldProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex min-h-32 w-full flex-col items-center justify-center gap-2 rounded-[1.25rem] border-2 border-dashed border-border/70 bg-card px-4 py-8 text-center shadow-sm transition-colors hover:border-primary/50 hover:bg-primary-container/20"
+          className="flex min-h-32 w-full flex-col items-center justify-center gap-2 rounded-[1.25rem] border-2 border-dashed border-primary/30 bg-card px-4 py-8 text-center transition-colors hover:border-primary/50 hover:bg-primary-container/30"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container text-primary shadow-sm">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-container text-primary">
             <Icon name="photo_camera" filled className="text-2xl" />
           </span>
           <span className="text-sm font-semibold text-foreground">
             Klik om een foto te uploaden
           </span>
-          <span className="text-xs text-muted-foreground">JPG, PNG of WEBP · max 5 MB</span>
+          <span className="text-xs text-foreground/70">JPG, PNG of WEBP · max 5 MB</span>
         </button>
       )}
       {state.status === "error" ? (
