@@ -1,4 +1,5 @@
-import type { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
+import { cache } from "react";
 
 type SupabaseServerClient = Awaited<ReturnType<typeof createClient>>;
 
@@ -29,26 +30,30 @@ export type OrgContext = {
   userId: string;
 };
 
-export async function isCurrentUserSuperadmin(supabase: SupabaseServerClient): Promise<boolean> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+const isCurrentUserSuperadminCached = cache(async (): Promise<boolean> => {
+  const user = await getAuthUser();
   if (!user) return false;
 
+  const supabase = await createClient();
   const { data } = await supabase
     .from("platform_admins")
     .select("user_id")
     .eq("user_id", user.id)
     .maybeSingle();
   return Boolean(data?.user_id);
+});
+
+export async function isCurrentUserSuperadmin(_supabase?: SupabaseServerClient): Promise<boolean> {
+  return isCurrentUserSuperadminCached();
 }
 
-export async function getDefaultAuthedPath(supabase: SupabaseServerClient): Promise<string | null> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+export async function getDefaultAuthedPath(
+  _supabase?: SupabaseServerClient,
+): Promise<string | null> {
+  const user = await getAuthUser();
   if (!user) return null;
 
+  const supabase = await createClient();
   const { data: membership } = await supabase
     .from("memberships")
     .select("org_id")
@@ -66,22 +71,19 @@ export async function getDefaultAuthedPath(supabase: SupabaseServerClient): Prom
     }
   }
 
-  if (await isCurrentUserSuperadmin(supabase)) {
+  if (await isCurrentUserSuperadminCached()) {
     return "/superadmin";
   }
 
   return null;
 }
 
-export async function getOrgContextBySlug(
-  supabase: SupabaseServerClient,
-  orgSlug: string,
-): Promise<OrgContext | null> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+const getOrgContextBySlugCached = cache(async (orgSlug: string): Promise<OrgContext | null> => {
+  const user = await getAuthUser();
   if (!user) return null;
-  const isSuperadmin = await isCurrentUserSuperadmin(supabase);
+
+  const supabase = await createClient();
+  const isSuperadmin = await isCurrentUserSuperadminCached();
 
   let { data: org } = await supabase
     .from("organizations")
@@ -133,4 +135,17 @@ export async function getOrgContextBySlug(
     role: membership?.role ?? "worker",
     userId: user.id,
   };
+});
+
+/**
+ * Resolves tenant context for a slug. Deduped per request via React `cache()`,
+ * so layout + page loaders share one auth/org round-trip. The `supabase`
+ * argument is kept for call-site compatibility and ignored — the cached path
+ * always uses the request-scoped cookie client.
+ */
+export async function getOrgContextBySlug(
+  _supabase: SupabaseServerClient,
+  orgSlug: string,
+): Promise<OrgContext | null> {
+  return getOrgContextBySlugCached(orgSlug);
 }

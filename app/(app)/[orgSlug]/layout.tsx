@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { TenantAppShell } from "@/components/app-shell/tenant-app-shell";
 import { getOrgContextBySlug } from "@/lib/organizations";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 
 type Params = Promise<{ orgSlug: string }>;
 
@@ -19,9 +19,7 @@ export default async function OrgLayout({
   const { orgSlug } = await params;
   const supabase = await createClient();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) {
     redirect(`/login?redirectTo=${encodeURIComponent(`/${orgSlug}`)}`);
   }

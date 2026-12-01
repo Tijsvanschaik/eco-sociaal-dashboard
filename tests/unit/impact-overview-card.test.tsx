@@ -1,8 +1,16 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ImpactOverviewCard } from "@/components/dashboard/impact-overview-card";
 import type { TeamBreakdownRow } from "@/lib/dashboard";
+
+// Resolve the lazy island eagerly in unit tests (production uses next/dynamic).
+vi.mock("@/components/impact-metaphors/lazy-impact-metaphor-carousel", async () => {
+  const { ImpactMetaphorCarousel } = await import(
+    "@/components/impact-metaphors/impact-metaphor-carousel"
+  );
+  return { LazyImpactMetaphorCarousel: ImpactMetaphorCarousel };
+});
 
 function makeTeam(
   id: string,
