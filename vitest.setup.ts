@@ -9,3 +9,9 @@ vi.stubGlobal(
     disconnect() {}
   },
 );
+
+// Resolve lazy markdown eagerly in unit tests (production uses next/dynamic).
+vi.mock("@/components/ui/lazy-safe-markdown", async () => {
+  const { SafeMarkdown } = await import("@/components/ui/safe-markdown");
+  return { LazySafeMarkdown: SafeMarkdown };
+});

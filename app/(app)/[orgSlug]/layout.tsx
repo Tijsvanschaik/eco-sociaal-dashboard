@@ -24,13 +24,11 @@ export default async function OrgLayout({
     redirect(`/login?redirectTo=${encodeURIComponent(`/${orgSlug}`)}`);
   }
 
-  const context = await getOrgContextBySlug(supabase, orgSlug);
+  const [context, { data: allOrgs }] = await Promise.all([
+    getOrgContextBySlug(supabase, orgSlug),
+    supabase.from("organizations").select("id, name, slug").order("name", { ascending: true }),
+  ]);
   if (!context) notFound();
-
-  const { data: allOrgs } = await supabase
-    .from("organizations")
-    .select("id, name, slug")
-    .order("name", { ascending: true });
 
   const userDisplayName =
     (user.user_metadata?.full_name as string | undefined) ??

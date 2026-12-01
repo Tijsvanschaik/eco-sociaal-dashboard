@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -18,6 +18,7 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { LOGIN_OTP_LENGTH, loginOtpTokenSchema, sanitizeLoginOtpInput } from "@/lib/auth/login-otp";
+import { isPrefetchableAppPath } from "@/lib/navigation/critical-routes";
 
 import { sendMagicLink, signInWithPassword, verifyLoginOtp } from "./actions";
 
@@ -172,6 +173,11 @@ function MagicLinkSentState({
   const router = useRouter();
   const [errorMessage, setErrorMessage] = useState<string>();
   const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (!redirectTo || !isPrefetchableAppPath(redirectTo)) return;
+    void router.prefetch(redirectTo);
+  }, [redirectTo, router]);
 
   const form = useForm<OtpOnlyFormValues>({
     resolver: zodResolver(otpOnlySchema),

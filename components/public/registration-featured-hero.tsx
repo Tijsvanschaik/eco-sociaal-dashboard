@@ -6,8 +6,10 @@ import {
   formatRegistrationSocialScore,
   formatRegistrationUnit,
 } from "@/components/dashboard/registration-card";
+import { RegistrationPhoto } from "@/components/dashboard/registration-photo";
 import { RegistrationPlaceholder } from "@/components/dashboard/registration-placeholder";
 import { Icon } from "@/components/ui/icon";
+import { REGISTRATION_FEATURED_PHOTO_SIZES } from "@/lib/media/registration-photo";
 import { cn } from "@/lib/utils";
 
 function MetaRow({
@@ -36,6 +38,8 @@ export type RegistrationFeaturedHeroProps = {
    * typografie als `<DashboardPanel>` (zoals “Impact per categorie”).
    */
   recentMeta?: { index: number; total: number };
+  /** First visible kiosk frame only — keeps LCP priority off rotated slides. */
+  priority?: boolean;
 };
 
 /**
@@ -45,6 +49,7 @@ export type RegistrationFeaturedHeroProps = {
 export function RegistrationFeaturedHero({
   registration,
   recentMeta,
+  priority = false,
 }: RegistrationFeaturedHeroProps) {
   const {
     categoryColor,
@@ -82,11 +87,12 @@ export function RegistrationFeaturedHero({
         )}
       >
         {photoUrl ? (
-          <img
+          <RegistrationPhoto
             alt={interventionLabel}
             src={photoUrl}
-            className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
+            sizes={REGISTRATION_FEATURED_PHOTO_SIZES}
+            priority={priority}
+            className="absolute inset-0 h-full w-full"
           />
         ) : (
           <div className="absolute inset-0 bg-surface-container-low">

@@ -61,25 +61,21 @@ export async function getTenantTeamDetailData(
   const yearStart = `${year}-01-01`;
   const yearEnd = `${year}-12-31`;
 
-  const { data: teamRow } = await supabase
-    .from("teams")
-    .select("id, name")
-    .eq("id", teamId)
-    .eq("org_id", context.org.id)
-    .eq("is_archived", false)
-    .maybeSingle();
-
-  if (!teamRow) return null;
-
-  const team = { id: teamRow.id, name: teamRow.name };
-
   const [
+    { data: teamRow },
     { data: org },
     { data: categories },
     { data: interventions },
-    { data: orgRegistrations },
+    { data: teamRegistrationRows },
     { data: recentRegistrationRows },
   ] = await Promise.all([
+    supabase
+      .from("teams")
+      .select("id, name")
+      .eq("id", teamId)
+      .eq("org_id", context.org.id)
+      .eq("is_archived", false)
+      .maybeSingle(),
     supabase.from("organizations").select("eod_baseline_kg").eq("id", context.org.id).maybeSingle(),
     supabase
       .from("categories")
@@ -91,10 +87,12 @@ export async function getTenantTeamDetailData(
       .select("id, name, eco_unit, social_unit, co2_factor_kg, social_score_factor, category_id")
       .eq("org_id", context.org.id)
       .eq("is_archived", false),
+    // Filter in SQL — avoid downloading the full org year then slicing in JS.
     supabase
       .from("registrations")
       .select("team_id, intervention_id, user_id, co2_kg_cached, social_score_cached, happened_on")
       .eq("org_id", context.org.id)
+      .eq("team_id", teamId)
       .gte("happened_on", yearStart)
       .lte("happened_on", yearEnd),
     supabase
@@ -109,6 +107,10 @@ export async function getTenantTeamDetailData(
       .order("created_at", { ascending: false })
       .limit(RECENT_REGISTRATIONS_LIMIT),
   ]);
+
+  if (!teamRow) return null;
+
+  const team = { id: teamRow.id, name: teamRow.name };
 
   const categoryMap = new Map((categories ?? []).map((category) => [category.id, category]));
   const interventionRows = (interventions ?? []).map((intervention) => {
@@ -129,8 +131,8 @@ export async function getTenantTeamDetailData(
     interventionRows.map((intervention) => [intervention.id, intervention]),
   );
 
-  const allRegistrations: RegistrationRow[] =
-    orgRegistrations?.map((registration) => ({
+  const teamRegistrations: RegistrationRow[] =
+    teamRegistrationRows?.map((registration) => ({
       teamId: registration.team_id,
       interventionId: registration.intervention_id,
       userId: registration.user_id,
@@ -139,8 +141,6 @@ export async function getTenantTeamDetailData(
       happenedOn: registration.happened_on,
       categoryId: interventionMap.get(registration.intervention_id)?.categoryId,
     })) ?? [];
-
-  const teamRegistrations = filterRegistrationsByTeamId(allRegistrations, teamId);
   const snapshotRegistrations = filterRegistrationsByCalendarYear(teamRegistrations, year).map(
     (registration) => ({
       teamId: registration.teamId,

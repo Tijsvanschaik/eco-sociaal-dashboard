@@ -959,5 +959,12 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] P0-4: React `cache()` op `createClient` / `getAuthUser` / org context + superadmin
 - [x] P0-1: Publieke loader gebruikt SQL aggregates (`public_*` views), geen full registrations dump
 - [x] P0-2: Cookie-free `createAnonClient` op `/p` `/tv` `/embed` + `revalidate=60` (ook share)
-- [ ] P1/P2 uit `docs/plan-performance.md` (store) — later
 - [ ] Smoke TTFB/TV na deploy
+
+## Fase — Performance P1 preload (ESD-20) — 2026-12-01
+
+- [x] Route warm via default `<Link prefetch>` + OTP `router.prefetch(redirectTo)` only (no shell flood)
+- [x] Defer confetti + react-markdown; keep island/framer lazy (P0)
+- [x] `next/image` for registration/category photos + `remotePatterns`; priority only true LCP (logo/login/sidebar)
+- [x] Waterfalls: parallel recent feed; team SQL `.eq(team_id)`; overlap public share_slug queries
+- [ ] Leftover P2 hygiene (superadmin counts, getEmailMap, dead assets, Speed Insights) — later

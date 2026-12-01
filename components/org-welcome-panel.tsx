@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Logo } from "@/components/brand/logo";
 import { ExpandableMarkdown } from "@/components/dashboard/expandable-markdown";
 import { Icon } from "@/components/ui/icon";
-import { SafeMarkdown } from "@/components/ui/safe-markdown";
+import { LazySafeMarkdown } from "@/components/ui/lazy-safe-markdown";
 import {
   resolveDashboardImpactDisclaimer,
   resolveDashboardMission,
@@ -67,7 +67,7 @@ export function OrgWelcomePanel({
         sm+: logo pinned top-right of the callout with reserved text padding.
       */}
       <div className="relative z-20 mb-3 flex justify-end sm:absolute sm:right-5 sm:top-5 sm:mb-0 md:right-6 md:top-6">
-        <Logo className="h-8 w-auto sm:h-9 md:h-10" title="EcoSociaal" variant="green" />
+        <Logo className="h-8 w-auto sm:h-9 md:h-10" title="EcoSociaal" variant="green" priority />
       </div>
 
       <div className="relative z-10 grid max-w-[min(100%,52rem)] gap-3.5 sm:max-w-[min(100%,58rem)] sm:pr-36 md:max-w-[72%] md:pr-40 lg:max-w-[75%]">
@@ -88,7 +88,7 @@ export function OrgWelcomePanel({
             />
             <div className="min-w-0 flex-1 space-y-1">
               <h2 className="text-base font-bold text-primary">Over de cijfers</h2>
-              <SafeMarkdown className={bodyCopyClassName} content={disclaimer} />
+              <LazySafeMarkdown className={bodyCopyClassName} content={disclaimer} />
             </div>
           </div>
         </div>

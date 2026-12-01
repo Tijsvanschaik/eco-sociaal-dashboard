@@ -7,7 +7,7 @@ const pathnameMock = vi.fn(() => "/lev-groep/dashboard");
 
 vi.mock("next/navigation", () => ({
   usePathname: () => pathnameMock(),
-  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
 }));
 
 beforeEach(() => {

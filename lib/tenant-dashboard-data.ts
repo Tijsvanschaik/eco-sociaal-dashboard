@@ -198,6 +198,7 @@ async function loadOrgRows(
     { data: categories },
     { data: interventions },
     { data: orgRegistrations },
+    { data: recentRegistrations },
   ] = await Promise.all([
     supabase.from("organizations").select("eod_baseline_kg").eq("id", orgId).maybeSingle(),
     supabase.from("teams").select("id, name").eq("org_id", orgId).eq("is_archived", false),
@@ -219,6 +220,10 @@ async function loadOrgRows(
       .eq("org_id", orgId)
       .eq("is_archived", false),
     orgRegistrationsQuery,
+    buildRecentRegistrationsQuery(supabase, orgId, {
+      feedFilters,
+      year,
+    }),
   ]);
 
   const categoryMap = new Map((categories ?? []).map((category) => [category.id, category]));
@@ -239,10 +244,6 @@ async function loadOrgRows(
       categoryColor: category?.color ?? null,
       categoryId: intervention.category_id,
     };
-  });
-  const { data: recentRegistrations } = await buildRecentRegistrationsQuery(supabase, orgId, {
-    feedFilters,
-    year,
   });
   const interventionMap = new Map(
     interventionRows.map((intervention) => [intervention.id, intervention]),

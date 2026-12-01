@@ -29,6 +29,8 @@ export function LoginHero({ className }: LoginHeroProps) {
             alt=""
             width={72}
             height={72}
+            sizes="72px"
+            priority
             className="h-14 w-14 object-contain"
             aria-hidden
           />
