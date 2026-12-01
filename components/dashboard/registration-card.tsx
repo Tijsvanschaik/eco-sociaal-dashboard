@@ -13,6 +13,8 @@ export type RegistrationCardData = {
   interventionLabel: string;
   note: string | null;
   photoUrl?: string | null;
+  /** Optional photographer credit shown on the media plane (Package C may wire data). */
+  photoCredit?: string | null;
   ecoUnit: string | null;
   quantity: number;
   socialQuantity: number;
@@ -74,6 +76,7 @@ export function RegistrationCard({
     interventionLabel,
     note,
     photoUrl,
+    photoCredit,
     ecoUnit,
     quantity,
     socialQuantity,
@@ -87,7 +90,7 @@ export function RegistrationCard({
       <div
         className={cn(
           "relative w-full shrink-0 overflow-hidden",
-          compact ? "aspect-[3/1]" : "aspect-[5/3]",
+          compact ? "aspect-[4/3]" : "aspect-[4/3]",
         )}
       >
         {photoUrl ? (
@@ -100,6 +103,11 @@ export function RegistrationCard({
         ) : (
           <RegistrationPlaceholder color={categoryColor} id={id} />
         )}
+        {photoCredit ? (
+          <p className="absolute bottom-3 left-4 z-10 max-w-[70%] truncate rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+            Foto: {photoCredit}
+          </p>
+        ) : null}
         {categoryName ? (
           <span
             className="absolute left-4 top-4 z-10 md:bottom-4 md:top-auto inline-flex max-w-[calc(100%-2rem)] items-center gap-1.5 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground shadow-sm backdrop-blur-sm"
@@ -117,12 +125,12 @@ export function RegistrationCard({
           </span>
         ) : null}
         <div className="absolute inset-x-3 bottom-3 z-10 flex items-start justify-between gap-2 sm:inset-x-4 sm:bottom-4 md:inset-x-4 md:bottom-auto md:top-4">
-          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-xs font-extrabold text-tertiary shadow-sm backdrop-blur-sm sm:px-3 sm:text-sm">
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-xs font-extrabold text-primary shadow-sm backdrop-blur-sm sm:px-3 sm:text-sm">
             <Icon name="eco" filled className="shrink-0 text-sm sm:text-base" />
             {formatRegistrationCo2Kg(co2KgCached)} kg
           </span>
-          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-xs font-extrabold text-primary shadow-sm backdrop-blur-sm sm:px-3 sm:text-sm">
-            <Icon name="favorite" filled className="shrink-0 text-sm sm:text-base" />
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-xs font-extrabold text-tertiary shadow-sm backdrop-blur-sm sm:px-3 sm:text-sm">
+            <Icon name="favorite" filled tone="paars" className="shrink-0 text-sm sm:text-base" />
             {formatRegistrationSocialScore(socialScoreCached)} punten
           </span>
         </div>
@@ -139,14 +147,14 @@ export function RegistrationCard({
             {interventionLabel}
           </h3>
           <p className="mt-1 text-xs text-muted-foreground">
-            <span className="font-semibold text-tertiary">Eco</span>
+            <span className="font-semibold text-primary">Eco</span>
             {" · "}
             {formatRegistrationQuantity(quantity)}
             {ecoUnit ? ` ${formatRegistrationUnit(ecoUnit)}` : ""}
             {socialQuantity > 0 ? (
               <>
                 {" · "}
-                <span className="font-semibold text-primary">Sociaal</span>
+                <span className="font-semibold text-tertiary">Sociaal</span>
                 {" · "}
                 {formatRegistrationQuantity(socialQuantity)}
                 {socialUnit ? ` ${formatRegistrationUnit(socialUnit)}` : ""}

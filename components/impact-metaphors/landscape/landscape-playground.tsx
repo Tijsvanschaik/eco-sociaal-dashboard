@@ -350,7 +350,7 @@ function ModeToggle({
       className={cn(
         "rounded-full px-3 py-1.5 text-sm font-semibold transition sm:px-4 sm:py-2",
         active
-          ? "bg-tertiary text-tertiary-foreground"
+          ? "bg-primary text-primary-foreground"
           : "bg-secondary text-foreground hover:bg-accent",
       )}
       onClick={onClick}
@@ -400,7 +400,7 @@ function PreviewModeToggle({
       className={cn(
         "rounded-full px-3 py-1.5 text-sm font-semibold transition",
         active
-          ? "bg-tertiary text-tertiary-foreground"
+          ? "bg-primary text-primary-foreground"
           : "bg-secondary text-foreground hover:bg-accent",
       )}
       onClick={onClick}

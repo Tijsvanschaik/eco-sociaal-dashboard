@@ -203,7 +203,7 @@ export function RegistrationsList({
                           {formatRegistrationQuantity(row.quantity)}{" "}
                           {formatRegistrationUnit(row.ecoUnit)}
                         </span>
-                        <p className="text-xs font-semibold text-tertiary">
+                        <p className="text-xs font-semibold text-primary">
                           {formatRegistrationCo2Kg(row.co2KgCached)} kg CO₂
                         </p>
                       </td>
@@ -212,7 +212,7 @@ export function RegistrationsList({
                           {formatRegistrationQuantity(row.socialQuantity)}{" "}
                           {formatRegistrationUnit(row.socialUnit)}
                         </span>
-                        <p className="text-xs font-semibold text-primary">
+                        <p className="text-xs font-semibold text-tertiary">
                           {formatRegistrationSocialScore(row.socialScoreCached)} punten
                         </p>
                       </td>

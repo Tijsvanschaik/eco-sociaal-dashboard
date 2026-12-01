@@ -30,7 +30,7 @@ function Flower({ cx, cy, petal, stemY }: FlowerSpec) {
   return (
     <g>
       <line
-        stroke="color-mix(in srgb, var(--tertiary) 55%, #36322d)"
+        stroke="color-mix(in srgb, var(--primary) 55%, #36322d)"
         strokeLinecap="round"
         strokeWidth="1.25"
         x1={cx}
@@ -65,7 +65,7 @@ export function LandscapeBackground({ className }: LandscapeBackgroundProps) {
           <stop offset="0%" stopColor="#5eb8e8" />
           <stop offset="45%" stopColor="#a8daf5" />
           <stop offset="78%" stopColor="#dceefb" />
-          <stop offset="100%" stopColor="#fff8f3" />
+          <stop offset="100%" stopColor="#ffffff" />
         </linearGradient>
         <radialGradient id="landscape-sun-glow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#ffe9a8" stopOpacity="0.95" />
@@ -73,28 +73,25 @@ export function LandscapeBackground({ className }: LandscapeBackgroundProps) {
           <stop offset="100%" stopColor="#ffd166" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="landscape-hill-far" x1="0" x2="0" y1="0" y2="1">
-          <stop
-            offset="0%"
-            stopColor="color-mix(in srgb, var(--tertiary-container) 45%, #a8c878)"
-          />
-          <stop offset="100%" stopColor="color-mix(in srgb, var(--tertiary) 18%, #8fb860)" />
+          <stop offset="0%" stopColor="color-mix(in srgb, var(--primary-container) 45%, #a8c878)" />
+          <stop offset="100%" stopColor="color-mix(in srgb, var(--primary) 18%, #8fb860)" />
         </linearGradient>
         <linearGradient id="landscape-hill-left" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="color-mix(in srgb, var(--tertiary-container) 95%, white)" />
+          <stop offset="0%" stopColor="color-mix(in srgb, var(--primary-container) 95%, white)" />
           <stop
             offset="100%"
-            stopColor="color-mix(in srgb, var(--tertiary) 42%, var(--tertiary-container))"
+            stopColor="color-mix(in srgb, var(--primary) 42%, var(--primary-container))"
           />
         </linearGradient>
         <linearGradient id="landscape-hill-right" x1="1" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="color-mix(in srgb, var(--tertiary-container) 88%, white)" />
+          <stop offset="0%" stopColor="color-mix(in srgb, var(--primary-container) 88%, white)" />
           <stop
             offset="100%"
-            stopColor="color-mix(in srgb, var(--tertiary) 38%, var(--tertiary-container))"
+            stopColor="color-mix(in srgb, var(--primary) 38%, var(--primary-container))"
           />
         </linearGradient>
         <linearGradient id="landscape-grass-edge" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="color-mix(in srgb, var(--tertiary) 25%, transparent)" />
+          <stop offset="0%" stopColor="color-mix(in srgb, var(--primary) 25%, transparent)" />
           <stop offset="100%" stopColor="transparent" />
         </linearGradient>
         <filter id="landscape-cloud-blur" x="-20%" y="-20%" width="140%" height="140%">
@@ -139,13 +136,13 @@ export function LandscapeBackground({ className }: LandscapeBackgroundProps) {
       <path
         d="M0 240 L0 165 Q95 95 200 132 L200 240 Z"
         fill="url(#landscape-hill-left)"
-        stroke="color-mix(in srgb, var(--tertiary) 35%, transparent)"
+        stroke="color-mix(in srgb, var(--primary) 35%, transparent)"
         strokeWidth="1.25"
       />
       <path
         d="M200 240 L200 132 Q305 88 400 158 L400 240 Z"
         fill="url(#landscape-hill-right)"
-        stroke="color-mix(in srgb, var(--tertiary) 30%, transparent)"
+        stroke="color-mix(in srgb, var(--primary) 30%, transparent)"
         strokeWidth="1.25"
       />
 
@@ -153,7 +150,7 @@ export function LandscapeBackground({ className }: LandscapeBackgroundProps) {
         d="M0 165 Q95 95 200 132 Q305 88 400 158"
         fill="none"
         opacity="0.35"
-        stroke="color-mix(in srgb, white 70%, var(--tertiary-container))"
+        stroke="color-mix(in srgb, white 70%, var(--primary-container))"
         strokeLinecap="round"
         strokeWidth="2"
       />

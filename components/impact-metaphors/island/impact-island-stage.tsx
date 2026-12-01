@@ -249,7 +249,7 @@ export function ImpactIslandStage({
         : `elk icoon ≈ ${unitsPerIcon} personen`
       : null;
 
-  const toneClass = entityType === "tree" ? "text-tertiary" : "text-primary";
+  const toneClass = entityType === "tree" ? "text-primary" : "text-tertiary";
   const entitySway = allowEntitySway({ carouselTiming, enableIdleFloat, phase });
 
   return (

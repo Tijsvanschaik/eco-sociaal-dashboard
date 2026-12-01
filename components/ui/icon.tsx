@@ -1,17 +1,57 @@
+import Image from "next/image";
 import type * as React from "react";
 
+import { type BrandIconTone, brandIconSrc, brandKeyFromMaterialName } from "@/lib/brand-icons";
 import { cn } from "@/lib/utils";
 
 type IconProps = Omit<React.ComponentProps<"span">, "children"> & {
   name: string;
   filled?: boolean;
+  /** Pack tone when a LEVgroep SVG exists for this Material name. */
+  tone?: BrandIconTone;
 };
 
 /**
- * Material Symbols Outlined icon. Self-hosted subset — see lib/material-symbol-icons.ts
- * and `npm run icons:sync`. Geef `filled` mee om de gevulde variant te tonen.
+ * Icon primitive: prefers LEVgroep SVG pack when a mapping exists,
+ * otherwise Material Symbols Outlined (self-hosted subset).
  */
-export function Icon({ name, filled, className, "aria-label": ariaLabel, ...rest }: IconProps) {
+export function Icon({
+  name,
+  filled,
+  tone = "groen",
+  className,
+  "aria-label": ariaLabel,
+  ...rest
+}: IconProps) {
+  const brandKey = brandKeyFromMaterialName(name);
+  const src = brandKey ? brandIconSrc(brandKey, tone) : null;
+
+  if (src) {
+    return (
+      <span
+        data-slot="icon"
+        data-brand-icon={brandKey ?? undefined}
+        aria-hidden={ariaLabel ? undefined : true}
+        aria-label={ariaLabel}
+        role={ariaLabel ? "img" : undefined}
+        className={cn(
+          "inline-flex h-[1.25em] w-[1.25em] shrink-0 items-center justify-center text-[1.5rem] leading-none",
+          className,
+        )}
+        {...rest}
+      >
+        <Image
+          src={src}
+          alt=""
+          width={24}
+          height={24}
+          className="h-full w-full object-contain"
+          unoptimized
+        />
+      </span>
+    );
+  }
+
   return (
     <span
       data-slot="icon"

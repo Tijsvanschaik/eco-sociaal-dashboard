@@ -86,7 +86,7 @@ export function ImpactHeroSection({
           description="Dit is de som van de CO₂-impact van alle registraties."
           icon="eco"
           label="Eco score"
-          tone="tertiary"
+          tone="primary"
           unit="kg CO₂"
           value={formatKg(totalCo2Kg)}
         />
@@ -94,7 +94,7 @@ export function ImpactHeroSection({
           description="Dit is de som van alle sociale impact van alle registraties."
           icon="favorite"
           label="Sociale score"
-          tone="primary"
+          tone="tertiary"
           unit="punten"
           value={formatScore(totalSocialScore)}
         />

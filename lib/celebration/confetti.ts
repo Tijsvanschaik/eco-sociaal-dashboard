@@ -18,7 +18,7 @@ export async function fireActivityConfetti(): Promise<void> {
       particleCount: 80,
       spread: 62,
       origin: { y: 0.72 },
-      colors: ["#af1e7b", "#3d6b00", "#befa7f", "#ffa6d2"],
+      colors: ["#5B7711", "#4C1365", "#D5E6A5", "#F3EAFA"],
       disableForReducedMotion: true,
     });
   } catch {

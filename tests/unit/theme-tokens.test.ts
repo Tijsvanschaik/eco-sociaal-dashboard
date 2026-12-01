@@ -5,8 +5,7 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Snapshot-achtige safety-net: voorkomt dat kritieke brand-tokens per ongeluk
- * verdwijnen uit globals.css. Hoeft niet elk token te dekken, alleen die
- * zichzelf niet verdedigen via de chart- of button-componenten.
+ * verdwijnen uit globals.css. Asserts LEVgroep greens/purples for Package A.
  */
 
 describe("brand tokens in app/globals.css", () => {
@@ -38,9 +37,25 @@ describe("brand tokens in app/globals.css", () => {
     expect(rootBlock).toContain(token);
   });
 
+  it("maps LEVgroep greens to primary and purple to tertiary", async () => {
+    const css = await cssPromise;
+    const rootBlock = css.slice(css.indexOf(":root"), css.indexOf(".dark"));
+    expect(rootBlock).toMatch(/--primary:\s*#5b7711/i);
+    expect(rootBlock).toMatch(/--primary-dim:\s*#485f09/i);
+    expect(rootBlock).toMatch(/--primary-container:\s*#edf7d9/i);
+    expect(rootBlock).toMatch(/--tertiary:\s*#4c1365/i);
+    expect(rootBlock).toMatch(/--tertiary-container:\s*#f3eafa/i);
+    expect(rootBlock).toMatch(/--background:\s*#ffffff/i);
+    expect(rootBlock).toMatch(/--foreground:\s*#1f1a24/i);
+    expect(rootBlock).toMatch(/--surface-container-low:\s*#f6f8f2/i);
+    expect(rootBlock).not.toMatch(/--surface-container-low:\s*#edf7d9/i);
+    expect(rootBlock).not.toMatch(/--primary:\s*#af1e7b/i);
+  });
+
   it("exposes Tailwind font + color aliases in @theme", async () => {
     const css = await cssPromise;
     expect(css).toContain("--font-sans:");
+    expect(css).toContain("--font-google-sans");
     expect(css).toContain("--color-primary-dim: var(--primary-dim)");
     expect(css).toContain("--color-tertiary: var(--tertiary)");
     expect(css).toContain("--color-chart-1: var(--chart-1)");

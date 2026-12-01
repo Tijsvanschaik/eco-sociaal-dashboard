@@ -1,10 +1,10 @@
 /** Placeholder missie when the org has not set `description` or `mission_short` yet. */
 export const DASHBOARD_MISSION_FALLBACK =
-  "Medewerkers registreren dagelijkse eco-sociale activiteiten. Dit dashboard maakt die inspanningen zichtbaar — voor het team, de organisatie en de samenleving. Zo zien we welke concrete stappen teams zetten in eco- en sociale thema's.";
+  "Bij LEVgroep werken we aan duurzaam leven, samen met inwoners. Klimaatverandering raakt ook de mensen in onze wijken: denk aan energiearmoede, hitte en leefbaarheid. Op dit dashboard zie je wat we samen al doen. Deel jouw activiteit en doe mee.";
 
 /** Placeholder methodology disclaimer when `impact_disclaimer` is empty. */
 export const DASHBOARD_IMPACT_DISCLAIMER_FALLBACK =
-  "De eco- en sociale score op dit dashboard zijn indicatieve inschattingen, bedoeld om bewustwording en betrokkenheid te stimuleren. Ze zijn geen wetenschappelijk gevalideerde meting, maar geven een praktisch beeld van de impact van onze activiteiten.";
+  "Over de cijfers. De ecoscore en de sociale score zijn schattingen. Ze zijn bedoeld om te laten zien wat we samen doen, niet als wetenschappelijke meting.";
 
 /** Prefers extended mission (`description`), then short pitch (`mission_short`). */
 export function resolveDashboardMission(

@@ -54,7 +54,7 @@ export function TeamImpactHero({
             description="Som van alle eco-impact van dit team."
             icon="eco"
             label="Eco score"
-            tone="tertiary"
+            tone="primary"
             unit="kg CO₂"
             value={formatKg(totalCo2Kg)}
           />
@@ -62,7 +62,7 @@ export function TeamImpactHero({
             description="Som van alle sociale impact van dit team."
             icon="favorite"
             label="Sociale score"
-            tone="primary"
+            tone="tertiary"
             unit="punten"
             value={formatScore(totalSocialScore)}
           />

@@ -17,8 +17,8 @@ function LandscapeIconFrame({
           <stop offset="100%" stopColor="#6b4428" />
         </linearGradient>
         <radialGradient id={`${safeId}-canopy`} cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stopColor="color-mix(in srgb, var(--tertiary-container) 90%, white)" />
-          <stop offset="100%" stopColor="var(--tertiary)" />
+          <stop offset="0%" stopColor="color-mix(in srgb, var(--primary-container) 90%, white)" />
+          <stop offset="100%" stopColor="var(--primary)" />
         </radialGradient>
         <filter id={`${safeId}-shadow`} x="-30%" y="-20%" width="160%" height="160%">
           <feDropShadow dx="0" dy="2" floodColor="#36322d" floodOpacity="0.18" stdDeviation="1.5" />
@@ -50,7 +50,7 @@ export function LandscapeTreeIcon({ instanceId }: { instanceId: string }) {
       <ellipse
         cx="22"
         cy="26"
-        fill="color-mix(in srgb, var(--tertiary) 75%, #1a2600)"
+        fill="color-mix(in srgb, var(--primary) 75%, #1a2600)"
         opacity="0.85"
         rx="10"
         ry="9"
@@ -58,7 +58,7 @@ export function LandscapeTreeIcon({ instanceId }: { instanceId: string }) {
       <ellipse
         cx="34"
         cy="27"
-        fill="color-mix(in srgb, var(--tertiary-container) 70%, var(--tertiary))"
+        fill="color-mix(in srgb, var(--primary-container) 70%, var(--primary))"
         opacity="0.9"
         rx="9"
         ry="8"
@@ -66,7 +66,7 @@ export function LandscapeTreeIcon({ instanceId }: { instanceId: string }) {
       <ellipse
         cx="26"
         cy="20"
-        fill="color-mix(in srgb, var(--tertiary-container) 55%, white)"
+        fill="color-mix(in srgb, var(--primary-container) 55%, white)"
         rx="7"
         ry="6"
       />
@@ -81,9 +81,9 @@ function personAccentFromSeed(instanceId: string): string {
     hash |= 0;
   }
   const variants = [
-    "var(--primary)",
-    "color-mix(in srgb, var(--primary) 88%, #780052)",
-    "color-mix(in srgb, var(--primary) 92%, #af1e7b)",
+    "var(--tertiary)",
+    "color-mix(in srgb, var(--tertiary) 88%, #4C1365)",
+    "color-mix(in srgb, var(--tertiary) 92%, #F3EAFA)",
   ];
   return variants[Math.abs(hash) % variants.length] as string;
 }
@@ -91,7 +91,7 @@ function personAccentFromSeed(instanceId: string): string {
 /** Rounded person silhouette for the landscape sandbox. */
 export function LandscapePersonIcon({ instanceId }: { instanceId: string }) {
   const fill = personAccentFromSeed(instanceId);
-  const stroke = "color-mix(in srgb, var(--primary) 65%, #36322d)";
+  const stroke = "color-mix(in srgb, var(--tertiary) 65%, #1F1A24)";
 
   return (
     <LandscapeIconFrame instanceId={instanceId}>

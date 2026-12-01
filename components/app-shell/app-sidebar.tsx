@@ -239,7 +239,7 @@ function SidebarBody({
         </div>
       )}
 
-      <div className={cn("space-y-1 pt-2", isCollapsed && "pt-1")}>
+      <div className={cn("mt-auto space-y-1 pt-2", isCollapsed && "pt-1")}>
         {footerItems.map((item) => (
           <SidebarItemRenderer
             key={itemKey(item)}

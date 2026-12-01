@@ -45,7 +45,7 @@ export function ProgressSlide({
           contentClassName="mt-5 flex min-h-0 flex-1 flex-col"
           description={`Cumulatieve kg CO₂ en sociale punten · ${periodLabel}`}
           icon="trending_up"
-          iconTone="tertiary"
+          iconTone="primary"
           title={`Voortgang ${yearLabel}`}
         >
           <LazyTrendAreaChartBody cumulative data={timeseries} fillContainer />
@@ -61,7 +61,7 @@ export function ProgressSlide({
         contentClassName="mt-5 flex min-h-0 flex-1 flex-col"
         description={`Cumulatieve kg CO₂ en sociale punten · ${periodLabel}`}
         icon="trending_up"
-        iconTone="tertiary"
+        iconTone="primary"
         title={`Voortgang ${yearLabel}`}
       >
         <LazyTrendAreaChartBody cumulative data={timeseries} fillContainer />

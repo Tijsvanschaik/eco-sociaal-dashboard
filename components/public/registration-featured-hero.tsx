@@ -142,14 +142,14 @@ export function RegistrationFeaturedHero({
               kiosk && "lg:text-base xl:text-lg",
             )}
           >
-            <span className="font-semibold text-tertiary">Eco</span>
+            <span className="font-semibold text-primary">Eco</span>
             {" · "}
             {formatRegistrationQuantity(quantity)}
             {ecoUnit ? ` ${formatRegistrationUnit(ecoUnit)}` : ""}
             {socialQuantity > 0 ? (
               <>
                 {" · "}
-                <span className="font-semibold text-primary">Sociaal</span>
+                <span className="font-semibold text-tertiary">Sociaal</span>
                 {" · "}
                 {formatRegistrationQuantity(socialQuantity)}
                 {socialUnit ? ` ${formatRegistrationUnit(socialUnit)}` : ""}
@@ -161,7 +161,7 @@ export function RegistrationFeaturedHero({
         <div className={cn("flex flex-wrap items-center gap-2", kiosk && "lg:gap-2.5 xl:gap-3")}>
           <span
             className={cn(
-              "inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-tertiary-container font-extrabold text-tertiary shadow-sm",
+              "inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-primary-container font-extrabold text-primary shadow-sm",
               kiosk
                 ? "px-3 py-1.5 text-sm lg:px-4 lg:py-2 lg:text-base xl:px-5 xl:text-[1.05rem]"
                 : "px-3 py-1.5 text-sm",
@@ -176,7 +176,7 @@ export function RegistrationFeaturedHero({
           </span>
           <span
             className={cn(
-              "inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-primary-container font-extrabold text-primary shadow-sm",
+              "inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-tertiary-container font-extrabold text-tertiary shadow-sm",
               kiosk
                 ? "px-3 py-1.5 text-sm lg:px-4 lg:py-2 lg:text-base xl:px-5 xl:text-[1.05rem]"
                 : "px-3 py-1.5 text-sm",
@@ -185,6 +185,7 @@ export function RegistrationFeaturedHero({
             <Icon
               name="favorite"
               filled
+              tone="paars"
               className={cn("shrink-0", kiosk ? "text-base lg:text-lg" : "text-base")}
             />
             {formatRegistrationSocialScore(socialScoreCached)} punten
