@@ -12,7 +12,8 @@ concurrency:
 jobs:
   quality:
     name: Typecheck / Lint / Unit tests / E2E smoke
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04; Playwright <1.61 has no chromium builds for it.
+    runs-on: ubuntu-24.04
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-anon-key
