@@ -19,8 +19,7 @@ export const tableHeadHintClassName =
 export const tableRowBorderClassName = "border-b border-border/65";
 export const tableSectionBorderClassName = "border-l border-border/50";
 
-export const mobileRowCardClassName =
-  "rounded-[1.25rem] border border-border/60 bg-card p-4 shadow-sm";
+export const mobileRowCardClassName = "rounded-[1.25rem] border border-border/60 bg-card p-4";
 export const mobileRowCardFieldClassName = "space-y-1.5";
 export const mobileRowCardLabelClassName = "text-xs font-medium text-muted-foreground";
 export const mobileDataListClassName = "mt-6 space-y-3 lg:hidden";

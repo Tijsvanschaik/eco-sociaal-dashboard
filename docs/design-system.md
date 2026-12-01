@@ -58,7 +58,9 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Welcome band: Sahar-accent (`primary-container`) + ECO SOCIAAL wordmark +
   witte “Over de cijfers”-strip (`OrgWelcomePanel`) — bewust anders dan panelen.
 - Grote panelen (`DashboardPanel`, impact-outer, settings-secties): **wit +
-  dunne groene rand** (`border-primary/15`), niet mint-fill.
+  dunne groene rand** (`border-primary/15`), flat (geen drop-shadow / elevation).
+- Welcome-band: Sahar-accent; grote EcoSociaal-decoratie links; copy met extra
+  rechter padding.
 - Sidebar chrome: mint `surface-container-low` OK als contrast.
 - Content-footer: paarse LEV-strip in **main body** (`LevContentFooter`), niet
   in de sidebar.

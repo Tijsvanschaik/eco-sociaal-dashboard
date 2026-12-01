@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 const MAX_VISIBLE_TEAMS_MOBILE = DEFAULT_FIT_LIST_ITEM_COUNT;
 
 /** Zelfde hoek en schaduw als het impact-overview-blok; witte inset-panelen. */
-const impactInsetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.06)]";
+const impactInsetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 
@@ -130,7 +130,7 @@ export function ImpactOverviewCard({
     <section
       aria-labelledby="impact-overview-heading"
       className={cn(
-        "relative overflow-visible rounded-[2rem] border border-primary/15 bg-card p-6 shadow-[0_20px_40px_rgba(54,50,45,0.06)] sm:p-10",
+        "relative overflow-visible rounded-[2rem] border border-primary/15 bg-card p-6 sm:p-10",
         fitToContainer && "flex h-full min-h-0 flex-col overflow-hidden",
         className,
       )}

@@ -161,7 +161,7 @@ function SettingsTabsNav({ activeTab, orgSlug }: { activeTab: TabId; orgSlug: st
   return (
     <nav
       aria-label="Instellingen onderwerpen"
-      className="rounded-[1.75rem] border border-primary/15 bg-card p-2 shadow-[0_20px_40px_rgba(54,50,45,0.06)]"
+      className="rounded-[1.75rem] border border-primary/15 bg-card p-2"
     >
       <ul className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap sm:gap-1">
         {TABS.map((tab) => {

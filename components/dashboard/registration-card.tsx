@@ -98,7 +98,7 @@ export function RegistrationCard({
     .join(" · ");
 
   return (
-    <article className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-primary/15 bg-card shadow-[0_16px_36px_rgba(54,50,45,0.05)] transition-transform hover:-translate-y-0.5">
+    <article className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-primary/15 bg-card transition-transform hover:-translate-y-0.5">
       <div
         className={cn(
           "relative w-full shrink-0 overflow-hidden",

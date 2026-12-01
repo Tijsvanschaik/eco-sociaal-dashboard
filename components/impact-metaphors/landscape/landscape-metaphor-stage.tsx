@@ -98,7 +98,7 @@ export function LandscapeMetaphorStage({
     <div
       aria-live="polite"
       className={cn(
-        "relative w-full overflow-hidden rounded-[2rem] border border-white/60 bg-surface-container-low shadow-[0_24px_48px_rgba(54,50,45,0.08)]",
+        "relative w-full overflow-hidden rounded-[2rem] border border-primary/15 bg-card",
         stageAspect,
         className,
       )}

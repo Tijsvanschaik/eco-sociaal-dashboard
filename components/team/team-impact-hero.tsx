@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-const impactInsetPanelClassName = "rounded-[2rem] bg-card shadow-[0_20px_40px_rgba(54,50,45,0.04)]";
+const impactInsetPanelClassName = "rounded-[2rem] border border-primary/15 bg-card";
 
 function formatKg(kg: number): string {
   return new Intl.NumberFormat("nl-NL", {
@@ -35,7 +35,7 @@ export function TeamImpactHero({
   totalSocialScore,
 }: TeamImpactHeroProps) {
   return (
-    <section className="rounded-[2rem] border border-primary/15 bg-card p-6 shadow-[0_20px_40px_rgba(54,50,45,0.06)] sm:p-8">
+    <section className="rounded-[2rem] border border-primary/15 bg-card p-6 sm:p-8">
       <div className="space-y-6">
         <div className="space-y-2">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">

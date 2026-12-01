@@ -5,8 +5,7 @@ import { cn } from "@/lib/utils";
 
 export type ImpactHeroSandboxViewport = "desktop" | "mobile" | "tv";
 
-const cardShellClassName =
-  "overflow-hidden rounded-[2rem] border border-primary/15 bg-card shadow-[0_20px_40px_rgba(54,50,45,0.06)]";
+const cardShellClassName = "overflow-hidden rounded-[2rem] border border-primary/15 bg-card";
 
 type ImpactHeroSandboxFrameProps = {
   children: ReactNode;
@@ -49,7 +48,7 @@ function SandboxTeamPanelPlaceholder() {
   return (
     <div
       className={cn(
-        "hidden min-h-[20rem] flex-col gap-5 rounded-[2rem] bg-card p-6 shadow-[0_20px_40px_rgba(54,50,45,0.04)] sm:p-7 lg:flex",
+        "hidden min-h-[20rem] flex-col gap-5 rounded-[2rem] border border-primary/15 bg-card p-6 sm:p-7 lg:flex",
       )}
     >
       <div className="flex items-start gap-3">
