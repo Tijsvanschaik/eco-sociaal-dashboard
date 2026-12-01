@@ -62,7 +62,9 @@ export function InterventionPicker({
   const hasActiveFilter = Boolean(categoryFilter || searchQuery.trim());
 
   return (
-    <section className={cn(panelShellClassName, "space-y-5")}>
+    <section
+      className={cn(panelShellClassName, "space-y-5 px-6 sm:px-8 md:px-10 lg:px-12 xl:px-14")}
+    >
       <header className="space-y-1">
         <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
           Kies je activiteit
