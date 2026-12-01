@@ -884,6 +884,13 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
       witte “Over de cijfers”); LEVgroep-logo bovenaan sidebar (mark bij inklappen)
 - [ ] Smoke login/dashboard/tv/embed op seed-org (handmatig na deploy)
 
+## Fase — Island poppetjes LEV Option B — 2026-12-01
+
+- [x] People sprites (`man1`/`man2`/`fem1`/`fem2`) herkleurd: kleding LEV-groen
+      (`#5B7711`/`#485F09`), social accents paars (`#4C1365`) op schoenen (+ man2 sleeve)
+- [x] Spiegelcopy `public/dev/island-assets/` bijgewerkt
+- [ ] Smoke people-slide op dashboard / TV / embed na deploy
+
 ## Fase — Pakket C1–C3 (org data december 2026)
 
 - [x] `0014_lev_teams_december.sql`: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal ongewijzigd
