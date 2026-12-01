@@ -910,3 +910,13 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Welkomstcallout met ECO SOCIAAL-logo
 - [x] Activiteitenkaarten Sahar-layout (categoriepill, impactpills, meta)
 - [x] Registratieflow: rustiger hiërarchie; CTA verborgen op registratiepagina’s
+
+## Fase — Design finetunes 2 (PR #6 rebase) — 2026-12-01
+
+- [x] Pagina-achtergrond wit (geen mint island)
+- [x] Favicon: LEV-klaver op wit
+- [x] Activiteitspills inline; 4 kolommen PC; kortere foto’s
+- [x] Welcome: logo + titel gestapeld; kortere band
+- [x] Settings: EOD-baseline UI weg; org-logo-upload weg (LEVgroep fixed)
+- [x] Missie kort: gelabeld als fallback
+- [x] Teamleden-telling: alleen workers gekoppeld aan team

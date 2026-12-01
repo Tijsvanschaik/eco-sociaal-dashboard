@@ -18,20 +18,34 @@ const teams = [
   { id: "team-2", name: "LEV Eindhoven" },
 ];
 
+const memberships = [
+  { user_id: "user-1", role: "worker" },
+  { user_id: "user-2", role: "admin" },
+  { user_id: "user-3", role: "worker" },
+];
+
 const teamMemberships = [
   { team_id: "team-1", user_id: "user-1" },
-  { team_id: "team-1", user_id: "user-2" },
+  { team_id: "team-1", user_id: "user-2" }, // admin — excluded from count
   { team_id: "team-2", user_id: "user-3" },
 ];
 
 describe("<TeamsTab />", () => {
   it("renders the table and opens the create team modal", () => {
-    render(<TeamsTab orgSlug="lev-groep" teamMemberships={teamMemberships} teams={teams} />);
+    render(
+      <TeamsTab
+        memberships={memberships}
+        orgSlug="lev-groep"
+        teamMemberships={teamMemberships}
+        teams={teams}
+      />,
+    );
 
     expect(screen.getByRole("heading", { name: /teams/i })).toBeInTheDocument();
     expect(screen.getAllByText("LEV Helmond").length).toBeGreaterThan(0);
     expect(screen.getAllByText("LEV Eindhoven").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("2 medewerkers").length).toBeGreaterThan(0);
+    // Admins are excluded: team-1 has 1 worker, not 2.
+    expect(screen.getAllByText("1 medewerker").length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole("button", { name: /nieuw team/i }));
 
@@ -39,7 +53,14 @@ describe("<TeamsTab />", () => {
   });
 
   it("opens inline editing when clicking a team name", () => {
-    render(<TeamsTab orgSlug="lev-groep" teamMemberships={teamMemberships} teams={teams} />);
+    render(
+      <TeamsTab
+        memberships={memberships}
+        orgSlug="lev-groep"
+        teamMemberships={teamMemberships}
+        teams={teams}
+      />,
+    );
 
     const [editButton] = screen.getAllByRole("button", { name: /teamnaam bewerken: lev helmond/i });
     if (!editButton) throw new Error("Expected team edit button");

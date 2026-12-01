@@ -18,7 +18,7 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 
 | Token (shadcn)           | Waarde (light) | Rol                                              |
 | ------------------------ | -------------- | ------------------------------------------------ |
-| `--background`           | `#ffffff`      | Pagina-achtergrond                               |
+| `--background`           | `#ffffff`      | Pagina-achtergrond (tenant pages: wit, geen mint-band) |
 | `--foreground`           | `#1f1a24`      | Lopende tekst                                    |
 | `--card`                 | `#ffffff`      | Card/paneel-oppervlakken                         |
 | `--primary`              | `#5b7711`      | CTA, eco-cijfers, focus-ring, brand-koppen       |
@@ -57,9 +57,10 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Public/kiosk footers & mail afzender: LEVgroep wordmark.
 - Welcome band: `primary-container` + ECO SOCIAAL wordmark + witte
   “Over de cijfers”-strip (`OrgWelcomePanel`).
-- Favicon / PWA icons: ECO SOCIAAL hart+blad-beeldmerk (niet CFTF).
+- Favicon / PWA icons: LEV-klavermerk op witte achtergrond.
 - Score cards: Sahar ecoscore (mint) / sociale score (lavender) tegels.
 - Team ranking: aparte gestapelde eco- + social-balken per team.
+- Activiteitenkaarten: impactpills inline; desktop 4 kolommen; kortere foto (`16/10`).
 - Spelling in UI-copy: **LEVgroep** (één woord).
 
 ## Componenten
@@ -76,5 +77,5 @@ Niet-functioneel in de UI: er staat nog geen toggle.
 
 ## Foto’s
 
-Registratiekaarten gebruiken aspect **4:3**. Optionele `photoCredit`-prop voor
-fotograafregel; data wiring volgt in Package C.
+Registratiekaarten gebruiken aspect **16:10** (korter dan 4:3). Optionele
+`photoCredit`-prop voor fotograafregel.

@@ -28,7 +28,7 @@ const context = {
 };
 
 describe("<GeneralTab />", () => {
-  it("renders profile and public dashboard sections", () => {
+  it("renders profile and public dashboard sections without logo or EOD fields", () => {
     render(<GeneralTab context={context} />);
 
     expect(screen.getByRole("heading", { name: /organisatieprofiel/i })).toBeInTheDocument();
@@ -36,6 +36,9 @@ describe("<GeneralTab />", () => {
     expect(screen.getByText("LEV Groep")).toBeInTheDocument();
     expect(screen.getByText("Welzijnsorganisatie in Brabant")).toBeInTheDocument();
     expect(screen.getByText("/p/lev-groep")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /logo uploaden/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/EOD-baseline/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Baseline-datum/i)).not.toBeInTheDocument();
   });
 
   it("opens inline editing for mission short with character counter", () => {
@@ -53,11 +56,5 @@ describe("<GeneralTab />", () => {
     expect(screen.getByRole("textbox", { name: /missie kort bewerken/i })).toBeInTheDocument();
     expect(screen.getByText(/tekens over/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Opslaan$/i })).toBeInTheDocument();
-  });
-
-  it("shows logo upload controls in the profile preview", () => {
-    render(<GeneralTab context={context} />);
-
-    expect(screen.getByRole("button", { name: /logo uploaden/i })).toBeInTheDocument();
   });
 });

@@ -63,7 +63,7 @@ export function InternalRecentRegistrationsSection({
           </p>
         </div>
       ) : (
-        <ul className={cn("grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3")}>
+        <ul className={cn("grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4")}>
           {registrations.map((registration) => (
             <li key={registration.id} className="h-full">
               <RegistrationCard

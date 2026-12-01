@@ -102,7 +102,7 @@ export function RegistrationCard({
       <div
         className={cn(
           "relative w-full shrink-0 overflow-hidden",
-          compact ? "aspect-[4/3]" : "aspect-[4/3]",
+          compact ? "aspect-[16/10]" : "aspect-[16/10]",
         )}
       >
         {photoUrl ? (
@@ -152,7 +152,7 @@ export function RegistrationCard({
           </p>
         ) : null}
 
-        <div className={cn("flex flex-col gap-2", compact ? "pt-0.5" : "pt-1")}>
+        <div className={cn("flex flex-wrap items-center gap-2", compact ? "pt-0.5" : "pt-1")}>
           <ImpactPill
             icon="eco"
             label={`${formatRegistrationCo2Kg(co2KgCached)} kg CO₂`}

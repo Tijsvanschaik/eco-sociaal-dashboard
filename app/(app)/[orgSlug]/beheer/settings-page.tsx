@@ -134,7 +134,12 @@ export default async function SettingsPage({
           />
         ) : null}
         {activeTab === "teams" ? (
-          <TeamsTab orgSlug={context.org.slug} teamMemberships={teamMemberships} teams={teams} />
+          <TeamsTab
+            memberships={memberships}
+            orgSlug={context.org.slug}
+            teamMemberships={teamMemberships}
+            teams={teams}
+          />
         ) : null}
         {activeTab === "activiteiten" ? (
           <InterventionsTab
