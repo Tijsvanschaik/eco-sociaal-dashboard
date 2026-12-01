@@ -942,3 +942,13 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Resolver: registration photo → category default → brand fallback
 - [x] Admin UI on Instellingen → Activiteiten (upload/vervang/verwijder)
 - [ ] Run `0019` in Supabase SQL Editor + verify on seed-org dashboard/TV
+
+## Fase — Performance P0 (ESD-15) — 2026-12-01
+
+- [x] P0-3: Island/framer-motion lazy via `LazyImpactMetaphorCarousel` (`ssr: false`)
+- [x] P0-5: Google Sans Latin-subset **woff2** (~90 KB total; TTF masters verwijderd)
+- [x] P0-4: React `cache()` op `createClient` / `getAuthUser` / org context + superadmin
+- [x] P0-1: Publieke loader gebruikt SQL aggregates (`public_*` views), geen full registrations dump
+- [x] P0-2: Cookie-free `createAnonClient` op `/p` `/tv` `/embed` + `revalidate=60` (ook share)
+- [ ] P1/P2 uit `docs/plan-performance.md` (store) — later
+- [ ] Smoke TTFB/TV na deploy

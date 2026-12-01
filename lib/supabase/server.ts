@@ -6,12 +6,14 @@ import type { Database } from "@/supabase/types/supabase";
 import { type CookieOptions, createServerClient } from "@supabase/ssr";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
 // Use inside Server Components, Server Actions and Route Handlers.
 // Honors the user's session via cookies and therefore respects RLS.
-export async function createClient() {
+// `cache()` dedupes the cookie-bound client within a single RSC request.
+export const createClient = cache(async function createClient() {
   const cookieStore = await cookies();
   const publicEnv = getPublicSupabaseEnv();
 
@@ -36,7 +38,34 @@ export async function createClient() {
       },
     },
   );
+});
+
+/**
+ * Cookie-free anon client for public surfaces (`/p`, `/tv`, `/embed`).
+ * Does not call `cookies()`, so those routes can use `revalidate` / ISR.
+ */
+export function createAnonClient() {
+  const publicEnv = getPublicSupabaseEnv();
+  return createSupabaseClient<Database>(
+    publicEnv.NEXT_PUBLIC_SUPABASE_URL,
+    publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+    },
+  );
 }
+
+/** Request-scoped auth user; avoids duplicate `getUser` across layouts/loaders. */
+export const getAuthUser = cache(async () => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  return user;
+});
 
 // Service-role client. NEVER import this from a Client Component.
 // Only use when bypassing RLS is unavoidable (e.g. admin operations, webhooks).

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import { ImpactMetaphorCarousel } from "@/components/impact-metaphors/impact-metaphor-carousel";
+import { LazyImpactMetaphorCarousel } from "@/components/impact-metaphors/lazy-impact-metaphor-carousel";
 import { Icon } from "@/components/ui/icon";
 import { buildMetaphorUnits } from "@/lib/impact-metaphors";
 import type { IslandTuning } from "@/lib/impact-metaphors/island-tuning";
@@ -62,7 +62,7 @@ export function ImpactHeroSection({
 
       <div className="min-h-0">
         {hasData && units.length > 0 ? (
-          <ImpactMetaphorCarousel
+          <LazyImpactMetaphorCarousel
             fitToContainer={fitToContainer}
             paused={carouselPaused}
             seedPrefix={carouselSeedPrefix}
