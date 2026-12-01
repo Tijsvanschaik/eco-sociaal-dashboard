@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { LevFooterMark } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
@@ -250,6 +251,15 @@ function SidebarBody({
             onNavigate={onNavigate}
           />
         ))}
+      </div>
+
+      <div
+        className={cn(
+          "mt-auto border-t border-border/50 pt-4",
+          isCollapsed ? "flex justify-center" : "px-1",
+        )}
+      >
+        <LevFooterMark className={cn(isCollapsed && "h-6")} height={isCollapsed ? 24 : 40} />
       </div>
     </>
   );

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { LoginHero } from "@/components/brand/login-hero";
-import { Logo } from "@/components/brand/logo";
+import { LevFooterMark, Logo } from "@/components/brand/logo";
 import { createClient } from "@/lib/supabase/server";
 import { LoginForm } from "../login/login-form";
 
@@ -66,6 +66,10 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: S
               <LoginForm mode="password" redirectTo={redirectTo} />
             </div>
           </div>
+
+          <footer className="flex items-center justify-center px-6 pb-6 md:px-8">
+            <LevFooterMark height={32} />
+          </footer>
         </main>
 
         <LoginHero className="hidden md:flex md:w-1/2" />
