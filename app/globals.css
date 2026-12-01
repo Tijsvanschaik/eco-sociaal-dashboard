@@ -9,7 +9,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+  --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     sans-serif;
   --font-icon: "Material Symbols Outlined";
 
@@ -63,46 +63,46 @@
 }
 
 :root {
-  /* Brand foundation - afgeleid van Stitch MD3-palette, gemapt op shadcn-tokens. */
-  --background: #fff8f3;
-  --foreground: #36322d;
+  /* LEVgroep huisstijl — green eco primary, purple social tertiary. */
+  --background: #ffffff;
+  --foreground: #1f1a24;
   --card: #ffffff;
-  --card-foreground: #36322d;
+  --card-foreground: #1f1a24;
   --popover: #ffffff;
-  --popover-foreground: #36322d;
+  --popover-foreground: #1f1a24;
 
-  --primary: #af1e7b;
-  --primary-foreground: #fff7f8;
-  --primary-dim: #9f096e;
-  --primary-container: #ffa6d2;
-  --on-primary-container: #780052;
+  --primary: #5b7711;
+  --primary-foreground: #ffffff;
+  --primary-dim: #485f09;
+  --primary-container: #edf7d9;
+  --on-primary-container: #485f09;
 
-  --secondary: #efe7e0;
-  --secondary-foreground: #36322d;
+  --secondary: #edf7d9;
+  --secondary-foreground: #1f1a24;
 
-  --tertiary: #3d6b00;
-  --tertiary-foreground: #eeffd6;
-  --tertiary-container: #befa7f;
-  --on-tertiary-container: #294b00;
+  --tertiary: #4c1365;
+  --tertiary-foreground: #ffffff;
+  --tertiary-container: #f3eafa;
+  --on-tertiary-container: #4c1365;
 
-  --muted: #f4ece6;
-  --muted-foreground: #645e58;
-  --accent: #ffdcc6;
-  --accent-foreground: #823f00;
+  --muted: #f4f6ef;
+  --muted-foreground: #5c5a57;
+  --accent: #d5e6a5;
+  --accent-foreground: #485f09;
   --destructive: #ac3149;
   --destructive-foreground: #fff7f7;
 
-  --border: #eae1d9;
-  --input: #efe7e0;
-  --ring: #af1e7b;
+  --border: #d5e6a5;
+  --input: #edf7d9;
+  --ring: #5b7711;
 
-  --surface-container-low: #faf2ed;
+  --surface-container-low: #edf7d9;
 
-  --chart-1: #af1e7b;
-  --chart-2: #3d6b00;
-  --chart-3: #974a00;
-  --chart-4: #ffa6d2;
-  --chart-5: #befa7f;
+  --chart-1: #5b7711;
+  --chart-2: #4c1365;
+  --chart-3: #485f09;
+  --chart-4: #d5e6a5;
+  --chart-5: #f3eafa;
 
   --radius: 1rem;
   --radius-lg: 2rem;
@@ -110,46 +110,46 @@
 }
 
 .dark {
-  /* Pragmatische inverse, tot er een dark-Stitch-ontwerp is. */
-  --background: #100e0b;
-  --foreground: #eae1d9;
-  --card: #1a1815;
-  --card-foreground: #eae1d9;
-  --popover: #1a1815;
-  --popover-foreground: #eae1d9;
+  /* Pragmatic inverse until a dedicated dark LEVgroep design exists. */
+  --background: #14120f;
+  --foreground: #edf7d9;
+  --card: #1c1a16;
+  --card-foreground: #edf7d9;
+  --popover: #1c1a16;
+  --popover-foreground: #edf7d9;
 
-  --primary: #ff64bd;
-  --primary-foreground: #520037;
-  --primary-dim: #ff8fc9;
-  --primary-container: #88005d;
-  --on-primary-container: #ffa6d2;
+  --primary: #d5e6a5;
+  --primary-foreground: #2a3605;
+  --primary-dim: #edf7d9;
+  --primary-container: #485f09;
+  --on-primary-container: #edf7d9;
 
-  --secondary: #2a2622;
-  --secondary-foreground: #eae1d9;
+  --secondary: #2a2e1f;
+  --secondary-foreground: #edf7d9;
 
-  --tertiary: #b0eb73;
-  --tertiary-foreground: #1a2600;
-  --tertiary-container: #345d00;
-  --on-tertiary-container: #befa7f;
+  --tertiary: #e4c8f5;
+  --tertiary-foreground: #2a0a38;
+  --tertiary-container: #4c1365;
+  --on-tertiary-container: #f3eafa;
 
   --muted: #22201d;
   --muted-foreground: #a19c98;
-  --accent: #3a2d22;
-  --accent-foreground: #ffdcc6;
+  --accent: #3a4220;
+  --accent-foreground: #edf7d9;
   --destructive: #f76a80;
   --destructive-foreground: #68001f;
 
-  --border: #2a2622;
-  --input: #2a2622;
-  --ring: #ff64bd;
+  --border: #2a2e1f;
+  --input: #2a2e1f;
+  --ring: #d5e6a5;
 
-  --surface-container-low: #17140f;
+  --surface-container-low: #1a1c14;
 
-  --chart-1: #ff64bd;
-  --chart-2: #b0eb73;
-  --chart-3: #ffc9a7;
-  --chart-4: #ffa6d2;
-  --chart-5: #befa7f;
+  --chart-1: #d5e6a5;
+  --chart-2: #e4c8f5;
+  --chart-3: #edf7d9;
+  --chart-4: #5b7711;
+  --chart-5: #4c1365;
 }
 
 @layer base {

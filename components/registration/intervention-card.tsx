@@ -14,7 +14,7 @@ export function InterventionCard({
   onSelect: () => void;
   selected: boolean;
 }) {
-  const color = intervention.categoryColor ?? "#af1e7b";
+  const color = intervention.categoryColor ?? "#5B7711";
   const icon = iconForCategory(intervention.categoryName);
 
   return (

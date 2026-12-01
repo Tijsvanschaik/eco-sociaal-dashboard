@@ -37,8 +37,8 @@ describe("buildMagicLinkEmailContent", () => {
     const content = buildMagicLinkEmailContent({ actionLink, kind: "login" });
     expect(content.html).toContain(EMAIL_BRAND.primary);
     expect(content.html).toContain(EMAIL_BRAND.background);
-    expect(content.html).toContain("https://www.eco-sociaal.nl/brand/cftf-logo-email.png");
-    expect(content.html).toContain("Created for the Future");
+    expect(content.html).toContain("https://www.eco-sociaal.nl/brand/ecosociaal-logo-email.png");
+    expect(content.html).toContain("LEVgroep");
   });
 
   it("includes org name for admin invite", () => {

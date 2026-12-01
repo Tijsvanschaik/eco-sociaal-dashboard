@@ -28,7 +28,6 @@ export function wrapEmailLayout(input: EmailLayoutInput): string {
   <meta name="color-scheme" content="light">
   <meta name="supported-color-schemes" content="light">
   <title>${escapeHtml(input.title)}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body style="margin:0;padding:0;background-color:${EMAIL_BRAND.background};">
   ${preheader}
@@ -49,7 +48,7 @@ export function wrapEmailLayout(input: EmailLayoutInput): string {
           <tr>
             <td style="padding:0 32px 28px;font-family:${EMAIL_BRAND.fontFamily};">
               <p style="margin:0;font-size:13px;line-height:1.5;color:${EMAIL_BRAND.mutedForeground};">
-                ${EMAIL_BRAND.productName} · Created for the Future
+                ${EMAIL_BRAND.productName} · LEVgroep
               </p>
             </td>
           </tr>

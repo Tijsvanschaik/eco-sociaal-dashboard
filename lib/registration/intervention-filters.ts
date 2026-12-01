@@ -67,7 +67,7 @@ export function deriveCategoriesFromInterventions(
     map.set(intervention.categoryId, {
       id: intervention.categoryId,
       name: intervention.categoryName,
-      color: intervention.categoryColor ?? "#af1e7b",
+      color: intervention.categoryColor ?? "#5B7711",
     });
   }
 

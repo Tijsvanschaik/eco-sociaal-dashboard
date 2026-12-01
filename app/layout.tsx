@@ -1,15 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import { PwaRoot } from "@/components/pwa/pwa-root";
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
+const googleSans = localFont({
+  src: [
+    {
+      path: "../public/fonts/google-sans/GoogleSans-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/google-sans/GoogleSans-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/google-sans/GoogleSans-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-google-sans",
   display: "swap",
 });
 
@@ -39,8 +54,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff8f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#100e0b" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#14120f" },
   ],
 };
 
@@ -50,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" className={plusJakarta.variable} suppressHydrationWarning>
+    <html lang="nl" className={googleSans.variable} suppressHydrationWarning>
       <body className="min-h-dvh font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <PwaRoot>{children}</PwaRoot>
