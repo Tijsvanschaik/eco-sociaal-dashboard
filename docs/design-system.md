@@ -53,7 +53,7 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Header / login: ECO SOCIAAL logo (`components/brand/logo.tsx` →
   `/brand/logo-ecosociaal-*.png`).
 - Sidebar top: LEVgroep wordmark; collapsed rail: clover mark
-  (`LevFooterMark` → `/brand/logo-levgroep.png` / `/brand/mark-levgroep.png`).
+  (`LevFooterMark` → `/brand/logo-levgroep.svg` / `/brand/mark-levgroep.svg`).
 - Public/kiosk footers & mail afzender: LEVgroep wordmark.
 - Welcome band: `primary-container` + ECO SOCIAAL wordmark + witte
   “Over de cijfers”-strip (`OrgWelcomePanel`).
