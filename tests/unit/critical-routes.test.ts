@@ -1,24 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getTenantCriticalRoutes, isPrefetchableAppPath } from "@/lib/navigation/critical-routes";
-
-describe("getTenantCriticalRoutes", () => {
-  it("returns dashboard and new-activity paths for an org slug", () => {
-    expect(getTenantCriticalRoutes("lev-groep")).toEqual([
-      "/lev-groep/dashboard",
-      "/lev-groep/activiteit/nieuw",
-    ]);
-  });
-
-  it("trims slug whitespace and ignores empty slug", () => {
-    expect(getTenantCriticalRoutes("  wijzer  ")).toEqual([
-      "/wijzer/dashboard",
-      "/wijzer/activiteit/nieuw",
-    ]);
-    expect(getTenantCriticalRoutes("")).toEqual([]);
-    expect(getTenantCriticalRoutes("   ")).toEqual([]);
-  });
-});
+import { isPrefetchableAppPath } from "@/lib/navigation/critical-routes";
 
 describe("isPrefetchableAppPath", () => {
   it("accepts internal app paths", () => {

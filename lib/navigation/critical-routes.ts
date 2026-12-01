@@ -1,14 +1,7 @@
 /**
- * Hot paths workers hit right after login / while using the tenant shell.
- * Prefetch these so dashboard ↔ new-activity navigations feel instant.
+ * Guard for post-login `router.prefetch(redirectTo)`.
+ * Only warm same-origin app paths — never login/auth or protocol-relative URLs.
  */
-export function getTenantCriticalRoutes(orgSlug: string): readonly string[] {
-  const slug = orgSlug.trim();
-  if (!slug) return [];
-  return [`/${slug}/dashboard`, `/${slug}/activiteit/nieuw`] as const;
-}
-
-/** True when a post-login redirect should be warmed while the user enters OTP. */
 export function isPrefetchableAppPath(path: string | null | undefined): boolean {
   if (!path?.trim()) return false;
   const trimmed = path.trim();

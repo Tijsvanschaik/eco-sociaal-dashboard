@@ -963,8 +963,8 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 
 ## Fase — Performance P1 preload (ESD-20) — 2026-12-01
 
-- [x] Prefetch critical routes after shell/login (`CriticalRoutePrefetcher` + OTP redirect warm)
+- [x] Route warm via default `<Link prefetch>` + OTP `router.prefetch(redirectTo)` only (no shell flood)
 - [x] Defer confetti + react-markdown; keep island/framer lazy (P0)
-- [x] `next/image` for registration/category photos + `remotePatterns`; priority only above-fold
+- [x] `next/image` for registration/category photos + `remotePatterns`; priority only true LCP (logo/login/sidebar)
 - [x] Waterfalls: parallel recent feed; team SQL `.eq(team_id)`; overlap public share_slug queries
 - [ ] Leftover P2 hygiene (superadmin counts, getEmailMap, dead assets, Speed Insights) — later

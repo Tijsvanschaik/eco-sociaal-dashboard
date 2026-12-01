@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { LevContentFooter } from "@/components/brand/lev-content-footer";
 import { InstallHintBanner } from "@/components/pwa/install-hint-banner";
 import { AppSidebarLayout, type SidebarCta, type SidebarItem } from "./app-sidebar";
-import { CriticalRoutePrefetcher } from "./critical-route-prefetcher";
 import { OrgBadge } from "./org-badge";
 
 type Org = {
@@ -123,7 +122,6 @@ export function TenantAppShell({
 
   return (
     <>
-      <CriticalRoutePrefetcher orgSlug={org.slug} />
       <InstallHintBanner />
       <AppSidebarLayout
         mobileTitle={org.name}
