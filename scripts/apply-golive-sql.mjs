@@ -34,13 +34,31 @@ function resolveConnectionString() {
     "";
   if (!raw) return null;
   // vercel env pull may wrap values in quotes
+  let value = raw;
   if (
-    (raw.startsWith('"') && raw.endsWith('"')) ||
-    (raw.startsWith("'") && raw.endsWith("'"))
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
   ) {
-    return raw.slice(1, -1);
+    value = value.slice(1, -1);
   }
-  return raw;
+  // Strip URL ssl flags; configure TLS on the pg Client instead.
+  // Newer `pg` treats sslmode=require as verify-full and fails on marketplace certs.
+  try {
+    const u = new URL(value);
+    for (const key of [
+      "sslmode",
+      "ssl",
+      "sslrootcert",
+      "sslcert",
+      "sslkey",
+      "uselibpqcompat",
+    ]) {
+      u.searchParams.delete(key);
+    }
+    return u.toString();
+  } catch {
+    return value;
+  }
 }
 
 function redact(msg) {
@@ -64,6 +82,7 @@ async function main() {
 
   const client = new pg.Client({
     connectionString,
+    // Explicitly accept Supabase/Vercel marketplace cert chain.
     ssl: { rejectUnauthorized: false },
   });
 
