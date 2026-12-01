@@ -222,6 +222,7 @@ Velden bestaan in Instellingen (stream 5). **Presentatie op intern dashboard + `
 - [x] Transactionele mail via Resend (login + admin/member invites, rate limit, NL-templates)
 - [x] PWA (manifest + service worker) — zie ADR [`0010`](decisions/0010-pwa-scope.md)
 - [x] PWA handmatig getest (install werkt; **traag** — zie performance-backlog hieronder)
+- [x] PWA privacy/install follow-up (2026-12-01): NetworkOnly voor private HTML/RSC + API/Supabase; Cache Storage clear bij logout; BIP op mount; maskable 512 full-bleed uit officieel beeldmerk; `start_url=/login`; theme_color aligned
 - [ ] PWA performance-backlog (prioriteit voor medewerkersflow):
   - [x] **Material Symbols self-hosten** — subset 70 iconen (~25 KB woff2), `npm run icons:sync`; `expand_less` toegevoegd (fix uitklap-icoon dashboard missie)
   - [x] **Recharts lazy-loaden** (`next/dynamic` via `components/charts/lazy-charts.tsx` op ProgressSlide)

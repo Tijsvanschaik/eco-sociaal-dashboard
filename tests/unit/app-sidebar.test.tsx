@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppSidebar, AppSidebarLayout, type SidebarItem } from "@/components/app-shell/app-sidebar";
@@ -93,6 +93,41 @@ describe("<AppSidebar />", () => {
     expect(form).not.toBeNull();
     expect(form).toHaveAttribute("method", "post");
     expect(form).toHaveAttribute("action", "/auth/signout");
+  });
+
+  it("clears Serwist runtime caches before submitting sign-out", async () => {
+    const deleted: string[] = [];
+    vi.stubGlobal("caches", {
+      keys: async () => ["pages", "cross-origin", "serwist-precache-v2"],
+      delete: async (name: string) => {
+        deleted.push(name);
+        return true;
+      },
+    });
+
+    render(<AppSidebar brand={brand} mainItems={mainItems} footerItems={footerItems} />);
+
+    const buttons = screen.getAllByRole("button", { name: /uitloggen/i });
+    const form = buttons[0]?.closest("form");
+    if (!(form instanceof HTMLFormElement)) {
+      throw new Error("Expected Uitloggen form");
+    }
+
+    const submitSpy = vi.fn();
+    const originalSubmit = HTMLFormElement.prototype.submit;
+    HTMLFormElement.prototype.submit = submitSpy;
+
+    try {
+      await act(async () => {
+        fireEvent.submit(form);
+      });
+    } finally {
+      HTMLFormElement.prototype.submit = originalSubmit;
+      vi.unstubAllGlobals();
+    }
+
+    expect(deleted).toEqual(["pages", "cross-origin"]);
+    expect(submitSpy).toHaveBeenCalled();
   });
 
   it("opens and closes the mobile drawer via the hamburger button", () => {

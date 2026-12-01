@@ -53,9 +53,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Align with manifest theme_color to avoid status-bar / splash flicker.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#14120f" },
+    { media: "(prefers-color-scheme: light)", color: "#5b7711" },
+    { media: "(prefers-color-scheme: dark)", color: "#5b7711" },
   ],
 };
 
