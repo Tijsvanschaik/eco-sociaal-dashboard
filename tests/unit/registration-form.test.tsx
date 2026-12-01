@@ -93,7 +93,9 @@ describe("RegistrationForm", () => {
       />,
     );
 
-    expect(screen.getByText(/stap 1 van 2/i)).toBeInTheDocument();
+    expect(screen.getByText("Activiteit")).toBeInTheDocument();
+    expect(screen.getByText("Gegevens")).toBeInTheDocument();
+    expect(screen.queryByText(/stap 1 van 2/i)).not.toBeInTheDocument();
     expect(getContinueButton()).toBeDisabled();
     expect(
       screen.queryByRole("textbox", { name: "Hoeveel uur heb je besteed?" }),
@@ -278,7 +280,8 @@ describe("RegistrationForm", () => {
     expect(screen.getByRole("button", { name: /nog een registratie/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /nog een registratie/i }));
-    expect(screen.getByText(/stap 1 van 2/i)).toBeInTheDocument();
+    expect(screen.getByText("Activiteit")).toBeInTheDocument();
+    expect(screen.queryByText(/stap 1 van 2/i)).not.toBeInTheDocument();
     expect(getContinueButton()).toBeDisabled();
   });
 

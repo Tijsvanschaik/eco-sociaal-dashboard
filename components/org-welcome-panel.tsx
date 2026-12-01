@@ -62,15 +62,17 @@ export function OrgWelcomePanel({
         />
       </div>
 
-      <Logo
-        className="absolute right-5 top-5 z-20 h-9 w-auto sm:right-6 sm:top-6 sm:h-10"
-        title="EcoSociaal"
-        variant="green"
-      />
+      {/*
+        Mobile: logo on its own row above the title (no overlap with the long heading).
+        sm+: logo pinned top-right of the callout with reserved text padding.
+      */}
+      <div className="relative z-20 mb-3 flex justify-end sm:absolute sm:right-5 sm:top-5 sm:mb-0 md:right-6 md:top-6">
+        <Logo className="h-8 w-auto sm:h-9 md:h-10" title="EcoSociaal" variant="green" />
+      </div>
 
-      <div className="relative z-10 grid max-w-[min(100%,52rem)] gap-3.5 pr-6 sm:max-w-[min(100%,58rem)] sm:pr-10 md:max-w-[72%] md:pr-12 lg:max-w-[75%] lg:pr-16">
-        <header className="flex min-w-0 flex-col items-start gap-2.5 pt-1 pr-24 sm:pr-28">
-          <h1 className="min-w-0 text-2xl font-extrabold tracking-[-0.02em] text-primary sm:text-3xl md:text-[2.15rem]">
+      <div className="relative z-10 grid max-w-[min(100%,52rem)] gap-3.5 sm:max-w-[min(100%,58rem)] sm:pr-36 md:max-w-[72%] md:pr-40 lg:max-w-[75%]">
+        <header className="min-w-0">
+          <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-primary sm:text-3xl md:text-[2.15rem]">
             Welkom op het EcoSociaal-dashboard.
           </h1>
         </header>

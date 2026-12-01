@@ -544,17 +544,16 @@ export function RegistrationForm({
 
 function RegistrationStepHeader({ isEdit, step }: { isEdit: boolean; step: RegistrationStep }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <nav aria-label="Registratiestappen" className="flex items-center gap-2 sm:gap-3">
+    <div className="flex flex-wrap items-center gap-3">
+      <nav
+        aria-label="Registratiestappen"
+        className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3"
+      >
         <StepMarker active={step === 1} complete={step > 1} label="Activiteit" number={1} />
         <span aria-hidden className="h-px w-6 bg-primary/30 sm:w-10" />
         <StepMarker active={step === 2} complete={false} label="Gegevens" number={2} />
       </nav>
-      {isEdit ? (
-        <p className="text-sm font-medium text-foreground/70">Bewerken</p>
-      ) : (
-        <p className="text-sm font-medium text-foreground/70">Stap {step} van 2</p>
-      )}
+      {isEdit ? <p className="text-sm font-medium text-foreground/70">Bewerken</p> : null}
     </div>
   );
 }
