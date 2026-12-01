@@ -1,18 +1,16 @@
 import { redirect } from "next/navigation";
 
 import { getDefaultAuthedPath } from "@/lib/organizations";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 
 export default async function HomePage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (!user) {
     redirect("/login");
   }
 
+  const supabase = await createClient();
   const nextPath = await getDefaultAuthedPath(supabase);
   if (nextPath) {
     redirect(nextPath);

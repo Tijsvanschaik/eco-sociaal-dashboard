@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { LoginHero } from "@/components/brand/login-hero";
 import { LevFooterMark, Logo } from "@/components/brand/logo";
-import { createClient } from "@/lib/supabase/server";
+import { getAuthUser } from "@/lib/supabase/server";
 import { LoginForm } from "../login/login-form";
 
 type SearchParams = Promise<{ redirectTo?: string; error?: string }>;
@@ -19,10 +19,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 export default async function AdminLoginPage({ searchParams }: { searchParams: SearchParams }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
 
   if (user) {
     redirect("/");
