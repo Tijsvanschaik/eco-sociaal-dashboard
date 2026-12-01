@@ -86,7 +86,7 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
 
   return (
     <>
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border/60 bg-surface-container-low px-4 py-3 md:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b-2 border-primary/25 bg-primary-container px-4 py-3 md:hidden">
         <button
           type="button"
           onClick={() => setIsOpen(true)}
@@ -109,7 +109,7 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
             onClick={() => setIsOpen(false)}
             className="absolute inset-0 bg-black/40"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col gap-8 overflow-y-auto rounded-r-2xl bg-surface-container-low p-6 shadow-2xl">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col gap-8 overflow-y-auto rounded-r-2xl border-r-2 border-primary/25 bg-primary-container p-6">
             <div className="flex justify-end">
               <button
                 type="button"
@@ -136,7 +136,7 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
         aria-label="Hoofdnavigatie"
         aria-expanded={!isCollapsed}
         className={cn(
-          "fixed top-0 left-0 z-40 hidden h-dvh flex-col rounded-r-2xl bg-surface-container-low shadow-[20px_0_40px_rgba(54,50,45,0.04)] transition-all duration-300 ease-in-out md:flex",
+          "fixed top-0 left-0 z-40 hidden h-dvh flex-col rounded-r-2xl border-r-2 border-primary/25 bg-primary-container transition-all duration-300 ease-in-out md:flex",
           isCollapsed ? "w-[4.5rem] overflow-visible" : "w-72",
         )}
       >
@@ -145,7 +145,7 @@ export function AppSidebar({ brand, mainItems, cta, footerItems, mobileTitle }: 
             type="button"
             onClick={sidebar.toggle}
             aria-label={isCollapsed ? "Sidebar uitklappen" : "Sidebar inklappen"}
-            className="absolute top-1/2 right-0 z-50 inline-flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border/60 bg-card text-primary shadow-md transition hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="absolute top-1/2 right-0 z-50 inline-flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border-2 border-primary/25 bg-card text-primary transition hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <Icon name={isCollapsed ? "chevron_right" : "chevron_left"} />
           </button>

@@ -44,7 +44,7 @@ export function OrgWelcomePanel({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-[1.75rem] bg-primary-container p-5 sm:p-6",
+        "relative overflow-hidden rounded-[1.75rem] border-2 border-primary/25 bg-primary-container p-5 sm:p-6",
         className,
       )}
       data-testid="org-welcome-panel"
@@ -62,9 +62,14 @@ export function OrgWelcomePanel({
         />
       </div>
 
+      <Logo
+        className="absolute right-5 top-5 z-20 h-9 w-auto sm:right-6 sm:top-6 sm:h-10"
+        title="EcoSociaal"
+        variant="green"
+      />
+
       <div className="relative z-10 grid max-w-[min(100%,52rem)] gap-3.5 pr-6 sm:max-w-[min(100%,58rem)] sm:pr-10 md:max-w-[72%] md:pr-12 lg:max-w-[75%] lg:pr-16">
-        <header className="flex min-w-0 flex-col items-start gap-2.5">
-          <Logo className="h-9 w-auto sm:h-10" title="EcoSociaal" variant="green" />
+        <header className="flex min-w-0 flex-col items-start gap-2.5 pt-1 pr-24 sm:pr-28">
           <h1 className="min-w-0 text-2xl font-extrabold tracking-[-0.02em] text-primary sm:text-3xl md:text-[2.15rem]">
             Welkom op het EcoSociaal-dashboard.
           </h1>
@@ -72,7 +77,7 @@ export function OrgWelcomePanel({
 
         <ExpandableMarkdown className={bodyCopyClassName} content={mission} maxLines={3} />
 
-        <div className="rounded-[1.1rem] border border-primary/15 bg-card px-3.5 py-3 sm:px-4">
+        <div className="rounded-[1.1rem] border-2 border-primary/25 bg-card px-3.5 py-3 sm:px-4">
           <div className="flex items-start gap-2.5">
             <Icon
               name="info"

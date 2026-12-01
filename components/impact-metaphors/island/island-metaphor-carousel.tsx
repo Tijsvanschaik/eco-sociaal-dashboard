@@ -150,7 +150,7 @@ export function IslandMetaphorCarousel({
           )}
         >
           {headlineOverlay ? (
-            <div className="relative z-20 shrink-0 bg-transparent px-1 pb-1 pt-0.5 text-center sm:px-6 sm:pb-3 sm:pt-1.5">
+            <div className="relative z-20 shrink-0 bg-transparent px-1 pb-0.5 pt-0 text-center sm:px-6 sm:pb-1.5 sm:pt-0">
               <h2
                 className="flex flex-col items-center gap-0 sm:gap-0.5"
                 {...(index === activeIndex ? { id: "impact-overview-heading" } : {})}

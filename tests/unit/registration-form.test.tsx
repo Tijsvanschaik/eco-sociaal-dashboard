@@ -205,7 +205,7 @@ describe("RegistrationForm", () => {
       />,
     );
 
-    expect(screen.getByText("Filter op thema")).toBeInTheDocument();
+    expect(screen.getByLabelText("Filter op thema")).toBeInTheDocument();
     expect(screen.getAllByText("Energie").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Mobiliteit").length).toBeGreaterThan(0);
   });

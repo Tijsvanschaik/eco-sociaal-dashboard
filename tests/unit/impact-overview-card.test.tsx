@@ -92,7 +92,7 @@ describe("<ImpactOverviewCard />", () => {
     expect(screen.getByText("Sociaal · punten")).toBeInTheDocument();
   });
 
-  it("toont alle teams zonder expand-toggle", () => {
+  it("toont top 5 teams met subtiele expand", () => {
     const many = Array.from({ length: 7 }, (_, i) =>
       makeTeam(`team-${i}`, `Team ${i + 1}`, 100 - i),
     );
@@ -109,9 +109,9 @@ describe("<ImpactOverviewCard />", () => {
     );
 
     expect(screen.getByText("Team 1")).toBeInTheDocument();
-    expect(screen.getByText("Team 7")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /toon alle/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /toon minder/i })).not.toBeInTheDocument();
+    expect(screen.getByText("Team 5")).toBeInTheDocument();
+    expect(screen.queryByText("Team 7")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /toon alle 7 teams/i })).toBeInTheDocument();
   });
 
   it("toont een lege-staat wanneer er geen teamdata is", () => {

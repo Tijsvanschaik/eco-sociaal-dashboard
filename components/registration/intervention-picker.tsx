@@ -4,9 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
 import { InterventionCard } from "@/components/registration/intervention-card";
-import { SectionLabel } from "@/components/registration/registration-section";
 import { EmptyState } from "@/components/settings/form-fields";
-import { sectionLabelClassName } from "@/components/settings/settings-styles";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { iconForCategory } from "@/lib/category-icons";
@@ -65,31 +63,33 @@ export function InterventionPicker({
 
   return (
     <DashboardPanel
-      contentClassName="space-y-6"
+      contentClassName="space-y-5"
       description="Kies de activiteit die het best past bij wat je hebt gedaan."
       icon="eco"
       iconTone="primary"
       title="Kies je activiteit"
     >
-      <div className="relative">
-        <Icon
-          name="search"
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-muted-foreground"
-        />
-        <Input
-          aria-label="Zoek activiteit"
-          className="h-11 rounded-[1rem] border border-border/60 bg-card pl-11 shadow-sm focus-visible:ring-2 focus-visible:ring-primary/30"
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="Zoek op activiteit of thema…"
-          type="search"
-          value={searchQuery}
-        />
-      </div>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
+        <div className="relative min-w-0 flex-1">
+          <Icon
+            name="search"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-muted-foreground"
+          />
+          <Input
+            aria-label="Zoek activiteit"
+            className="h-11 rounded-[1rem] border-2 border-primary/25 bg-card pl-11 focus-visible:ring-2 focus-visible:ring-primary/30"
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Zoek op activiteit of thema…"
+            type="search"
+            value={searchQuery}
+          />
+        </div>
 
-      {categories.length > 0 ? (
-        <div className="space-y-2.5">
-          <p className={sectionLabelClassName}>Filter op thema</p>
-          <div className="flex flex-wrap items-center gap-2">
+        {categories.length > 0 ? (
+          <div
+            aria-label="Filter op thema"
+            className="flex min-w-0 flex-wrap items-center gap-2 lg:max-w-[55%] lg:justify-end"
+          >
             <CategoryFilterButton
               active={categoryFilter === null}
               ariaLabel="Alle activiteiten"
@@ -116,8 +116,8 @@ export function InterventionPicker({
               );
             })}
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
       {filteredInterventions.length === 0 ? (
         <EmptyState
@@ -125,11 +125,13 @@ export function InterventionPicker({
           message="Geen activiteiten gevonden. Pas je zoekterm of filter aan."
         />
       ) : (
-        <div className="space-y-7">
+        <div className="space-y-6">
           {groupedInterventions.map((group) => (
             <div key={group.categoryId} className="space-y-3">
-              {showGroupHeaders ? <SectionLabel>{group.categoryName}</SectionLabel> : null}
-              <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
+              {showGroupHeaders ? (
+                <p className="text-sm font-semibold text-foreground">{group.categoryName}</p>
+              ) : null}
+              <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
                 {group.items.map((intervention) => (
                   <li key={intervention.id}>
                     <InterventionCard
@@ -147,12 +149,12 @@ export function InterventionPicker({
       )}
 
       {hasActiveFilter && filteredInterventions.length > 0 ? (
-        <SectionLabel>
+        <p className="text-sm font-medium text-muted-foreground">
           {filteredInterventions.length} van {interventions.length} activiteiten
           {selectedId && !filteredInterventions.some((item) => item.id === selectedId)
             ? " (inclusief je huidige keuze)"
             : ""}
-        </SectionLabel>
+        </p>
       ) : null}
     </DashboardPanel>
   );
@@ -178,11 +180,11 @@ function CategoryFilterButton({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-10 items-center gap-2 rounded-[1rem] border px-3.5 text-sm font-semibold transition-colors",
+        "inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-semibold transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         active
-          ? "border-primary bg-primary text-primary-foreground shadow-sm"
-          : "border-border/80 bg-card text-foreground/80 hover:border-primary/40 hover:bg-primary/5 hover:text-foreground",
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-primary/20 bg-card text-foreground/80 hover:border-primary/40 hover:bg-primary/5 hover:text-foreground",
       )}
     >
       <Icon name={icon} className="text-base" filled={active} tone={active ? "wit" : "groen"} />

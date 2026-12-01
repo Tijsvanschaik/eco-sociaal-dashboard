@@ -303,7 +303,12 @@ export function RegistrationForm({
             ) : null}
           </div>
 
-          <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
+          <div
+            className={cn(
+              "grid gap-8",
+              showDetailsStep && "xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start",
+            )}
+          >
             <div className="space-y-8">
               {step === 1 ? (
                 <FormField
@@ -616,7 +621,7 @@ function SuccessBanner({
   return (
     <div
       aria-live="polite"
-      className="space-y-4 rounded-[2rem] border border-primary/15 bg-card p-6 sm:p-8"
+      className="space-y-4 rounded-[2rem] border-2 border-primary/25 bg-card p-6 sm:p-8"
     >
       <div className="flex items-start gap-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-primary-container text-primary shadow-sm">
