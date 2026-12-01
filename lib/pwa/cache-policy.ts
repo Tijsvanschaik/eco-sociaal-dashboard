@@ -56,7 +56,9 @@ export function isPrivateAppPath(pathname: string): boolean {
   return false;
 }
 
-export function isHtmlOrRscRequest(request: Pick<Request, "destination" | "headers" | "mode">): boolean {
+export function isHtmlOrRscRequest(
+  request: Pick<Request, "destination" | "headers" | "mode">,
+): boolean {
   if (request.mode === "navigate" || request.destination === "document") {
     return true;
   }

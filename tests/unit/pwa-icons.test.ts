@@ -13,9 +13,7 @@ function pngSize(path: string): { width: number; height: number } {
 
 describe("PWA icon assets", () => {
   it("ships a true 512×512 maskable icon", () => {
-    const { width, height } = pngSize(
-      resolve(process.cwd(), "public/icons/icon-512-maskable.png"),
-    );
+    const { width, height } = pngSize(resolve(process.cwd(), "public/icons/icon-512-maskable.png"));
     expect(width).toBe(512);
     expect(height).toBe(512);
   });

@@ -109,7 +109,9 @@ describe("<AppSidebar />", () => {
 
     const buttons = screen.getAllByRole("button", { name: /uitloggen/i });
     const form = buttons[0]?.closest("form");
-    expect(form).not.toBeNull();
+    if (!(form instanceof HTMLFormElement)) {
+      throw new Error("Expected Uitloggen form");
+    }
 
     const submitSpy = vi.fn();
     const originalSubmit = HTMLFormElement.prototype.submit;
@@ -117,7 +119,7 @@ describe("<AppSidebar />", () => {
 
     try {
       await act(async () => {
-        fireEvent.submit(form!);
+        fireEvent.submit(form);
       });
     } finally {
       HTMLFormElement.prototype.submit = originalSubmit;

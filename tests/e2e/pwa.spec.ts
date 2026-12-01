@@ -20,9 +20,12 @@ test.describe("PWA surface", () => {
     expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
 
     const maskable = manifest.icons.find((icon) => icon.src.includes("maskable"));
+    expect(maskable).toBeTruthy();
     expect(maskable?.sizes).toBe("512x512");
+    expect(maskable?.src).toBeTruthy();
 
-    const maskableResponse = await request.get(maskable!.src);
+    const maskableSrc = maskable?.src ?? "";
+    const maskableResponse = await request.get(maskableSrc);
     expect(maskableResponse.ok()).toBeTruthy();
     const maskableBody = Buffer.from(await maskableResponse.body());
     // PNG IHDR width/height at bytes 16–23 (big-endian).
