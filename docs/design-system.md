@@ -62,8 +62,9 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 - Welcome-band: Sahar-accent; grote EcoSociaal-decoratie links; copy met extra
   rechter padding.
 - Sidebar chrome: mint `surface-container-low` OK als contrast.
-- Content-footer: paarse LEV-strip in **main body** (`LevContentFooter`), niet
-  in de sidebar.
+- Content-footer: paarse LEV-strip in **main body** (`LevContentFooter`), zelfde
+  panel-box/padding/corners als andere secties; disclaimer één regel op desktop;
+  niet in de sidebar.
 - Favicon / PWA icons: EcoSociaal beeldmerk (`public/icons/icon.svg`); LEV-klaver
   blijft sidebar/brand chrome logo, niet de tab-favicon.
 - Score cards: Sahar ecoscore (mint) / sociale score (lavender) tegels.

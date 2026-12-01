@@ -920,3 +920,6 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Settings: EOD-baseline UI weg; org-logo-upload weg (LEVgroep fixed)
 - [x] Missie kort: gelabeld als fallback
 - [x] Teamleden-telling: alleen workers gekoppeld aan team
+- [x] Feel: witte panelen + dunne groene rand; island crop; sidebar tooltips; paarse footer in main; filters/subtitles cleanup
+- [x] Favicon terug naar EcoSociaal beeldmerk (LEV-klaver = sidebar chrome)
+- [x] Welcome-band: decor links groot; meer rechter padding; flat panels (geen drop-shadow)
