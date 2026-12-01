@@ -895,6 +895,6 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Integration tests voor intervention-team scope (na SQL run op test-DB)
 - [x] `0017_lev_mockup_intervention_titles.sql` + starter seed script (dry-run default)
 - [x] C5b sync script `sync-renee-session-users.ts` (geen mail; blockers gedocumenteerd)
-- [x] Go-live plan (store): `docs/plan-go-live-december.md` — wacht op Tijs OK
-- [ ] SQL Editor run op staging (handmatig; zie runbook + go-live plan)
-- [ ] Live starterregs / user APPLY pas na expliciet user-OK
+- [x] Go-live plan (store): `docs/plan-go-live-december.md` — **APPROVED** 2026-12-01
+- [x] Renée/Sahar/Ron/Ronald locked as admins → all active teams; sync script updated
+- [ ] Live C0→0017 + user APPLY + starterregs APPLY (execution)

@@ -198,7 +198,9 @@ async function main(): Promise<void> {
     const email = p.email.trim().toLowerCase();
     console.log(`→ Provision ${p.name} <${email}>`);
 
-    let teamId: string | null = null;
+    const activeTeams = (teams ?? []).filter((t) => !t.is_archived);
+
+    let workerTeamId: string | null = null;
     if (p.role === "worker") {
       if (!p.teamName) {
         throw new Error(`${p.name}: worker zonder teamName`);
@@ -207,11 +209,22 @@ async function main(): Promise<void> {
       if (!team || team.is_archived) {
         throw new Error(`${p.name}: team '${p.teamName}' ontbreekt of is gearchiveerd`);
       }
-      teamId = team.id;
+      workerTeamId = team.id;
     }
 
-    const userId = await findOrCreateUserId(admin, email, p.name, dryRun);
-    if (dryRun) continue;
+    if (dryRun) {
+      if (p.role === "admin") {
+        console.log(
+          `   ~ DRY-RUN membership admin + team_memberships × ${activeTeams.length} active teams`,
+        );
+      } else {
+        console.log(`   ~ DRY-RUN membership worker / team ${p.teamName}`);
+      }
+      await findOrCreateUserId(admin, email, p.name, true);
+      continue;
+    }
+
+    const userId = await findOrCreateUserId(admin, email, p.name, false);
     if (!userId) throw new Error(`Geen userId voor ${email}`);
 
     if (superadminIds.has(userId)) {
@@ -228,19 +241,33 @@ async function main(): Promise<void> {
     );
     if (memErr) throw memErr;
 
-    if (p.role === "worker" && teamId) {
-      const { error: tmErr } = await admin.from("team_memberships").upsert(
-        {
-          org_id: org.id,
-          team_id: teamId,
-          user_id: userId,
-        },
-        { onConflict: "team_id,user_id" },
-      );
-      if (tmErr) throw tmErr;
+    // Locked rule: admin → ALL active teams; worker → single team.
+    const teamTargets =
+      p.role === "admin"
+        ? activeTeams
+        : workerTeamId
+          ? activeTeams.filter((t) => t.id === workerTeamId)
+          : [];
+
+    if (teamTargets.length === 0) {
+      throw new Error(`${p.name}: geen team_memberships targets`);
     }
 
-    console.log(`   + membership ${p.role}${teamId ? ` / team ${p.teamName}` : ""}`);
+    const { error: tmErr } = await admin.from("team_memberships").upsert(
+      teamTargets.map((t) => ({
+        org_id: org.id,
+        team_id: t.id,
+        user_id: userId,
+      })),
+      { onConflict: "team_id,user_id" },
+    );
+    if (tmErr) throw tmErr;
+
+    console.log(
+      p.role === "admin"
+        ? `   + membership admin + ${teamTargets.length} team_memberships (all active)`
+        : `   + membership worker / team ${p.teamName}`,
+    );
   }
 
   if (DROP_OFFLIST) {

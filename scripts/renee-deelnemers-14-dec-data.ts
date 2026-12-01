@@ -1,8 +1,9 @@
 /**
- * Provisional Renée participant list for 14 Dec session (C5b).
- * Source: Project store `docs/renee-deelnemers-14-dec.md` (mail 2026-12-01).
+ * Renée participant list for 14 Dec session (C5b) — locked go-live 2026-12-01.
+ * Source: Project store `docs/renee-deelnemers-14-dec.md` + go-live decisions.
  *
- * Do NOT invent missing emails. Blockers stay blockers until filled in.
+ * Rule: role=admin → attach to ALL active teams for the org (script-enforced).
+ * Do NOT invent emails. SEND_INVITES stays off.
  */
 
 export type SessionUserRole = "admin" | "worker";
@@ -10,19 +11,16 @@ export type SessionUserRole = "admin" | "worker";
 export type SessionParticipant = {
   name: string;
   email: string | null;
-  /** Team name as it exists in DB after C1 (or null if unknown). */
+  /**
+   * Primary team for workers. For admins this may be null — sync attaches
+   * admins to every active team regardless of teamName.
+   */
   teamName: string | null;
   role: SessionUserRole;
-  /** Why this row may be blocked / provisional. */
   status: "ready" | "blocked" | "needs_decision";
   note: string;
 };
 
-/**
- * Ron → provisional LEV-groep centraal (needs_decision).
- * Ronald → provisional admin (needs_decision whether manager = org admin).
- * Sahar / Renée → blocked (email missing).
- */
 export const RENEE_SESSION_PARTICIPANTS: readonly SessionParticipant[] = [
   {
     name: "Nicole Reker",
@@ -83,34 +81,34 @@ export const RENEE_SESSION_PARTICIPANTS: readonly SessionParticipant[] = [
   {
     name: "Ron Krielen",
     email: "ron.krielen@levgroep.nl",
-    teamName: "LEV-groep centraal",
-    role: "worker",
-    status: "needs_decision",
-    note: "Mail: innovatie — provisional map to LEV-groep centraal until innovatie-team decision",
+    teamName: null,
+    role: "admin",
+    status: "ready",
+    note: "Go-live: org admin → all active teams (not centraal-only)",
   },
   {
     name: "Ronald van Litsenburg",
     email: "ronald.vanlitsenburg@levgroep.nl",
     teamName: null,
     role: "admin",
-    status: "needs_decision",
-    note: "Mail: Manager — provisional org admin; confirm manager=admin before APPLY",
+    status: "ready",
+    note: "Go-live: manager = org admin → all active teams",
   },
   {
     name: "Sahar Mokamel",
-    email: null,
+    email: "sahar.mokamel@levgroep.nl",
     teamName: null,
-    role: "worker",
-    status: "blocked",
-    note: "E-mail ontbreekt — niet provisionen tot adres bekend is",
+    role: "admin",
+    status: "ready",
+    note: "Go-live: admin → all active teams",
   },
   {
     name: "Renée Rutten",
-    email: null,
+    email: "r.rutten@wijzer-oirschot.nl",
     teamName: null,
-    role: "worker",
-    status: "blocked",
-    note: "E-mail ontbreekt — niet provisionen tot adres bekend is",
+    role: "admin",
+    status: "ready",
+    note: "Go-live: admin → all active teams",
   },
 ] as const;
 
@@ -124,4 +122,10 @@ export function participantsBlocked(
   rows: readonly SessionParticipant[] = RENEE_SESSION_PARTICIPANTS,
 ): SessionParticipant[] {
   return rows.filter((p) => p.status === "blocked" || !p.email);
+}
+
+export function participantsAdmins(
+  rows: readonly SessionParticipant[] = RENEE_SESSION_PARTICIPANTS,
+): SessionParticipant[] {
+  return rows.filter((p) => p.role === "admin" && p.email);
 }
