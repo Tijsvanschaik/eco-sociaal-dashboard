@@ -47,11 +47,11 @@ describe("sahar starter registrations (locked)", () => {
 
     for (const row of expected) {
       const template = SAHAR_STARTER_REGISTRATIONS.find((t) => t.interventionName === row.name);
-      expect(template).toBeTruthy();
+      if (!template) throw new Error(`Missing template: ${row.name}`);
       const factors = FACTORS[row.name];
-      expect(factors).toBeTruthy();
-      expect(calculateCo2(template!.quantity, factors!.co2)).toBe(row.co2);
-      expect(calculateSocialScore(template!.socialQuantity, factors!.social)).toBe(row.social);
+      if (!factors) throw new Error(`Missing factors: ${row.name}`);
+      expect(calculateCo2(template.quantity, factors.co2)).toBe(row.co2);
+      expect(calculateSocialScore(template.socialQuantity, factors.social)).toBe(row.social);
     }
   });
 

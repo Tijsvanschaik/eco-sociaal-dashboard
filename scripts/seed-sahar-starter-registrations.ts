@@ -17,12 +17,12 @@
  * Prerequisites on DB: C0 wipe + 0014–0017 applied; each target team has ≥1 membership.
  */
 
+import { randomUUID } from "node:crypto";
 import { createReadStream, existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import { randomUUID } from "node:crypto";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { type SupabaseClient, createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 
 import { calculateCo2, calculateSocialScore } from "../lib/impact";
@@ -35,8 +35,7 @@ import {
 
 const ORG_SLUG = process.env.DEMO_ORG_SLUG ?? "lev-groep";
 const APPLY = process.env.APPLY === "1" || process.env.APPLY === "true";
-const CLEAR =
-  process.env.STARTER_CLEAR === "1" || process.env.STARTER_CLEAR === "true";
+const CLEAR = process.env.STARTER_CLEAR === "1" || process.env.STARTER_CLEAR === "true";
 const PHOTOS_DIR = process.env.STARTER_PHOTOS_DIR?.trim() || "";
 
 async function loadEnvLocal(): Promise<void> {
@@ -120,10 +119,7 @@ async function renameInterventions(
       continue;
     }
 
-    const { error } = await admin
-      .from("interventions")
-      .update({ name: to })
-      .eq("id", fromRow.id);
+    const { error } = await admin.from("interventions").update({ name: to }).eq("id", fromRow.id);
     if (error) throw error;
     console.log(`   + renamed: ${from} → ${to}`);
   }
@@ -139,18 +135,9 @@ async function clearStarterRegistrations(
     .from("registrations")
     .select("id, photo_path, intervention_id, team_id, happened_on")
     .eq("org_id", orgId)
-    .in(
-      "intervention_id",
-      [...new Set(tuples.map((t) => t.interventionId))],
-    )
-    .in(
-      "team_id",
-      [...new Set(tuples.map((t) => t.teamId))],
-    )
-    .in(
-      "happened_on",
-      [...new Set(tuples.map((t) => t.happenedOn))],
-    );
+    .in("intervention_id", [...new Set(tuples.map((t) => t.interventionId))])
+    .in("team_id", [...new Set(tuples.map((t) => t.teamId))])
+    .in("happened_on", [...new Set(tuples.map((t) => t.happenedOn))]);
   if (error) throw error;
 
   const matched = (rows ?? []).filter((row) =>
@@ -169,9 +156,7 @@ async function clearStarterRegistrations(
     .map((r) => r.photo_path)
     .filter((p): p is string => typeof p === "string" && p.length > 0);
   if (photoPaths.length > 0) {
-    const { error: storageErr } = await admin.storage
-      .from(REGISTRATIONS_BUCKET)
-      .remove(photoPaths);
+    const { error: storageErr } = await admin.storage.from(REGISTRATIONS_BUCKET).remove(photoPaths);
     if (storageErr) {
       console.warn(`   ! storage remove: ${storageErr.message}`);
     }
@@ -205,9 +190,7 @@ async function main(): Promise<void> {
       : "=== APPLY mode — schrijft naar de database ===",
   );
   if (!dryRun) {
-    console.log(
-      "WAARSCHUWING: alleen uitvoeren na expliciet user-OK + C0–0017 op deze omgeving.",
-    );
+    console.log("WAARSCHUWING: alleen uitvoeren na expliciet user-OK + C0–0017 op deze omgeving.");
   }
 
   const admin = createClient<Database>(url, serviceKey, {
@@ -262,26 +245,31 @@ async function main(): Promise<void> {
           "name",
           SAHAR_STARTER_REGISTRATIONS.map((t) => t.previousInterventionName),
         )
-    : { data: [] as Array<{
-        id: string;
-        name: string;
-        co2_factor_kg: number;
-        social_score_factor: number;
-        is_archived: boolean;
-      }> };
+    : {
+        data: [] as Array<{
+          id: string;
+          name: string;
+          co2_factor_kg: number;
+          social_score_factor: number;
+          is_archived: boolean;
+        }>,
+      };
 
   const interventionByName = new Map(
     [...(interventions ?? []), ...(previousInterventions ?? [])].map((i) => [i.name, i]),
   );
 
+  const teamIds = neededTeamNames.map((n) => {
+    const team = teamByName.get(n);
+    if (!team) throw new Error(`Team ontbreekt: ${n}`);
+    return team.id;
+  });
+
   const { data: memberships, error: tmErr } = await admin
     .from("team_memberships")
     .select("team_id, user_id")
     .eq("org_id", org.id)
-    .in(
-      "team_id",
-      neededTeamNames.map((n) => teamByName.get(n)!.id),
-    );
+    .in("team_id", teamIds);
   if (tmErr) throw tmErr;
 
   const userByTeamId = new Map<string, string>();
@@ -300,7 +288,10 @@ async function main(): Promise<void> {
   }> = [];
 
   for (const template of SAHAR_STARTER_REGISTRATIONS) {
-    const team = teamByName.get(template.teamName)!;
+    const team = teamByName.get(template.teamName);
+    if (!team) {
+      throw new Error(`Team ontbreekt in map: ${template.teamName}`);
+    }
     const intervention =
       interventionByName.get(template.interventionName) ??
       interventionByName.get(template.previousInterventionName);

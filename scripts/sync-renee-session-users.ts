@@ -18,14 +18,14 @@
 
 import { createReadStream, existsSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { type SupabaseClient, createClient } from "@supabase/supabase-js";
 
 import type { Database } from "../supabase/types/supabase";
 import {
   RENEE_SESSION_PARTICIPANTS,
+  type SessionParticipant,
   participantsBlocked,
   participantsReadyForProvision,
-  type SessionParticipant,
 } from "./renee-deelnemers-14-dec-data";
 
 const ORG_SLUG = process.env.DEMO_ORG_SLUG ?? "lev-groep";
@@ -33,10 +33,8 @@ const APPLY = process.env.APPLY === "1" || process.env.APPLY === "true";
 const ALLOW_PROVISIONAL =
   process.env.ALLOW_PROVISIONAL === "1" || process.env.ALLOW_PROVISIONAL === "true";
 const DROP_OFFLIST =
-  process.env.DROP_OFFLIST_MEMBERSHIPS === "1" ||
-  process.env.DROP_OFFLIST_MEMBERSHIPS === "true";
-const SEND_INVITES =
-  process.env.SEND_INVITES === "1" || process.env.SEND_INVITES === "true";
+  process.env.DROP_OFFLIST_MEMBERSHIPS === "1" || process.env.DROP_OFFLIST_MEMBERSHIPS === "true";
+const SEND_INVITES = process.env.SEND_INVITES === "1" || process.env.SEND_INVITES === "true";
 
 type Db = SupabaseClient<Database>;
 
@@ -145,7 +143,9 @@ async function main(): Promise<void> {
   }
   console.log("→ Needs decision (APPLY vereist ALLOW_PROVISIONAL=1):");
   for (const p of provisional) {
-    console.log(`   ? ${p.name} <${p.email}> → role=${p.role} team=${p.teamName ?? "—"} | ${p.note}`);
+    console.log(
+      `   ? ${p.name} <${p.email}> → role=${p.role} team=${p.teamName ?? "—"} | ${p.note}`,
+    );
   }
   console.log("→ Ready:");
   for (const p of ready) {
@@ -188,11 +188,14 @@ async function main(): Promise<void> {
   }
 
   const keptEmails = new Set(
-    provisionList.map((p) => p.email!.trim().toLowerCase()),
+    provisionList.flatMap((p) => (p.email ? [p.email.trim().toLowerCase()] : [])),
   );
 
   for (const p of provisionList) {
-    const email = p.email!.trim().toLowerCase();
+    if (!p.email) {
+      throw new Error(`${p.name}: expected email after shouldProvision filter`);
+    }
+    const email = p.email.trim().toLowerCase();
     console.log(`→ Provision ${p.name} <${email}>`);
 
     let teamId: string | null = null;
