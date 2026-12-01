@@ -43,6 +43,7 @@ export function OrgBadge({ org, userDisplayName, switchableOrgs, className }: Or
           variant={isCollapsed ? "mark" : "wordmark"}
           height={isCollapsed ? 36 : 40}
           className={cn(isCollapsed ? "h-9 w-9 object-contain" : "h-10 max-w-full")}
+          priority
         />
       </div>
       <div className={cn(isCollapsed && "md:hidden")}>

@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 
+import { RegistrationPhoto } from "@/components/dashboard/registration-photo";
 import { Icon } from "@/components/ui/icon";
 import type { ImpactStory } from "@/lib/impact-stories";
+import { REGISTRATION_STORY_PHOTO_SIZES } from "@/lib/media/registration-photo";
 import { cn } from "@/lib/utils";
 
 const ROTATION_MS = 8000;
@@ -15,13 +17,11 @@ function StoryVisual({ story }: { story: ImpactStory }) {
   if (story.imageUrl) {
     return (
       <span className={storyVisualClassName}>
-        <img
+        <RegistrationPhoto
           alt=""
-          aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
-          decoding="async"
-          loading="lazy"
           src={story.imageUrl}
+          sizes={REGISTRATION_STORY_PHOTO_SIZES}
+          className="absolute inset-0 h-full w-full"
         />
         <span
           aria-hidden

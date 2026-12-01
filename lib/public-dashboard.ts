@@ -58,13 +58,44 @@ export async function getPublicDashboardBySlug(
   const period = options.period ?? "all";
   const recentLimit = options.recentLimit ?? DEFAULT_RECENT_LIMIT;
 
-  const { data: totals } = await supabase
+  // Kick off share_slug queries immediately; gate only on totals for org_id.
+  const totalsPromise = supabase
     .from("public_dashboard_totals")
     .select(
       "org_id, share_slug, org_name, eod_baseline_kg, eod_baseline_date, co2_saved_kg, registration_count, active_user_count, eod_days_gained, social_score_total",
     )
     .eq("share_slug", slug)
     .maybeSingle();
+
+  const teamRowsPromise = supabase
+    .from("public_team_breakdown")
+    .select("team_id, team_name, co2_saved_kg, registration_count, social_score_total")
+    .eq("share_slug", slug);
+
+  const categoryRowsPromise = supabase
+    .from("public_category_breakdown")
+    .select(
+      "category_id, category_name, category_color, co2_saved_kg, registration_count, social_score_total",
+    )
+    .eq("share_slug", slug);
+
+  const timeseriesRowsPromise = supabase
+    .from("public_dashboard_timeseries")
+    .select("week_start, co2_saved_kg, registration_count, social_score_total")
+    .eq("share_slug", slug)
+    .order("week_start", { ascending: true });
+
+  const recentRowsPromise = supabase
+    .from("public_recent_registrations")
+    .select(
+      "registration_id, happened_on, created_at, quantity, social_quantity, note, photo_path, co2_kg_cached, social_score_cached, intervention_name, intervention_eco_unit, intervention_social_unit, team_name, category_name, category_color, category_default_photo_path",
+    )
+    .eq("share_slug", slug)
+    .order("happened_on", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(recentLimit);
+
+  const { data: totals } = await totalsPromise;
 
   if (!totals?.org_id) {
     return null;
@@ -85,30 +116,10 @@ export async function getPublicDashboardBySlug(
       .select("name, description, mission_short, impact_disclaimer")
       .eq("id", orgId)
       .maybeSingle(),
-    supabase
-      .from("public_team_breakdown")
-      .select("team_id, team_name, co2_saved_kg, registration_count, social_score_total")
-      .eq("share_slug", slug),
-    supabase
-      .from("public_category_breakdown")
-      .select(
-        "category_id, category_name, category_color, co2_saved_kg, registration_count, social_score_total",
-      )
-      .eq("share_slug", slug),
-    supabase
-      .from("public_dashboard_timeseries")
-      .select("week_start, co2_saved_kg, registration_count, social_score_total")
-      .eq("share_slug", slug)
-      .order("week_start", { ascending: true }),
-    supabase
-      .from("public_recent_registrations")
-      .select(
-        "registration_id, happened_on, created_at, quantity, social_quantity, note, photo_path, co2_kg_cached, social_score_cached, intervention_name, intervention_eco_unit, intervention_social_unit, team_name, category_name, category_color, category_default_photo_path",
-      )
-      .eq("share_slug", slug)
-      .order("happened_on", { ascending: false })
-      .order("created_at", { ascending: false })
-      .limit(recentLimit),
+    teamRowsPromise,
+    categoryRowsPromise,
+    timeseriesRowsPromise,
+    recentRowsPromise,
   ]);
 
   const snapshot = buildPublicDashboardSnapshot({

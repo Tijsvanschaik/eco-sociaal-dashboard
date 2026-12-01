@@ -1,7 +1,9 @@
 import Link from "next/link";
 
+import { RegistrationPhoto } from "@/components/dashboard/registration-photo";
 import { RegistrationPlaceholder } from "@/components/dashboard/registration-placeholder";
 import { Icon } from "@/components/ui/icon";
+import { REGISTRATION_CARD_PHOTO_SIZES } from "@/lib/media/registration-photo";
 import { cn } from "@/lib/utils";
 
 export type RegistrationCardData = {
@@ -112,11 +114,11 @@ export function RegistrationCard({
         )}
       >
         {photoUrl ? (
-          <img
+          <RegistrationPhoto
             alt={interventionLabel}
             src={photoUrl}
-            className="h-full w-full object-cover"
-            loading="lazy"
+            sizes={REGISTRATION_CARD_PHOTO_SIZES}
+            className="h-full w-full"
           />
         ) : (
           <RegistrationPlaceholder color={categoryColor} id={id} />

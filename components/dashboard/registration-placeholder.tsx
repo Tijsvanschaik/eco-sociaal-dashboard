@@ -1,4 +1,8 @@
+import Image from "next/image";
+
+import { RegistrationPhoto } from "@/components/dashboard/registration-photo";
 import { REGISTRATION_BRAND_FALLBACK_SRC } from "@/lib/categories/default-photo";
+import { REGISTRATION_CARD_PHOTO_SIZES } from "@/lib/media/registration-photo";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,13 +27,11 @@ export function RegistrationPlaceholder({
       <div
         className={cn("relative h-full w-full overflow-hidden bg-surface-container-low", className)}
       >
-        <img
+        <RegistrationPhoto
           alt=""
-          aria-hidden
-          className="h-full w-full object-cover"
-          decoding="async"
-          loading="lazy"
           src={defaultPhotoUrl}
+          sizes={REGISTRATION_CARD_PHOTO_SIZES}
+          className="h-full w-full"
         />
         <div
           aria-hidden
@@ -61,13 +63,14 @@ export function RegistrationPlaceholder({
         }}
       />
       <div className="absolute inset-0 flex items-center justify-center p-6">
-        <img
+        <Image
           alt=""
           aria-hidden
-          className="h-[42%] max-h-24 w-auto max-w-[55%] object-contain opacity-90"
-          decoding="async"
-          loading="lazy"
           src={REGISTRATION_BRAND_FALLBACK_SRC}
+          width={160}
+          height={160}
+          sizes="96px"
+          className="h-[42%] max-h-24 w-auto max-w-[55%] object-contain opacity-90"
         />
       </div>
       <div

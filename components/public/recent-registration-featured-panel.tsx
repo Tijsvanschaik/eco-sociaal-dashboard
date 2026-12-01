@@ -15,6 +15,7 @@ export function RecentRegistrationFeaturedPanel({
     <RegistrationFeaturedHero
       recentMeta={{ index, total: totalRecent }}
       registration={registration}
+      priority={index === 0}
     />
   );
 }

@@ -7,8 +7,8 @@ import { REGISTRATION_BRAND_FALLBACK_SRC } from "@/lib/categories/default-photo"
 describe("<RegistrationPlaceholder />", () => {
   it("renders the brand fallback when no category default is set", () => {
     const { container } = render(<RegistrationPlaceholder color="#16a34a" id="abc-123" />);
-    const img = container.querySelector(`img[src="${REGISTRATION_BRAND_FALLBACK_SRC}"]`);
-    expect(img).toBeTruthy();
+    expect(container.querySelector("img")).toBeTruthy();
+    expect(container.innerHTML).toContain("beeldmerk-ecosociaal-groen");
     expect(container.innerHTML).not.toContain("picsum.photos");
   });
 
@@ -20,8 +20,9 @@ describe("<RegistrationPlaceholder />", () => {
         id="abc-123"
       />,
     );
-    const img = container.querySelector('img[src="/assets/category-defaults/energie.jpg"]');
-    expect(img).toBeTruthy();
-    expect(container.querySelector(`img[src="${REGISTRATION_BRAND_FALLBACK_SRC}"]`)).toBeNull();
+    expect(container.querySelector("img")).toBeTruthy();
+    expect(container.innerHTML).toContain("category-defaults");
+    expect(container.innerHTML).toContain("energie");
+    expect(container.innerHTML).not.toContain(REGISTRATION_BRAND_FALLBACK_SRC.slice(1));
   });
 });

@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { Icon } from "@/components/ui/icon";
-import { SafeMarkdown } from "@/components/ui/safe-markdown";
+import { LazySafeMarkdown } from "@/components/ui/lazy-safe-markdown";
 import { cn } from "@/lib/utils";
 
 const lineClampClassName: Record<number, string> = {
@@ -59,7 +59,7 @@ export function ExpandableMarkdown({
         ref={contentRef}
         className={cn(!expanded && clampClassName, !expanded && "overflow-hidden")}
       >
-        <SafeMarkdown className={className} content={content} />
+        <LazySafeMarkdown className={className} content={content} />
       </div>
       {canExpand ? (
         <button

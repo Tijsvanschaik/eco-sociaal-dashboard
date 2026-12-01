@@ -8,13 +8,20 @@ type LogoProps = {
   title?: string;
   /** White wordmark for dark / primary surfaces. */
   variant?: "green" | "white";
+  /** Only for above-the-fold LCP candidates (welcome band / login). */
+  priority?: boolean;
 };
 
 /**
  * ECO SOCIAAL wordmark for product chrome (header / login).
  * CFTF branding is intentionally removed from the product UI.
  */
-export function Logo({ title = "EcoSociaal", className, variant = "green" }: LogoProps) {
+export function Logo({
+  title = "EcoSociaal",
+  className,
+  variant = "green",
+  priority = false,
+}: LogoProps) {
   const src =
     variant === "white" ? "/brand/logo-ecosociaal-wit.png" : "/brand/logo-ecosociaal-groen.png";
 
@@ -24,7 +31,8 @@ export function Logo({ title = "EcoSociaal", className, variant = "green" }: Log
       alt={title || ""}
       width={280}
       height={64}
-      priority
+      sizes="280px"
+      priority={priority}
       className={cn("block h-8 w-auto", className)}
       aria-hidden={title ? undefined : true}
     />
@@ -40,10 +48,17 @@ type LevMarkProps = {
    * collapsed sidebar rails.
    */
   variant?: "wordmark" | "mark";
+  /** Only for above-the-fold chrome (sidebar top). Footer should leave this off. */
+  priority?: boolean;
 };
 
 /** LEVgroep brand for light chrome (sidebar top, footers, afzender). */
-export function LevFooterMark({ className, height = 40, variant = "wordmark" }: LevMarkProps) {
+export function LevFooterMark({
+  className,
+  height = 40,
+  variant = "wordmark",
+  priority = false,
+}: LevMarkProps) {
   const isMark = variant === "mark";
   return (
     <Image
@@ -53,7 +68,7 @@ export function LevFooterMark({ className, height = 40, variant = "wordmark" }: 
       height={height}
       className={cn("block w-auto", className)}
       style={{ height }}
-      priority
+      priority={priority}
       unoptimized
     />
   );
