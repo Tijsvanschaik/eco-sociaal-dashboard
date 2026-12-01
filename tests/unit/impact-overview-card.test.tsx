@@ -45,7 +45,7 @@ describe("<ImpactOverviewCard />", () => {
         teamBreakdown={[
           makeTeam(
             "team-a",
-            "LEV Helmond",
+            "LEVgroep Helmond",
             3_000,
             [
               { color: "#3b82f6", interventionId: "bike", kg: 2_000, socialKg: 40 },
@@ -74,7 +74,7 @@ describe("<ImpactOverviewCard />", () => {
       screen.getByText(/Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen/i),
     ).toBeInTheDocument();
     expect(screen.getByText("4.200")).toBeInTheDocument();
-    expect(screen.getByText("LEV Helmond")).toBeInTheDocument();
+    expect(screen.getByText("LEVgroep Helmond")).toBeInTheDocument();
     expect(screen.getByText("LEV Asten")).toBeInTheDocument();
     expect(screen.getByTitle("3.000 kg CO₂")).toBeInTheDocument();
     expect(screen.getByTitle("40 punten")).toBeInTheDocument();
@@ -154,7 +154,7 @@ describe("<ImpactOverviewCard />", () => {
         totalSocialScore={0}
         periodLabel="2026"
         teamLinkBase="/lev-groep/teams"
-        teamBreakdown={[makeTeam("team-a", "LEV Helmond", 100)]}
+        teamBreakdown={[makeTeam("team-a", "LEVgroep Helmond", 100)]}
       />,
     );
 

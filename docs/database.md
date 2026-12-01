@@ -19,11 +19,12 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 | `supabase/sql/0011_lev_social_metrics.sql` | Goedgekeurde LEV sociale metrics (review 2026-05-26): `social_unit = personen`, factoren ADR 0007 per interventienaam, herbereken cache |
 | `supabase/sql/0012_org_profile_content.sql` | `mission_short`, `impact_disclaimer`, bucket `org-logos` |
 | `supabase/sql/0013_lev_dashboard_profile_copy.sql` | LEV dashboard-profielteksten voor slug `lev-groep` |
-| `supabase/sql/0014_lev_teams_december.sql` | LEV teams december: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal namen ongewijzigd |
+| `supabase/sql/0014_lev_teams_december.sql` | LEV teams december: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre |
 | `supabase/sql/0015_lev_themes_sahar.sql` | Sahar 6 thema’s + `categories.icon_key`; merge Afval; interventie-remap (**geen** `description`) |
 | `supabase/sql/0019_category_default_photos.sql` | `categories.default_photo_path` + public bucket `category-defaults`; LEV seed paths; recent-view kolom |
 | `supabase/sql/0016_intervention_team_scope.sql` | Junction `intervention_teams` + RLS + registrations INSERT vereist ≥1 team-link; lev-groep active×active seed |
 | `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Hernoem 3 interventies naar Sahar PDF/mock-up titels (geen factor-wijziging) |
+| `supabase/sql/0018_lev_team_renames_statusupdate.sql` | Statusupdate 1-dec teamnamen: LEVgroep Helmond, LEVgroep Centraal Kantoor, WIJzer Oirschot |
 | `supabase/sql/runbooks/c0_wipe_lev_registrations.sql` | Optioneel destructief: wipe regs + storage-foto’s voor `lev-groep` (behoudt memberships) |
 | `supabase/sql/9000_seed.sql` | Dev-seed LEV (`lev-groep`): wipe tenant‑stam + ledentabellen; teams + Sahar-thema’s + interventies (ADR 0007) + junction |
 

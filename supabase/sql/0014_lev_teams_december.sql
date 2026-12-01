@@ -9,7 +9,7 @@
 --   - Soft-archive: LEV Asten, LEV Geldrop-Mierlo, LEV Son en Breugel
 --   - Drop team_memberships for those teams (app archiveTeam blocks otherwise)
 --   - Insert LEV Waalre (idempotent)
---   - Keep "WIJzer Oirschot" and "LEV-groep centraal" names as-is (besluit 1 dec)
+--   - Legacy names kept here; final renames in 0018_lev_team_renames_statusupdate.sql
 --
 -- UITVOERING: Plak dit volledig in Supabase -> SQL Editor -> Run.
 --             Idempotent: veilig opnieuw draaien.
@@ -72,6 +72,7 @@ set
 -- where o.slug = 'lev-groep'
 -- order by t.is_archived, t.name;
 --
--- Expected active: LEV Best, LEV Deurne, LEV Helmond, LEV Laarbeek, LEV Nuenen,
---                  LEV Waalre, LEV-groep centraal, WIJzer Oirschot
+-- Expected active after 0014: LEV Best, LEV Deurne, LEV Helmond, LEV Laarbeek,
+--                  LEV Nuenen, LEV Waalre, LEV-groep centraal, WIJzer Oirschot
+-- (Final renames: 0018_lev_team_renames_statusupdate.sql)
 -- Expected archived: LEV Asten, LEV Geldrop-Mierlo, LEV Son en Breugel

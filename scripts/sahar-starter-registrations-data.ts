@@ -43,7 +43,7 @@ export const SAHAR_STARTER_REGISTRATIONS: readonly SaharStarterRegistrationTempl
   {
     interventionName: "Repaircafé: spullen hersteld",
     previousInterventionName: "Repaircafé - hersteld item",
-    teamName: "LEV Helmond",
+    teamName: "LEVgroep Helmond",
     quantity: 5,
     socialQuantity: 1,
     happenedOn: "2026-02-20",
@@ -63,7 +63,7 @@ export const SAHAR_STARTER_REGISTRATIONS: readonly SaharStarterRegistrationTempl
   {
     interventionName: "Taal & Tuin",
     previousInterventionName: "Taal & Tuin",
-    teamName: "LEV Helmond",
+    teamName: "LEVgroep Helmond",
     quantity: 6,
     socialQuantity: 8,
     happenedOn: "2026-05-12",

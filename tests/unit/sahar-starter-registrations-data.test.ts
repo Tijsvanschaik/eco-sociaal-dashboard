@@ -33,7 +33,7 @@ describe("sahar starter registrations (locked)", () => {
       quantity: 6,
       socialQuantity: 8,
       happenedOn: "2026-05-12",
-      teamName: "LEV Helmond",
+      teamName: "LEVgroep Helmond",
     });
   });
 

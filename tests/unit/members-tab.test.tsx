@@ -15,7 +15,7 @@ vi.mock("@/app/(app)/[orgSlug]/beheer/actions", () => ({
 }));
 
 const teams = [
-  { id: "team-1", name: "LEV Helmond" },
+  { id: "team-1", name: "LEVgroep Helmond" },
   { id: "team-2", name: "LEV Eindhoven" },
 ];
 
