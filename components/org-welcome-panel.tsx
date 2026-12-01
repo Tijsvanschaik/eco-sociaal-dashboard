@@ -28,7 +28,7 @@ export type OrgWelcomePanelProps = OrgWelcomeProfile & {
 /**
  * Compact Sahar-style welcome band: stacked ECO SOCIAAL logo + title,
  * mission, and a white methodology disclaimer strip. Decorative mark sits
- * large on the left; copy keeps extra right padding so it never hugs the edge.
+ * large on the right (~70% of band width); copy keeps extra right padding.
  */
 export function OrgWelcomePanel({
   className,
@@ -51,15 +51,15 @@ export function OrgWelcomePanel({
       data-testid="org-welcome-panel"
     >
       <div
-        className="pointer-events-none absolute -left-10 -top-12 h-56 w-56 opacity-40 sm:-left-14 sm:-top-16 sm:h-72 sm:w-72 md:h-80 md:w-80"
+        className="pointer-events-none absolute -bottom-[18%] -right-[8%] top-[-12%] w-[70%] opacity-35"
         aria-hidden
       >
         <Image
           src={WELCOME_GRAPHIC_SRC}
           alt=""
           fill
-          className="object-contain object-left"
-          sizes="(min-width: 768px) 320px, 224px"
+          className="object-contain object-right"
+          sizes="(min-width: 1024px) 70vw, 70vw"
         />
       </div>
 
