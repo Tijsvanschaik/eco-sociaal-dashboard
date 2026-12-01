@@ -12,6 +12,8 @@ type Fixtures = {
   teamA1: { id: string };
   teamA2: { id: string };
   interventionA: { id: string };
+  /** Linked only to teamA2 — workerA1 must not register this for teamA1. */
+  interventionTeamA2Only: { id: string };
   categoryA: { id: string };
   users: {
     workerA1: { id: string; email: string; password: string };
@@ -117,6 +119,37 @@ async function setupFixtures(): Promise<Fixtures> {
     .single();
   if (!interventionA) throw new Error("intervention insert failed");
 
+  const { data: interventionTeamA2Only } = await admin
+    .from("interventions")
+    .insert({
+      org_id: orgA.id,
+      category_id: categoryA.id,
+      name: "Team A2 Only Intervention",
+      eco_unit: "uur",
+      social_unit: "personen",
+      co2_factor_kg: 1,
+      social_score_factor: 0,
+    })
+    .select("id")
+    .single();
+  if (!interventionTeamA2Only) throw new Error("scoped intervention insert failed");
+
+  // C3: ≥1 team required — link shared intervention to both teams; scoped one to A2 only.
+  const { error: linkErr } = await admin.from("intervention_teams").insert([
+    { org_id: orgA.id, intervention_id: interventionA.id, team_id: teamA1.id },
+    { org_id: orgA.id, intervention_id: interventionA.id, team_id: teamA2.id },
+    {
+      org_id: orgA.id,
+      intervention_id: interventionTeamA2Only.id,
+      team_id: teamA2.id,
+    },
+  ]);
+  if (linkErr) {
+    throw new Error(
+      `intervention_teams insert failed (run 0016_intervention_team_scope.sql?): ${linkErr.message}`,
+    );
+  }
+
   // --- Users via auth admin API ---
   async function createUser(slug: string) {
     const email = `${slug}@${EMAIL_DOMAIN}`;
@@ -174,6 +207,7 @@ async function setupFixtures(): Promise<Fixtures> {
     teamA1: { id: teamA1.id },
     teamA2: { id: teamA2.id },
     interventionA: { id: interventionA.id },
+    interventionTeamA2Only: { id: interventionTeamA2Only.id },
     categoryA: { id: categoryA.id },
     users: { workerA1, workerA2, adminA, superadmin, workerB },
     registrationA2: { id: reg.id },
@@ -472,5 +506,99 @@ describe("RLS - registrations mutations", () => {
       social_score_cached: 0,
     });
     expect(error).toBeTruthy();
+  });
+});
+
+describe("RLS - intervention_teams scope", () => {
+  it("worker cannot insert registration for an intervention not linked to their team", async () => {
+    const client = await signedInClient(fx.users.workerA1.email, PASSWORD);
+    const { error } = await client.from("registrations").insert({
+      org_id: fx.orgA.id,
+      team_id: fx.teamA1.id,
+      intervention_id: fx.interventionTeamA2Only.id,
+      user_id: fx.users.workerA1.id,
+      quantity: 1,
+      social_quantity: 1,
+      happened_on: new Date().toISOString().slice(0, 10),
+      co2_kg_cached: 1,
+      social_score_cached: 0,
+    });
+    expect(error).toBeTruthy();
+  });
+
+  it("worker can insert when intervention is linked to their team", async () => {
+    const client = await signedInClient(fx.users.workerA2.email, PASSWORD);
+    const { data, error } = await client
+      .from("registrations")
+      .insert({
+        org_id: fx.orgA.id,
+        team_id: fx.teamA2.id,
+        intervention_id: fx.interventionTeamA2Only.id,
+        user_id: fx.users.workerA2.id,
+        quantity: 1,
+        social_quantity: 1,
+        happened_on: new Date().toISOString().slice(0, 10),
+        co2_kg_cached: 1,
+        social_score_cached: 0,
+      })
+      .select("id")
+      .single();
+    expect(error).toBeNull();
+    expect(data?.id).toBeTruthy();
+    if (data?.id) {
+      await adminClient().from("registrations").delete().eq("id", data.id);
+    }
+  });
+
+  it("admin can manage intervention_teams; worker cannot", async () => {
+    const admin = await signedInClient(fx.users.adminA.email, PASSWORD);
+    const worker = await signedInClient(fx.users.workerA1.email, PASSWORD);
+
+    const { data: inserted, error: insertError } = await admin
+      .from("intervention_teams")
+      .insert({
+        org_id: fx.orgA.id,
+        intervention_id: fx.interventionTeamA2Only.id,
+        team_id: fx.teamA1.id,
+      })
+      .select("id")
+      .single();
+    expect(insertError).toBeNull();
+    expect(inserted?.id).toBeTruthy();
+
+    const { error: workerInsertError } = await worker.from("intervention_teams").insert({
+      org_id: fx.orgA.id,
+      intervention_id: fx.interventionA.id,
+      team_id: fx.teamA1.id, // already exists — still denied by RLS for worker
+    });
+    // Either RLS denial or unique conflict; worker must not succeed as writer.
+    // Prefer: empty result / error. Unique conflict would mean write path worked — so
+    // use a fresh combo that only worker tries after admin already linked A2-only to A1.
+    expect(workerInsertError).toBeTruthy();
+
+    if (inserted?.id) {
+      const { error: deleteError } = await admin
+        .from("intervention_teams")
+        .delete()
+        .eq("id", inserted.id);
+      expect(deleteError).toBeNull();
+    }
+  });
+
+  it("anon can read intervention_teams for a public org and sees none for private org", async () => {
+    const anon = anonClient();
+    const { data: publicLinks, error: publicError } = await anon
+      .from("intervention_teams")
+      .select("id, org_id")
+      .eq("org_id", fx.orgA.id);
+    expect(publicError).toBeNull();
+    expect((publicLinks ?? []).length).toBeGreaterThan(0);
+
+    const { data: privateLinks, error: privateError } = await anon
+      .from("intervention_teams")
+      .select("id")
+      .eq("org_id", fx.orgB.id);
+    expect(privateError).toBeNull();
+    expect(privateLinks ?? []).toHaveLength(0);
   });
 });

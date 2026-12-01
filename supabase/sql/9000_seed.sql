@@ -2,15 +2,17 @@
 -- 9000_seed.sql
 -- Eco-sociaal Dashboard - dev seed for LEV Groep.
 --
--- Datum:          2026-05-16 (destructieve tenant-reset voor `lev-groep`)
--- Afhankelijkheden: 0001_init.sql … 0009_eco_social_units.sql
+-- Datum:          2026-12-01 (Sahar themes + Waalre; was 2026-05-16)
+-- Afhankelijkheden: 0001_init.sql … 0016_intervention_team_scope.sql
 -- Doel:           Stamdata LEV Groep: organisatie‑rij aanmaken/indien niet
 --                 bestaat, daarna voor slug `lev-groep` ALLE gekoppelde
 --                 registrations / memberships / team_memberships /
---                 interventions / categories / teams wissen en opnieuw 10 teams,
---                 6 thema‑categorieen en alle interventies (ADR 0007) laden.
+--                 intervention_teams / interventions / categories / teams
+--                 wissen en opnieuw 8 actieve + 3 archived teams,
+--                 6 Sahar-thema's + interventies (ADR 0007) + junction links.
 --
 -- Verantwoording: docs/decisions/0007-lev-intervention-impact-factors.md
+--                 docs/decisions/0014-intervention-team-scope.md
 --
 -- LET OP DESTRUCTIEF voor tenant `lev-groep`:
 --   Verwijdert alle registraties en alle org‑ledentabellen‑rijen voor die org.
@@ -19,12 +21,14 @@
 --   draait (service role).
 --
 -- BUCKET: oude foto‑objects onder `storage.objects` worden niet automatisch
---         gewist bij registration deletes — desgewenst handmatig opruimen.
+--         gewist bij registration deletes — desgewenst handmatig opruimen
+--         (zie runbooks/c0_wipe_lev_registrations.sql).
 --
 -- LET OP: `public_share_enabled = true` hier AAN voor development‑routes.
 --
 -- UITVOERING: Één blok in SQL Editor voor een dev/dummy‑omgeving. Andere orgs in
 --             dezelfde database worden niet aangeraakt.
+--             NOOIT op staging/prod met live users (wist memberships).
 -- =============================================================================
 
 
@@ -35,7 +39,7 @@ insert into public.organizations (name, slug, public_share_enabled, public_share
                                   eod_baseline_kg, eod_baseline_date,
                                   mission_short, description, impact_disclaimer)
 values (
-  'LEV Groep',
+  'LEVgroep',
   'lev-groep',
   true,
   'lev-groep',
@@ -72,6 +76,11 @@ using public.organizations as o
 where o.slug = 'lev-groep'
   and r.org_id = o.id;
 
+delete from public.intervention_teams as it
+using public.organizations as o
+where o.slug = 'lev-groep'
+  and it.org_id = o.id;
+
 delete from public.team_memberships as tm
 using public.organizations as o
 where o.slug = 'lev-groep'
@@ -99,45 +108,48 @@ where o.slug = 'lev-groep'
 
 
 -- -----------------------------------------------------------------------------
--- 3. Teams
+-- 3. Teams (actief + gearchiveerd voor historie/fixtures)
 -- -----------------------------------------------------------------------------
 with org as (select id from public.organizations where slug = 'lev-groep')
-insert into public.teams (org_id, name)
-select org.id, team.name
+insert into public.teams (org_id, name, is_archived)
+select org.id, team.name, team.is_archived
 from org
 cross join (values
-  ('LEV Asten'),
-  ('LEV Best'),
-  ('LEV Deurne'),
-  ('LEV Geldrop-Mierlo'),
-  ('LEV Helmond'),
-  ('LEV Laarbeek'),
-  ('LEV Nuenen'),
-  ('LEV Son en Breugel'),
-  ('WIJzer Oirschot'),
-  ('LEV-groep centraal')
-) as team(name);
+  -- Active (Sahar / december pilot)
+  ('LEV Best',            false),
+  ('LEV Deurne',          false),
+  ('LEV Helmond',         false),
+  ('LEV Laarbeek',        false),
+  ('LEV Nuenen',          false),
+  ('LEV Waalre',          false),
+  ('WIJzer Oirschot',     false),  -- naam ongewijzigd (besluit 1 dec)
+  ('LEV-groep centraal',  false),  -- naam ongewijzigd (besluit 1 dec)
+  -- Archived (pilot removed; keep rows so soft-archive semantics match live)
+  ('LEV Asten',           true),
+  ('LEV Geldrop-Mierlo',  true),
+  ('LEV Son en Breugel',  true)
+) as team(name, is_archived);
 
 
 -- -----------------------------------------------------------------------------
--- 4. Categorieen — zes LEV-thema's (kleuren uit ADR voor visueel onderscheid)
+-- 4. Categorieën — zes Sahar-thema's (+ icon_key; geen description)
 -- -----------------------------------------------------------------------------
 with org as (select id from public.organizations where slug = 'lev-groep')
-insert into public.categories (org_id, name, color)
-select org.id, c.name, c.color
+insert into public.categories (org_id, name, color, icon_key)
+select org.id, c.name, c.color, c.icon_key
 from org
 cross join (values
-  ('Afval & Scheiding',          '#78716c'),
-  ('Duurzame Mobiliteit',        '#2563eb'),
-  ('Energie & Besparing',        '#ea580c'),
-  ('Groen & Leefomgeving',       '#16a34a'),
-  ('Hergebruik & Circulair',     '#0d9488'),
-  ('Ontmoeting & Bewustwording', '#a855f7')
-) as c(name, color);
+  ('Energie',                       '#ea580c', 'energie'),
+  ('Klimaatadaptatie',              '#16a34a', 'klimaat'),
+  ('Afval & hergebruik',            '#0d9488', 'afval'),
+  ('Mobiliteit',                    '#2563eb', 'mobiliteit'),
+  ('Kennis delen en bewustwording', '#7c3aed', 'kennis'),
+  ('Gezond leven',                  '#059669', 'gezond')
+) as c(name, color, icon_key);
 
 
 -- -----------------------------------------------------------------------------
--- 5. Interventies — factor-defaults conform ADR 0007
+-- 5. Interventies — factor-defaults conform ADR 0007, Sahar-thema-mapping
 -- -----------------------------------------------------------------------------
 with org as (
   select id from public.organizations where slug = 'lev-groep'
@@ -166,56 +178,72 @@ select
   iv.social_factor
 from cats
 join (values
-  -- Energie & Besparing
-  ('Energie & Besparing', 'Energiecoach (contactuur)',                                  'uur',      3.050,   1.220),
-  ('Energie & Besparing', 'Kierenjagers (tochtafdichting / handwerk)',                     'uur',      3.550,   1.130),
-  ('Energie & Besparing', 'Energie-inloopspreekuur',                                       'uur',      2.600,   1.060),
-  ('Energie & Besparing', 'Lezing over energie',                                          'stuk',    18.000,   0.930),
-  ('Energie & Besparing', 'Ondersteuning Mijn Huis Past',                                  'uur',      3.100,   1.040),
-  ('Energie & Besparing', 'Energieadvies / energiebesparing voor bewoners',                'uur',      3.350,   1.190),
-  -- Groen & Leefomgeving
-  ('Groen & Leefomgeving', 'Geveltuintjes aanleggen',                                      'uur',      0.550,   1.330),
-  ('Groen & Leefomgeving', 'Vergroenen buurt, wijk of schoolplein',                         'uur',      0.650,   1.330),
-  ('Groen & Leefomgeving', 'Tegels wippen / vergroenen oprit',                            'uur',      1.050,   1.140),
-  ('Groen & Leefomgeving', 'Moestuin / buurttuin (mede-/ondersteuning)',                   'uur',      0.450,   1.520),
-  ('Groen & Leefomgeving', 'Ondersteunen groeninitiatieven',                               'uur',      0.550,   1.520),
-  ('Groen & Leefomgeving', 'Stationspark / buurtgroenproject',                             'uur',      0.550,   1.280),
-  -- Hergebruik & Circulair
-  ('Hergebruik & Circulair', 'Repaircafé - hersteld item',                                 'stuk',     6.500,   1.040),
-  ('Hergebruik & Circulair', 'Kledingruil / kledingmarkt - item geruild',                 'stuk',     3.200,   1.140),
-  ('Hergebruik & Circulair', 'Kledingatelier / naaiatelier',                               'uur',      2.250,   1.330),
-  ('Hergebruik & Circulair', 'Kledingbank - item uitgifte',                                 'stuk',     4.250,   1.440),
-  ('Hergebruik & Circulair', 'Speelgoedruilkast - item',                                    'stuk',     2.000,   1.040),
-  ('Hergebruik & Circulair', 'Hergebruik materialen',                                      'kg',       4.800,   1.040),
-  -- Ontmoeting & Bewustwording
-  ('Ontmoeting & Bewustwording', 'Opruimactie',                                             'uur',      1.400,   1.320),
-  ('Ontmoeting & Bewustwording', 'Taal & Tuin',                                             'uur',      0.350,   1.820),
-  ('Ontmoeting & Bewustwording', 'Duurzame buurtactiviteit',                                'uur',      0.750,   1.520),
-  ('Ontmoeting & Bewustwording', 'Buurtcamping - duurzame activiteit (uren inzet)',         'uur',      0.620,   1.820),
-  ('Ontmoeting & Bewustwording', 'Bewustwordingsactiviteit',                                'uur',      0.450,   1.520),
-  ('Ontmoeting & Bewustwording', 'Workshop / bijeenkomst duurzaamheid',                     'uur',      0.950,   1.380),
-  ('Ontmoeting & Bewustwording', 'Verbindend duurzaam bewonersinitiatief',                   'uur',      0.540,   1.740),
-  -- Duurzame Mobiliteit
-  ('Duurzame Mobiliteit', 'Deelmobiliteit (km ipv auto)',                                    'km',       0.170,   0.340),
-  ('Duurzame Mobiliteit', 'Teamfietsen (km ipv auto)',                                     'km',       0.170,   0.480),
-  ('Duurzame Mobiliteit', 'Bakfiets inzet (km ipv auto)',                                   'km',       0.170,   0.430),
-  ('Duurzame Mobiliteit', 'Bewoners aanmoedigen duurzaam vervoer',                         'km',       0.170,   0.620),
-  -- Afval & Scheiding
-  ('Afval & Scheiding', 'Afval scheiden op kantoor (actie-uren)',                         'uur',      2.080,   0.840),
-  ('Afval & Scheiding', 'Afvalscheiding bij bewonersinitiatief',                             'uur',      1.750,   1.320),
-  ('Afval & Scheiding', 'Bewustmaking afval tijdens evenement',                            'stuk',    10.000,   1.260),
-  ('Afval & Scheiding', 'Zwerfafvalactie',                                                 'uur',      1.310,   1.220)
+  -- Energie
+  ('Energie', 'Gesprek met energiecoach',                                     'uur',      3.050,   1.220),
+  ('Energie', 'Kierenjagers (tochtafdichting / handwerk)',                     'uur',      3.550,   1.130),
+  ('Energie', 'Energie-inloopspreekuur',                                       'uur',      2.600,   1.060),
+  ('Energie', 'Ondersteuning Mijn Huis Past',                                  'uur',      3.100,   1.040),
+  ('Energie', 'Energieadvies / energiebesparing voor bewoners',                'uur',      3.350,   1.190),
+  -- Klimaatadaptatie (was Groen & Leefomgeving)
+  ('Klimaatadaptatie', 'Geveltuintjes aanleggen',                              'uur',      0.550,   1.330),
+  ('Klimaatadaptatie', 'Vergroenen buurt, wijk of schoolplein',                 'uur',      0.650,   1.330),
+  ('Klimaatadaptatie', 'Tegels wippen / vergroenen oprit',                    'uur',      1.050,   1.140),
+  ('Klimaatadaptatie', 'Moestuin / buurttuin (mede-/ondersteuning)',           'uur',      0.450,   1.520),
+  ('Klimaatadaptatie', 'Ondersteunen groeninitiatieven',                       'uur',      0.550,   1.520),
+  ('Klimaatadaptatie', 'Stationspark / buurtgroenproject',                     'uur',      0.550,   1.280),
+  -- Afval & hergebruik (merge Hergebruik + Afval)
+  ('Afval & hergebruik', 'Repaircafé: spullen hersteld',                       'stuk',     6.500,   1.040),
+  ('Afval & hergebruik', 'Kledingruil / kledingmarkt - item geruild',         'stuk',     3.200,   1.140),
+  ('Afval & hergebruik', 'Kledingatelier / naaiatelier',                       'uur',      2.250,   1.330),
+  ('Afval & hergebruik', 'Kledingbank - item uitgifte',                         'stuk',     4.250,   1.440),
+  ('Afval & hergebruik', 'Speelgoedruilkast - item',                            'stuk',     2.000,   1.040),
+  ('Afval & hergebruik', 'Hergebruik materialen',                              'kg',       4.800,   1.040),
+  ('Afval & hergebruik', 'Afval scheiden op kantoor (actie-uren)',             'uur',      2.080,   0.840),
+  ('Afval & hergebruik', 'Afvalscheiding bij bewonersinitiatief',                 'uur',      1.750,   1.320),
+  ('Afval & hergebruik', 'Bewustmaking afval tijdens evenement',                'stuk',    10.000,   1.260),
+  ('Afval & hergebruik', 'Zwerfafvalactie',                                     'uur',      1.310,   1.220),
+  ('Afval & hergebruik', 'Opruimactie',                                         'uur',      1.400,   1.320),
+  -- Mobiliteit
+  ('Mobiliteit', 'Deelmobiliteit (km ipv auto)',                                'km',       0.170,   0.340),
+  ('Mobiliteit', 'Fietsen in plaats van de auto',                             'km',       0.170,   0.480),
+  ('Mobiliteit', 'Bakfiets inzet (km ipv auto)',                               'km',       0.170,   0.430),
+  ('Mobiliteit', 'Bewoners aanmoedigen duurzaam vervoer',                     'km',       0.170,   0.620),
+  -- Kennis delen en bewustwording
+  ('Kennis delen en bewustwording', 'Lezing over energie',                     'stuk',    18.000,   0.930),
+  ('Kennis delen en bewustwording', 'Duurzame buurtactiviteit',                'uur',      0.750,   1.520),
+  ('Kennis delen en bewustwording', 'Buurtcamping - duurzame activiteit (uren inzet)', 'uur', 0.620, 1.820),
+  ('Kennis delen en bewustwording', 'Bewustwordingsactiviteit',                'uur',      0.450,   1.520),
+  ('Kennis delen en bewustwording', 'Workshop / bijeenkomst duurzaamheid',     'uur',      0.950,   1.380),
+  ('Kennis delen en bewustwording', 'Verbindend duurzaam bewonersinitiatief',   'uur',      0.540,   1.740),
+  -- Gezond leven
+  ('Gezond leven', 'Taal & Tuin',                                               'uur',      0.350,   1.820)
 ) as iv(cat_name, name, unit_label, factor, social_factor)
   on iv.cat_name = cats.name;
+
+
+-- -----------------------------------------------------------------------------
+-- 6. Intervention ↔ team links (alle actieve × actieve; ≥1 team verplicht)
+-- -----------------------------------------------------------------------------
+insert into public.intervention_teams (org_id, intervention_id, team_id)
+select i.org_id, i.id, t.id
+from public.organizations as o
+join public.interventions as i
+  on i.org_id = o.id
+ and i.is_archived = false
+join public.teams as t
+  on t.org_id = o.id
+ and t.is_archived = false
+where o.slug = 'lev-groep'
+on conflict (intervention_id, team_id) do nothing;
 
 -- =============================================================================
 -- Einde 9000_seed.sql
 --
 -- Controle-queries (optioneel):
 --   select slug, id from public.organizations where slug = 'lev-groep';
---   select count(*) from public.registrations r
---     join public.organizations o on o.id = r.org_id where o.slug = 'lev-groep';  -- verwacht 0 na wipe
---   select count(*) from public.memberships m
---     join public.organizations o on o.id = m.org_id where o.slug = 'lev-groep';   -- verwacht 0 na wipe
+--   select name, is_archived from public.teams t
+--     join public.organizations o on o.id = t.org_id where o.slug = 'lev-groep';
+--   select name, icon_key from public.categories c
+--     join public.organizations o on o.id = c.org_id where o.slug = 'lev-groep';
 -- Dummy-users opnieuw: `npx tsx scripts/seed-fake-data.ts` (vereist service role).
 -- =============================================================================

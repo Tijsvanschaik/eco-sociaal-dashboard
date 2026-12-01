@@ -13,7 +13,7 @@ const interventions = [
 
 const teams = [
   { id: "team-hel", name: "LEV Helmond" },
-  { id: "team-ast", name: "LEV Asten" },
+  { id: "team-waa", name: "LEV Waalre" },
 ];
 
 describe("buildDashboardSnapshot — teamBreakdown", () => {
@@ -46,7 +46,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
           socialScoreCached: 0,
         },
         {
-          teamId: "team-ast",
+          teamId: "team-waa",
           interventionId: "int-bike",
           userId: "u3",
           co2KgCached: 4,
@@ -85,12 +85,12 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       socialScoreTotal: 0,
     });
 
-    const asten = snapshot.teamBreakdown[1];
-    if (!asten) throw new Error("Asten row missing");
-    expect(asten.name).toBe("LEV Asten");
-    expect(asten.co2SavedKg).toBe(4);
-    expect(asten.socialScoreTotal).toBe(10);
-    expect(asten.segments).toHaveLength(1);
+    const waalre = snapshot.teamBreakdown[1];
+    if (!waalre) throw new Error("Waalre row missing");
+    expect(waalre.name).toBe("LEV Waalre");
+    expect(waalre.co2SavedKg).toBe(4);
+    expect(waalre.socialScoreTotal).toBe(10);
+    expect(waalre.segments).toHaveLength(1);
   });
 
   it("geeft lege teamBreakdown-inhoud wanneer er geen registraties zijn", () => {
@@ -121,7 +121,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       teams,
       registrations: [
         {
-          teamId: "team-ast",
+          teamId: "team-waa",
           interventionId: "int-bike",
           userId: "u1",
           co2KgCached: 100,
@@ -137,7 +137,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Asten", "LEV Helmond"]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Waalre", "LEV Helmond"]);
   });
 
   it("rankt teams met hogere gecombineerde score boven lagere CO2 wanneer sociaal zwaarder weegt", () => {
@@ -148,7 +148,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       teams,
       registrations: [
         {
-          teamId: "team-ast",
+          teamId: "team-waa",
           interventionId: "int-bike",
           userId: "u1",
           co2KgCached: 10,
@@ -164,7 +164,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Asten", "LEV Helmond"]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Waalre", "LEV Helmond"]);
   });
 
   it("bij gelijke gecombineerde score sorteert op hogere CO2 eerst", () => {
@@ -175,7 +175,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       teams,
       registrations: [
         {
-          teamId: "team-ast",
+          teamId: "team-waa",
           interventionId: "int-bike",
           userId: "u1",
           co2KgCached: 40,
@@ -191,6 +191,6 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Helmond", "LEV Asten"]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Helmond", "LEV Waalre"]);
   });
 });

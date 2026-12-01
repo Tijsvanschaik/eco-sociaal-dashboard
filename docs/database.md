@@ -17,7 +17,14 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 | `supabase/sql/0009_eco_social_units.sql` | `eco_unit` + `social_unit` (tekst) op interventies; `social_quantity` op registraties; drop `unit`; reset historische `social_score_cached`; view `public_recent_registrations` |
 | `supabase/sql/0010_fix_intervention_social_units.sql` | Data-fix: `social_unit = personen` waar die gelijk was aan eco-label; herbereken `social_score_cached` (geen wipe users/registraties) |
 | `supabase/sql/0011_lev_social_metrics.sql` | Goedgekeurde LEV sociale metrics (review 2026-05-26): `social_unit = personen`, factoren ADR 0007 per interventienaam, herbereken cache |
-| `supabase/sql/9000_seed.sql` | Dev-seed LEV (`lev-groep`): wipe tenant‑stam + alle registraties/ledentabellen‑rijen voor die org, daarna teams + 6 thema‑categorieën + interventies (ADR 0007) |
+| `supabase/sql/0012_org_profile_content.sql` | `mission_short`, `impact_disclaimer`, bucket `org-logos` |
+| `supabase/sql/0013_lev_dashboard_profile_copy.sql` | LEV dashboard-profielteksten voor slug `lev-groep` |
+| `supabase/sql/0014_lev_teams_december.sql` | LEV teams december: archive Asten/Geldrop-Mierlo/Son en Breugel; add LEV Waalre; WIJzer/centraal namen ongewijzigd |
+| `supabase/sql/0015_lev_themes_sahar.sql` | Sahar 6 thema’s + `categories.icon_key`; merge Afval; interventie-remap (**geen** `description`) |
+| `supabase/sql/0016_intervention_team_scope.sql` | Junction `intervention_teams` + RLS + registrations INSERT vereist ≥1 team-link; lev-groep active×active seed |
+| `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Hernoem 3 interventies naar Sahar PDF/mock-up titels (geen factor-wijziging) |
+| `supabase/sql/runbooks/c0_wipe_lev_registrations.sql` | Optioneel destructief: wipe regs + storage-foto’s voor `lev-groep` (behoudt memberships) |
+| `supabase/sql/9000_seed.sql` | Dev-seed LEV (`lev-groep`): wipe tenant‑stam + ledentabellen; teams + Sahar-thema’s + interventies (ADR 0007) + junction |
 
 ## Schema (export)
 
@@ -32,8 +39,9 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 - **memberships** (`id` pk, `org_id` fk, `user_id` fk -> `auth.users`, `role`, `created_at`; uniek op `(org_id, user_id)`)
 - **teams** (`id` pk, `org_id` fk, `name`, `is_archived`, timestamps; uniek op `(org_id, name)` en `(org_id, id)` voor composite FK)
 - **team_memberships** (`id` pk, `org_id` fk, `team_id` fk, `user_id` fk, `created_at`; uniek op `(team_id, user_id)`)
-- **categories** (`id` pk, `org_id` fk, `name`, `color` `#RRGGBB`, `is_archived`, timestamps; uniek op `(org_id, name)`)
+- **categories** (`id` pk, `org_id` fk, `name`, `color` `#RRGGBB`, **`icon_key`** (nullable text, stable theme key), `is_archived`, timestamps; uniek op `(org_id, name)`). **Geen** `description`-kolom.
 - **interventions** (`id` pk, `org_id` fk, `category_id` fk via `(org_id, category_id) -> categories(org_id, id)`, `name`, **`eco_unit`** (tekst, 1–40 tekens), **`social_unit`** (tekst), `co2_factor_kg`, **`social_score_factor`** (≥ 0), `is_archived`, timestamps; uniek op `(org_id, name)`)
+- **intervention_teams** (`id` pk, `org_id` fk, `intervention_id` + `team_id` als composite FKs naar `(org_id, *)`, `created_at`; uniek op `(intervention_id, team_id)`). Scoping: **≥1 team verplicht** om te registreren (lege junction ≠ org-wide). Zie ADR 0014.
 - **registrations** (`id` pk, `org_id` fk, `team_id` + `intervention_id` als composite FKs naar `(org_id, *)`, `user_id` fk, **`quantity`** (eco, > 0), **`social_quantity`** (≥ 0), `happened_on`, `photo_path`, `note`, `co2_kg_cached`, **`social_score_cached`** (≥ 0), timestamps)
 
 Waarom composite FKs op `registrations`: ze garanderen dat team en intervention uit dezelfde org komen als `registrations.org_id`, zonder cross-tenant leak.
@@ -51,9 +59,12 @@ erDiagram
   organizations ||--o{ memberships : has
   organizations ||--o{ categories : has
   organizations ||--o{ interventions : has
+  organizations ||--o{ intervention_teams : has
   organizations ||--o{ teams : has
   organizations ||--o{ registrations : has
   categories ||--o{ interventions : groups
+  interventions ||--o{ intervention_teams : scoped_to
+  teams ||--o{ intervention_teams : allows
   teams ||--o{ team_memberships : has
   teams ||--o{ registrations : for
   interventions ||--o{ registrations : of
@@ -92,6 +103,7 @@ erDiagram
     uuid org_id FK
     text name
     text color
+    text icon_key
     bool is_archived
   }
   interventions {
@@ -104,6 +116,12 @@ erDiagram
     numeric co2_factor_kg
     numeric social_score_factor
     bool is_archived
+  }
+  intervention_teams {
+    uuid id PK
+    uuid org_id FK
+    uuid intervention_id FK
+    uuid team_id FK
   }
   registrations {
     uuid id PK
@@ -134,6 +152,7 @@ Helper-functies (`security definer`, bypassen RLS op `memberships` om recursie t
 - `app_is_admin(org_id)` — `memberships.user_id = auth.uid() and role = 'admin'`
 - `app_is_in_team(team_id)` — `team_memberships.user_id = auth.uid()`
 - `app_is_superadmin()` — `platform_admins.user_id = auth.uid()`
+- `app_intervention_allowed_for_team(intervention_id, team_id)` — junction-rij bestaat in `intervention_teams`
 
 | Tabel | SELECT | INSERT | UPDATE | DELETE |
 | --- | --- | --- | --- | --- |
@@ -144,7 +163,8 @@ Helper-functies (`security definer`, bypassen RLS op `memberships` om recursie t
 | `team_memberships` | member or superadmin | admin | admin | admin |
 | `categories` | member or superadmin; anon als org publiek | admin | admin | admin |
 | `interventions` | member or superadmin; anon als org publiek | admin | admin | admin |
-| `registrations` | member or superadmin; anon (aggregate-kolommen) als org publiek | admin OR (member+team-lid+self) | owner OR admin | owner OR admin |
+| `intervention_teams` | member or superadmin; anon als org publiek | admin | admin | admin |
+| `registrations` | member or superadmin; anon (aggregate-kolommen) als org publiek | (admin OR member+team-lid+self) **AND** `app_intervention_allowed_for_team` | owner OR admin | owner OR admin |
 
 Anon-kolombeperking op `registrations`: `revoke select on registrations from anon` + `grant select (id, org_id, team_id, intervention_id, quantity, happened_on, co2_kg_cached, social_score_cached, created_at)`. `user_id`, `photo_path` en `note` zijn dus nooit publiek.
 
