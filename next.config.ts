@@ -53,6 +53,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Always revalidate the SW script so clients do not stick on a stale
+        // waiter / byte-mismatched worker across deploys.
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          ...securityHeadersApp,
+        ],
+      },
+      {
         source: "/embed/:path*",
         headers: securityHeadersEmbed,
       },

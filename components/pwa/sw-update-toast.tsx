@@ -1,56 +1,60 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useSerwist } from "@serwist/next/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import {
+  activateWaitingWorkerAndReload,
+  shouldShowUpdatePrompt,
+  subscribeToWaitingUpdate,
+} from "@/lib/pwa/sw-update";
 
 export function SwUpdateToast() {
+  const { serwist } = useSerwist();
   const [visible, setVisible] = useState(false);
+  const activatingRef = useRef(false);
+  const activateCleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    if (process.env.NODE_ENV === "development" || !("serviceWorker" in navigator)) {
+    if (process.env.NODE_ENV === "development" || !serwist) {
       return;
     }
 
+    const show = () => setVisible(true);
+    const unsubscribe = subscribeToWaitingUpdate(serwist, show);
+
+    // Catch a waiter that became ready before this effect subscribed to `waiting`.
     let cancelled = false;
-
-    const watchRegistration = (registration: ServiceWorkerRegistration) => {
-      if (registration.waiting) {
-        setVisible(true);
+    void navigator.serviceWorker.getRegistration().then((registration) => {
+      if (
+        !cancelled &&
+        shouldShowUpdatePrompt(registration?.waiting, navigator.serviceWorker.controller)
+      ) {
+        show();
       }
-
-      registration.addEventListener("updatefound", () => {
-        const installing = registration.installing;
-        if (!installing) return;
-
-        installing.addEventListener("statechange", () => {
-          if (
-            !cancelled &&
-            installing.state === "installed" &&
-            navigator.serviceWorker.controller
-          ) {
-            setVisible(true);
-          }
-        });
-      });
-    };
-
-    navigator.serviceWorker.ready.then(watchRegistration).catch(() => {
-      // Service worker unavailable — ignore in UI.
     });
 
     return () => {
       cancelled = true;
+      unsubscribe();
+      activateCleanupRef.current?.();
+      activateCleanupRef.current = null;
     };
-  }, []);
+  }, [serwist]);
 
-  const reload = useCallback(() => {
-    navigator.serviceWorker.ready
-      .then((registration) => {
-        registration.waiting?.postMessage({ type: "SKIP_WAITING" });
-      })
-      .finally(() => {
+  const onRefresh = useCallback(() => {
+    if (!serwist || activatingRef.current) return;
+
+    activatingRef.current = true;
+    setVisible(false);
+
+    activateCleanupRef.current = activateWaitingWorkerAndReload({
+      serwist,
+      reload: () => {
         window.location.reload();
-      });
-  }, []);
+      },
+    });
+  }, [serwist]);
 
   if (!visible) return null;
 
@@ -59,7 +63,7 @@ export function SwUpdateToast() {
       <p className="text-sm text-foreground">Nieuwe versie beschikbaar</p>
       <button
         type="button"
-        onClick={reload}
+        onClick={onRefresh}
         className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
       >
         Ververs

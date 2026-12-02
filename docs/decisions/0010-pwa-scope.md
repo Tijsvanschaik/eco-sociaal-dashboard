@@ -46,6 +46,8 @@ terug op de backlog.
   beginscherm.
 - **Update-UX**: toast “Nieuwe versie beschikbaar” wanneer een wachtende SW
   klaarstaat; gebruiker kiest zelf om te verversen (`skipWaiting: false`).
+  Ververs stuurt `SKIP_WAITING` en herlaadt **één keer** op `controlling`
+  (niet direct na postMessage — dat liet de waiter hangen).
 
 ### Buiten scope v1
 

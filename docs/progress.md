@@ -977,3 +977,13 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
       (eigenaar of org-admin); foto-cleanup
 - [x] Na succes: redirect naar `/activiteiten?verwijderd=1` met NL-feedbackbanner
 - [x] Unit tests schema + edit-form + notice; `docs/progress.md` bijgewerkt
+
+## Fase — ESD-25 PWA update banner stuck (2026-12-02)
+
+- [x] Root cause: `SwUpdateToast` posted `SKIP_WAITING` then immediately
+      `location.reload()` in `.finally()`, racing activate so the waiting
+      worker never claimed — banner reappeared forever after Ververs
+- [x] Fix: Serwist `waiting` → Ververs → `messageSkipWaiting` → one reload on
+      `controlling` (fallback timeout); hide toast while activating; `sw.js`
+      `Cache-Control: no-cache`
+- [x] Unit coverage for update helpers (`tests/unit/sw-update.test.ts`)
