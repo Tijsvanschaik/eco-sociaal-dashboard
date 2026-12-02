@@ -93,7 +93,8 @@ export function KioskSlideshow({
             <div
               aria-hidden={!isActive}
               className={cn(
-                "absolute inset-0 flex min-h-0 flex-col transition-opacity duration-700 ease-in-out",
+                // pb reserves space so absolute slide dots never cover score tiles.
+                "absolute inset-0 flex min-h-0 flex-col pb-8 transition-opacity duration-700 ease-in-out",
                 isActive ? "opacity-100" : "pointer-events-none opacity-0",
               )}
               data-active={isActive}

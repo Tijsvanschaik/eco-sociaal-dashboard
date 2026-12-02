@@ -4,15 +4,21 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ImpactHeroSection } from "@/components/dashboard/impact-hero-section";
-import { useLargeScreenLayout } from "@/components/dashboard/use-fit-list-item-count";
+import {
+  DEFAULT_FIT_LIST_ITEM_COUNT,
+  KIOSK_TEAM_BAR_ROW_GAP_PX,
+  KIOSK_TEAM_BAR_ROW_HEIGHT_PX,
+  TEAM_BAR_ROW_GAP_PX,
+  TEAM_BAR_ROW_HEIGHT_PX,
+  useFitListItemCount,
+  useLargeScreenLayout,
+} from "@/components/dashboard/use-fit-list-item-count";
 import { Icon } from "@/components/ui/icon";
 import type { TeamBreakdownRow } from "@/lib/dashboard";
 import { cn } from "@/lib/utils";
 
 /** Soft mint inset matching dashboard soft fills. */
 const impactInsetPanelClassName = "rounded-[2rem] border-2 border-primary/25 bg-primary-container";
-
-const TOP_TEAMS_COLLAPSED = 5;
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 
@@ -32,8 +38,6 @@ export type ImpactOverviewCardProps = {
   className?: string;
   eodDays: number;
   fitToContainer?: boolean;
-  /** When true (TV/kiosk), always show the full team list. */
-  forceShowAllTeams?: boolean;
   showTeamRanks?: boolean;
   /** Basis-URL voor team drill-down, bijv. `/lev-groep/teams`. */
   teamLinkBase?: string;
@@ -48,7 +52,6 @@ export function ImpactOverviewCard({
   className,
   eodDays: _eodDays,
   fitToContainer = false,
-  forceShowAllTeams = false,
   showTeamRanks = false,
   teamLinkBase,
   teamBreakdown,
@@ -57,7 +60,6 @@ export function ImpactOverviewCard({
   totalCo2Kg,
   totalSocialScore,
 }: ImpactOverviewCardProps) {
-  const [showAllTeams, setShowAllTeams] = useState(false);
   const heroColumnRef = useRef<HTMLDivElement>(null);
   const [heroColumnHeight, setHeroColumnHeight] = useState(0);
   const isLargeScreen = useLargeScreenLayout(!fitToContainer);
@@ -87,14 +89,6 @@ export function ImpactOverviewCard({
     return () => observer.disconnect();
   }, [useHeroHeightMatch]);
 
-  const visibleTeams = useMemo(() => {
-    if (forceShowAllTeams || fitToContainer || showAllTeams) return teamBreakdown;
-    return teamBreakdown.slice(0, TOP_TEAMS_COLLAPSED);
-  }, [fitToContainer, forceShowAllTeams, showAllTeams, teamBreakdown]);
-
-  const hasMoreTeams =
-    !fitToContainer && !forceShowAllTeams && teamBreakdown.length > TOP_TEAMS_COLLAPSED;
-
   const maxCo2Kg = useMemo(
     () => teamBreakdown.reduce((max, team) => Math.max(max, team.co2SavedKg), 0),
     [teamBreakdown],
@@ -108,18 +102,25 @@ export function ImpactOverviewCard({
     <section
       aria-labelledby="impact-overview-heading"
       className={cn(
-        "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card p-6 sm:p-10",
-        fitToContainer && "flex h-full min-h-0 flex-col overflow-hidden",
+        "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card",
+        fitToContainer
+          ? "flex h-full min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5"
+          : "p-6 sm:p-10",
         className,
       )}
     >
       <div
         className={cn(
-          "relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12",
-          fitToContainer && "min-h-0 flex-1",
+          "relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12",
+          fitToContainer
+            ? "min-h-0 flex-1 grid-rows-1 gap-5 lg:items-stretch lg:gap-8"
+            : "lg:items-start",
         )}
       >
-        <div ref={heroColumnRef} className="min-h-0">
+        <div
+          ref={heroColumnRef}
+          className={cn("min-h-0", fitToContainer && "flex h-full min-h-0 flex-col")}
+        >
           <ImpactHeroSection
             fitToContainer={fitToContainer}
             hasData={hasData}
@@ -131,16 +132,12 @@ export function ImpactOverviewCard({
         <TeamBreakdownPanel
           dynamicTeamFit={useHeroHeightMatch}
           fitToContainer={fitToContainer}
-          hasMore={hasMoreTeams}
           matchedHeight={useHeroHeightMatch && heroColumnHeight > 0 ? heroColumnHeight : undefined}
           maxCo2Kg={maxCo2Kg}
           maxSocialScore={maxSocialScore}
-          onToggleShowAll={() => setShowAllTeams((value) => !value)}
-          showAll={showAllTeams}
           teamLinkBase={teamLinkBase}
-          teams={visibleTeams}
+          teams={teamBreakdown}
           showRanks={showTeamRanks}
-          totalTeamCount={teamBreakdown.length}
         />
       </div>
     </section>
@@ -150,38 +147,52 @@ export function ImpactOverviewCard({
 function TeamBreakdownPanel({
   dynamicTeamFit = false,
   fitToContainer = false,
-  hasMore,
   matchedHeight,
   maxCo2Kg,
   maxSocialScore,
-  onToggleShowAll,
-  showAll,
   teamLinkBase,
   teams,
   showRanks,
-  totalTeamCount,
 }: {
   dynamicTeamFit?: boolean;
   fitToContainer?: boolean;
-  hasMore: boolean;
   /** Match the hero column height on desktop (fill, not just cap). */
   matchedHeight?: number;
   maxCo2Kg: number;
   maxSocialScore: number;
-  onToggleShowAll: () => void;
-  showAll: boolean;
   teamLinkBase?: string;
   teams: TeamBreakdownRow[];
   showRanks: boolean;
-  totalTeamCount: number;
 }) {
   const fillMatchedHeight = dynamicTeamFit && matchedHeight != null && matchedHeight > 0;
+  /** Constrain + measure rows whenever the panel has a fixed height (TV or desktop match). */
+  const fitEnabled = fitToContainer || fillMatchedHeight;
+  // Keep gapPx in sync with the Tailwind gap classes on the <ol> below.
+  const gapPx = fitToContainer
+    ? 12 /* gap-3 */
+    : teamLinkBase
+      ? TEAM_BAR_ROW_GAP_PX /* gap-3.5 */
+      : KIOSK_TEAM_BAR_ROW_GAP_PX /* gap-5 */;
+  const itemHeightPx = fitToContainer ? KIOSK_TEAM_BAR_ROW_HEIGHT_PX : TEAM_BAR_ROW_HEIGHT_PX;
+
+  const { containerRef, fitCount } = useFitListItemCount({
+    enabled: fitEnabled,
+    fallbackCount: DEFAULT_FIT_LIST_ITEM_COUNT,
+    gapPx,
+    itemCount: teams.length,
+    itemHeightPx,
+    minCount: 1,
+  });
+
+  // Unconstrained (mobile / stack): show every team; page may scroll.
+  // Constrained (TV / desktop height-match): only rows that fit — no expand UI, no list scroll.
+  const visibleTeams = fitEnabled ? teams.slice(0, fitCount) : teams;
 
   return (
     <div
       className={cn(
-        `flex min-h-0 flex-col gap-5 p-6 sm:p-7 ${impactInsetPanelClassName}`,
-        fitToContainer && "h-full overflow-hidden",
+        `flex min-h-0 flex-col ${impactInsetPanelClassName}`,
+        fitToContainer ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4" : "gap-5 p-6 sm:p-7",
         fillMatchedHeight && "lg:overflow-hidden",
         !fitToContainer && !dynamicTeamFit && "h-full",
       )}
@@ -189,11 +200,21 @@ function TeamBreakdownPanel({
     >
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-card text-primary">
+          <span
+            className={cn(
+              "flex shrink-0 items-center justify-center rounded-full bg-card text-primary",
+              fitToContainer ? "h-9 w-9" : "h-11 w-11",
+            )}
+          >
             <Icon name="groups" filled />
           </span>
           <div className="min-w-0">
-            <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
+            <h3
+              className={cn(
+                "font-extrabold tracking-[-0.02em] text-foreground",
+                fitToContainer ? "text-lg" : "text-xl sm:text-[1.35rem]",
+              )}
+            >
               Teams
             </h3>
           </div>
@@ -220,20 +241,17 @@ function TeamBreakdownPanel({
         </p>
       ) : (
         <div
-          className={cn(
-            "min-h-0",
-            (fillMatchedHeight || fitToContainer) && "flex min-h-0 flex-1 flex-col",
-          )}
+          ref={containerRef}
+          className={cn("min-h-0", fitEnabled && "flex min-h-0 flex-1 flex-col overflow-hidden")}
+          data-testid="teams-fit-list"
         >
           <ol
             className={cn(
               "flex min-h-0 flex-col",
-              teamLinkBase ? "gap-3.5" : "gap-5",
-              (fitToContainer || fillMatchedHeight || showAll) &&
-                "min-h-0 flex-1 overflow-y-auto overscroll-y-contain pr-1",
+              fitToContainer ? "gap-3" : teamLinkBase ? "gap-3.5" : "gap-5",
             )}
           >
-            {teams.map((team, index) => (
+            {visibleTeams.map((team, index) => (
               <TeamBar
                 key={team.id}
                 href={teamLinkBase ? `${teamLinkBase}/${team.id}` : undefined}
@@ -246,17 +264,6 @@ function TeamBreakdownPanel({
           </ol>
         </div>
       )}
-
-      {hasMore ? (
-        <button
-          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-card/80 px-3.5 py-1.5 text-sm font-semibold text-primary transition hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-          onClick={onToggleShowAll}
-          type="button"
-        >
-          <Icon name={showAll ? "expand_less" : "expand_more"} className="text-base" />
-          {showAll ? "Toon minder" : `Toon alle ${integerFormatter.format(totalTeamCount)} teams`}
-        </button>
-      ) : null}
     </div>
   );
 }

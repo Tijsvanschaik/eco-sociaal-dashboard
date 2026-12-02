@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
  * LEV footer strip in the main content column (not the sidebar).
  * Lavender tint panel matching LEV site footer family; same box as sections.
  */
-export function LevContentFooter() {
+export function LevContentFooter({ className }: { className?: string }) {
   return (
-    <footer className="mx-4 mb-6 mt-2 sm:mx-6 sm:mb-8 md:mx-10 md:mb-10">
+    <footer className={cn("mx-4 mb-6 mt-2 sm:mx-6 sm:mb-8 md:mx-10 md:mb-10", className)}>
       <div
         className={cn(
           panelShellClassName,

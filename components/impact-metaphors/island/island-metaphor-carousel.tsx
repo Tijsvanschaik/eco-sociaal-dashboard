@@ -137,7 +137,10 @@ export function IslandMetaphorCarousel({
   }, [headlineOverlay, seedPrefix, tuning, units]);
 
   return (
-    <div aria-live="polite" className={cn("relative w-full", className)}>
+    <div
+      aria-live="polite"
+      className={cn("relative w-full", fillContainer && "flex h-full min-h-0 flex-col", className)}
+    >
       {units.map((unit, index) => (
         <article
           key={unit.id}
@@ -145,25 +148,41 @@ export function IslandMetaphorCarousel({
           className={cn(
             "transition-opacity duration-500 ease-in-out",
             index === activeIndex
-              ? "relative z-10 flex flex-col opacity-100"
+              ? "relative z-10 flex min-h-0 flex-col opacity-100"
               : "pointer-events-none absolute inset-0 opacity-0",
+            fillContainer && index === activeIndex && "h-full min-h-0 flex-1",
           )}
         >
           {headlineOverlay ? (
-            <div className="relative z-20 shrink-0 bg-transparent px-1 pb-0.5 pt-0 text-center sm:px-6 sm:pb-1.5 sm:pt-0">
+            <div
+              className={cn(
+                "relative z-20 shrink-0 bg-transparent text-center",
+                fillContainer
+                  ? "px-1 pb-0 pt-0 sm:px-4"
+                  : "px-1 pb-0.5 pt-0 sm:px-6 sm:pb-1.5 sm:pt-0",
+              )}
+            >
               <h2
                 className="flex flex-col items-center gap-0 sm:gap-0.5"
                 {...(index === activeIndex ? { id: "impact-overview-heading" } : {})}
               >
                 <span
                   className={cn(
-                    "text-[2.125rem] font-extrabold leading-[0.95] tracking-[-0.02em] sm:text-[4.25rem]",
+                    "font-extrabold leading-[0.95] tracking-[-0.02em]",
+                    fillContainer
+                      ? "text-[2.5rem] xl:text-[3.5rem]"
+                      : "text-[2.125rem] sm:text-[4.25rem]",
                     entityTypeForUnit(unit) === "tree" ? "text-primary" : "text-tertiary",
                   )}
                 >
                   {unit.formattedValue}
                 </span>
-                <span className="text-base font-bold leading-tight text-foreground sm:text-[1.65rem]">
+                <span
+                  className={cn(
+                    "font-bold leading-tight text-foreground",
+                    fillContainer ? "text-base xl:text-xl" : "text-base sm:text-[1.65rem]",
+                  )}
+                >
                   {unit.title}
                 </span>
               </h2>
@@ -185,7 +204,7 @@ export function IslandMetaphorCarousel({
               carouselTiming
               className={cn(
                 "max-w-none rounded-none bg-transparent shadow-none",
-                fillContainer && "h-full max-h-full min-h-0",
+                fillContainer && "min-h-0 flex-1",
               )}
               enableIdleFloat={enableIdleFloat}
               entityType={entityTypeForUnit(unit)}

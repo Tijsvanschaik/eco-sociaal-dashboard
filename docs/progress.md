@@ -995,3 +995,11 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Login/OTP/email + empty states + settings help + Zod errors in plain NL
 - [x] Unit tests updated; avoided PWA banner / delete-activity conflict files where possible
 - [ ] Instructie-PDF privacy copy + remaining admin English (superadmin) later
+
+## Fase — TV layout + publieke paarse footer (ESD-30) — 2026-12-02
+
+- [x] Publieke share (`/p`): paarse `LevContentFooter` banner onderaan (zelfde als intern dashboard)
+- [x] TV (`/tv`): locked `h-dvh` shell, geen page-scroll; impact-slide past eco/sociaal-scores zonder clip
+- [x] TV-carousel: voortgang-slide (`2`) standaard weg; impact + recente registraties blijven
+- [x] Unit tests PublicSurface + ImpactOverviewCard; sandbox `/dev/layout-demo?mode=tv|share`
+- [x] Teams-lijst: hoogte-fit (`useFitListItemCount`) i.p.v. top-5 + expand; geen “Toon alle/minder”
