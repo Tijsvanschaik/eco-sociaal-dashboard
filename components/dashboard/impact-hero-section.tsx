@@ -156,7 +156,9 @@ function ImpactFactTile({
         // Avoid overflow-hidden here: on TV fit it clipped sociale-score copy.
         "group relative flex min-w-0 flex-col rounded-[1.5rem]",
         isSocial ? "bg-tertiary-container" : "bg-primary-container",
-        compact ? "gap-1.5 rounded-[1.25rem] p-2.5 sm:p-3" : "gap-3 p-4 sm:gap-3.5 sm:rounded-3xl sm:p-5",
+        compact
+          ? "gap-1.5 rounded-[1.25rem] p-2.5 sm:p-3"
+          : "gap-3 p-4 sm:gap-3.5 sm:rounded-3xl sm:p-5",
       )}
     >
       <div className={cn("flex items-start", compact ? "gap-2.5" : "gap-3")}>

@@ -123,7 +123,10 @@ export function ImpactOverviewCard({
             : "lg:items-start",
         )}
       >
-        <div ref={heroColumnRef} className={cn("min-h-0", fitToContainer && "flex h-full min-h-0 flex-col")}>
+        <div
+          ref={heroColumnRef}
+          className={cn("min-h-0", fitToContainer && "flex h-full min-h-0 flex-col")}
+        >
           <ImpactHeroSection
             fitToContainer={fitToContainer}
             hasData={hasData}
@@ -244,7 +247,8 @@ function TeamBreakdownPanel({
               "flex min-h-0 flex-col",
               fitToContainer ? "gap-3" : teamLinkBase ? "gap-3.5" : "gap-5",
               // TV: hide page-like scrollbars unless the team list truly overflows.
-              fitToContainer && "min-h-0 flex-1 overflow-y-auto overscroll-y-contain [scrollbar-width:thin]",
+              fitToContainer &&
+                "min-h-0 flex-1 overflow-y-auto overscroll-y-contain [scrollbar-width:thin]",
               !fitToContainer &&
                 (fillMatchedHeight || showAll) &&
                 "min-h-0 flex-1 overflow-y-auto overscroll-y-contain pr-1",

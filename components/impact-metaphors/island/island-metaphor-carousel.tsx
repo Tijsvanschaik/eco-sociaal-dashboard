@@ -157,7 +157,9 @@ export function IslandMetaphorCarousel({
             <div
               className={cn(
                 "relative z-20 shrink-0 bg-transparent text-center",
-                fillContainer ? "px-1 pb-0 pt-0 sm:px-4" : "px-1 pb-0.5 pt-0 sm:px-6 sm:pb-1.5 sm:pt-0",
+                fillContainer
+                  ? "px-1 pb-0 pt-0 sm:px-4"
+                  : "px-1 pb-0.5 pt-0 sm:px-6 sm:pb-1.5 sm:pt-0",
               )}
             >
               <h2

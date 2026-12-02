@@ -76,8 +76,7 @@ function demoDashboard(): PublicDashboardData {
       },
     ],
     orgWelcome: {
-      description:
-        "Samen maken we eco-sociale impact zichtbaar voor collega's en bewoners.",
+      description: "Samen maken we eco-sociale impact zichtbaar voor collega's en bewoners.",
       impactDisclaimer: "Cijfers zijn schattingen om te laten zien wat we samen doen.",
       missionShort: "Samen voor elkaar",
       orgName: "LEV Groep",

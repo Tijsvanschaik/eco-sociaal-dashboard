@@ -54,7 +54,9 @@ describe("PublicSurface", () => {
     render(<PublicSurface data={createPublicDashboardData()} mode="share" />);
 
     expect(screen.getByTestId("lev-content-footer")).toBeInTheDocument();
-    expect(screen.getByText(/Jouw activiteit is te zien op de schermen van LEVgroep/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Jouw activiteit is te zien op de schermen van LEVgroep/i),
+    ).toBeInTheDocument();
   });
 
   it("renders OrgWelcomePanel on embed stack mode", () => {
