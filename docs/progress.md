@@ -1002,3 +1002,4 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] TV (`/tv`): locked `h-dvh` shell, geen page-scroll; impact-slide past eco/sociaal-scores zonder clip
 - [x] TV-carousel: voortgang-slide (`2`) standaard weg; impact + recente registraties blijven
 - [x] Unit tests PublicSurface + ImpactOverviewCard; sandbox `/dev/layout-demo?mode=tv|share`
+- [x] Teams-lijst: hoogte-fit (`useFitListItemCount`) i.p.v. top-5 + expand; geen “Toon alle/minder”

@@ -92,7 +92,7 @@ describe("<ImpactOverviewCard />", () => {
     expect(screen.getByText("Sociaal · punten")).toBeInTheDocument();
   });
 
-  it("toont top 5 teams met subtiele expand", () => {
+  it("toont alle teams zonder expand wanneer hoogte niet begrensd is", () => {
     const many = Array.from({ length: 7 }, (_, i) =>
       makeTeam(`team-${i}`, `Team ${i + 1}`, 100 - i),
     );
@@ -109,9 +109,9 @@ describe("<ImpactOverviewCard />", () => {
     );
 
     expect(screen.getByText("Team 1")).toBeInTheDocument();
-    expect(screen.getByText("Team 5")).toBeInTheDocument();
-    expect(screen.queryByText("Team 7")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /toon alle 7 teams/i })).toBeInTheDocument();
+    expect(screen.getByText("Team 7")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /toon alle/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /toon minder/i })).not.toBeInTheDocument();
   });
 
   it("toont een lege-staat wanneer er geen teamdata is", () => {
@@ -130,7 +130,7 @@ describe("<ImpactOverviewCard />", () => {
     expect(screen.getByText(/zodra de eerste activiteiten binnenkomen/i)).toBeInTheDocument();
   });
 
-  it("toont alle teams op tv/kiosk zonder expand-toggle", () => {
+  it("past teams in op tv/kiosk zonder expand-toggle (fallback tot gemeten hoogte)", () => {
     const many = Array.from({ length: 10 }, (_, i) =>
       makeTeam(`team-${i}`, `Team ${i + 1}`, 100 - i),
     );
@@ -148,8 +148,10 @@ describe("<ImpactOverviewCard />", () => {
       />,
     );
 
+    expect(screen.getByTestId("teams-fit-list")).toBeInTheDocument();
     expect(screen.getByText("Team 1")).toBeInTheDocument();
-    expect(screen.getByText("Team 10")).toBeInTheDocument();
+    // jsdom has no real height → fallback count (5), never an expand button.
+    expect(screen.queryByText("Team 10")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /toon alle/i })).not.toBeInTheDocument();
   });
 
