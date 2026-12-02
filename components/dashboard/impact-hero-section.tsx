@@ -50,17 +50,35 @@ export function ImpactHeroSection({
   );
 
   const hasData = hasDataProp ?? (totalCo2Kg > 0 || totalSocialScore > 0 || units.length > 0);
-  const ecoDescription = periodLabel
-    ? `Zoveel CO₂ hebben we samen bespaard in ${periodLabel}.`
-    : "Zoveel CO₂ hebben we samen bespaard.";
+  const ecoDescription = fitToContainer
+    ? periodLabel
+      ? `CO₂ bespaard in ${periodLabel}.`
+      : "CO₂ die we samen bespaarden."
+    : periodLabel
+      ? `Zoveel CO₂ hebben we samen bespaard in ${periodLabel}.`
+      : "Zoveel CO₂ hebben we samen bespaard.";
+  const socialDescription = fitToContainer
+    ? "Meer mensen en meer tijd samen."
+    : "Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen, hoe hoger de score.";
 
   return (
-    <div className={cn("flex min-h-0 flex-col gap-3 sm:gap-5 lg:h-full lg:gap-6", className)}>
-      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
+    <div
+      className={cn(
+        "flex min-h-0 flex-col",
+        fitToContainer ? "h-full gap-2.5 lg:gap-3" : "gap-3 sm:gap-5 lg:h-full lg:gap-6",
+        className,
+      )}
+    >
+      <span
+        className={cn(
+          "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary",
+          !fitToContainer && "sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs",
+        )}
+      >
         <Icon name="insights" className="text-sm sm:text-base" filled /> Totaal dit jaar
       </span>
 
-      <div className="min-h-0">
+      <div className={cn("min-h-0", fitToContainer && "flex min-h-0 flex-1 flex-col")}>
         {hasData && units.length > 0 ? (
           <LazyImpactMetaphorCarousel
             fitToContainer={fitToContainer}
@@ -84,8 +102,14 @@ export function ImpactHeroSection({
         )}
       </div>
 
-      <dl className="mt-1 grid grid-cols-1 gap-3 sm:mt-2 sm:grid-cols-2 sm:gap-4">
+      <dl
+        className={cn(
+          "grid shrink-0 grid-cols-1 sm:grid-cols-2",
+          fitToContainer ? "mt-0 gap-2" : "mt-1 gap-3 sm:mt-2 sm:gap-4",
+        )}
+      >
         <ImpactFactTile
+          compact={fitToContainer}
           description={ecoDescription}
           icon="eco"
           label="Ecoscore"
@@ -94,7 +118,8 @@ export function ImpactHeroSection({
           value={formatKg(totalCo2Kg)}
         />
         <ImpactFactTile
-          description="Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen, hoe hoger de score."
+          compact={fitToContainer}
+          description={socialDescription}
           icon="favorite"
           label="Sociale score"
           tone="tertiary"
@@ -107,6 +132,7 @@ export function ImpactHeroSection({
 }
 
 function ImpactFactTile({
+  compact = false,
   description,
   icon,
   label,
@@ -114,6 +140,7 @@ function ImpactFactTile({
   unit,
   value,
 }: {
+  compact?: boolean;
   description: string;
   icon: string;
   label: string;
@@ -126,23 +153,34 @@ function ImpactFactTile({
   return (
     <div
       className={cn(
-        "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-[1.5rem] p-4 sm:gap-3.5 sm:rounded-3xl sm:p-5",
+        // Avoid overflow-hidden here: on TV fit it clipped sociale-score copy.
+        "group relative flex min-w-0 flex-col rounded-[1.5rem]",
         isSocial ? "bg-tertiary-container" : "bg-primary-container",
+        compact ? "gap-1.5 rounded-[1.25rem] p-2.5 sm:p-3" : "gap-3 p-4 sm:gap-3.5 sm:rounded-3xl sm:p-5",
       )}
     >
-      <div className="flex items-start gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card sm:h-11 sm:w-11">
+      <div className={cn("flex items-start", compact ? "gap-2.5" : "gap-3")}>
+        <span
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center rounded-full bg-card",
+            compact ? "h-9 w-9" : "h-10 w-10 sm:h-11 sm:w-11",
+          )}
+        >
           <Icon
             name={icon}
             filled
             tone={isSocial ? "paars" : "groen"}
-            className={cn("text-xl sm:text-2xl", isSocial ? "text-tertiary" : "text-primary")}
+            className={cn(
+              compact ? "text-lg" : "text-xl sm:text-2xl",
+              isSocial ? "text-tertiary" : "text-primary",
+            )}
           />
         </span>
-        <div className="min-w-0 flex-1 space-y-1.5">
+        <div className={cn("min-w-0 flex-1", compact ? "space-y-1" : "space-y-1.5")}>
           <dt
             className={cn(
-              "text-sm font-extrabold tracking-[-0.02em] sm:text-base",
+              "font-extrabold tracking-[-0.02em]",
+              compact ? "text-sm" : "text-sm sm:text-base",
               isSocial ? "text-tertiary" : "text-primary",
             )}
           >
@@ -151,7 +189,8 @@ function ImpactFactTile({
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
             <dd
               className={cn(
-                "text-3xl font-extrabold leading-none tracking-[-0.02em] sm:text-4xl",
+                "font-extrabold leading-none tracking-[-0.02em]",
+                compact ? "text-2xl" : "text-3xl sm:text-4xl",
                 isSocial ? "text-tertiary" : "text-primary-dim",
               )}
             >
@@ -160,7 +199,8 @@ function ImpactFactTile({
             {unit ? (
               <span
                 className={cn(
-                  "text-sm font-bold sm:text-base",
+                  "font-bold",
+                  compact ? "text-xs" : "text-sm sm:text-base",
                   isSocial ? "text-tertiary" : "text-primary-dim",
                 )}
               >
@@ -168,7 +208,14 @@ function ImpactFactTile({
               </span>
             ) : null}
           </div>
-          <p className="text-sm leading-relaxed text-foreground sm:text-[0.95rem]">{description}</p>
+          <p
+            className={cn(
+              "text-foreground",
+              compact ? "text-xs leading-snug" : "text-sm leading-relaxed sm:text-[0.95rem]",
+            )}
+          >
+            {description}
+          </p>
         </div>
       </div>
     </div>

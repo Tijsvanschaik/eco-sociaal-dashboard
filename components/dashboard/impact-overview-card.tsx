@@ -108,18 +108,22 @@ export function ImpactOverviewCard({
     <section
       aria-labelledby="impact-overview-heading"
       className={cn(
-        "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card p-6 sm:p-10",
-        fitToContainer && "flex h-full min-h-0 flex-col overflow-hidden",
+        "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card",
+        fitToContainer
+          ? "flex h-full min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5"
+          : "p-6 sm:p-10",
         className,
       )}
     >
       <div
         className={cn(
-          "relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12",
-          fitToContainer && "min-h-0 flex-1",
+          "relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12",
+          fitToContainer
+            ? "min-h-0 flex-1 grid-rows-1 gap-5 lg:items-stretch lg:gap-8"
+            : "lg:items-start",
         )}
       >
-        <div ref={heroColumnRef} className="min-h-0">
+        <div ref={heroColumnRef} className={cn("min-h-0", fitToContainer && "flex h-full min-h-0 flex-col")}>
           <ImpactHeroSection
             fitToContainer={fitToContainer}
             hasData={hasData}
@@ -180,8 +184,8 @@ function TeamBreakdownPanel({
   return (
     <div
       className={cn(
-        `flex min-h-0 flex-col gap-5 p-6 sm:p-7 ${impactInsetPanelClassName}`,
-        fitToContainer && "h-full overflow-hidden",
+        `flex min-h-0 flex-col ${impactInsetPanelClassName}`,
+        fitToContainer ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4" : "gap-5 p-6 sm:p-7",
         fillMatchedHeight && "lg:overflow-hidden",
         !fitToContainer && !dynamicTeamFit && "h-full",
       )}
@@ -189,11 +193,21 @@ function TeamBreakdownPanel({
     >
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-card text-primary">
+          <span
+            className={cn(
+              "flex shrink-0 items-center justify-center rounded-full bg-card text-primary",
+              fitToContainer ? "h-9 w-9" : "h-11 w-11",
+            )}
+          >
             <Icon name="groups" filled />
           </span>
           <div className="min-w-0">
-            <h3 className="text-xl font-extrabold tracking-[-0.02em] text-foreground sm:text-[1.35rem]">
+            <h3
+              className={cn(
+                "font-extrabold tracking-[-0.02em] text-foreground",
+                fitToContainer ? "text-lg" : "text-xl sm:text-[1.35rem]",
+              )}
+            >
               Teams
             </h3>
           </div>
@@ -228,8 +242,11 @@ function TeamBreakdownPanel({
           <ol
             className={cn(
               "flex min-h-0 flex-col",
-              teamLinkBase ? "gap-3.5" : "gap-5",
-              (fitToContainer || fillMatchedHeight || showAll) &&
+              fitToContainer ? "gap-3" : teamLinkBase ? "gap-3.5" : "gap-5",
+              // TV: hide page-like scrollbars unless the team list truly overflows.
+              fitToContainer && "min-h-0 flex-1 overflow-y-auto overscroll-y-contain [scrollbar-width:thin]",
+              !fitToContainer &&
+                (fillMatchedHeight || showAll) &&
                 "min-h-0 flex-1 overflow-y-auto overscroll-y-contain pr-1",
             )}
           >

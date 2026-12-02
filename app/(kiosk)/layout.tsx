@@ -1,13 +1,5 @@
-import { LevFooterMark } from "@/components/brand/logo";
-
-// No-chrome layout for TV and embed routes. No navigation, no auth.
+// No-chrome shell for TV and embed routes. No navigation, no auth.
+// TV locks the viewport in `tv/layout.tsx`; embed keeps a scrollable shell.
 export default function KioskLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <div className="min-h-0 flex-1">{children}</div>
-      <footer className="flex items-center justify-end px-4 py-3 sm:px-6">
-        <LevFooterMark height={32} />
-      </footer>
-    </div>
-  );
+  return <div className="min-h-dvh bg-background text-foreground">{children}</div>;
 }

@@ -153,6 +153,27 @@ describe("<ImpactOverviewCard />", () => {
     expect(screen.queryByRole("button", { name: /toon alle/i })).not.toBeInTheDocument();
   });
 
+  it("gebruikt kortere eco/sociaal-copy in TV fit-modus", () => {
+    render(
+      <ImpactOverviewCard
+        eodDays={3}
+        fitToContainer
+        registrationCount={10}
+        showTeamRanks
+        totalCo2Kg={500}
+        totalSocialScore={40}
+        periodLabel="alle data"
+        teamBreakdown={[makeTeam("team-a", "LEVgroep Helmond", 100, [], 0)]}
+      />,
+    );
+
+    expect(screen.getByText("CO₂ bespaard in alle data.")).toBeInTheDocument();
+    expect(screen.getByText("Meer mensen en meer tijd samen.")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen/i),
+    ).not.toBeInTheDocument();
+  });
+
   it("maakt teamnamen klikbaar wanneer teamLinkBase is gezet", () => {
     render(
       <ImpactOverviewCard
