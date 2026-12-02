@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
 import { createRegistration } from "@/app/(app)/[orgSlug]/activiteit/nieuw/actions";
-import { updateRegistration } from "@/app/(app)/[orgSlug]/activiteiten/actions";
+import { deleteRegistration, updateRegistration } from "@/app/(app)/[orgSlug]/activiteiten/actions";
 import { ImpactPreview } from "@/components/registration/impact-preview";
 import { InterventionPicker } from "@/components/registration/intervention-picker";
 import { PhotoField } from "@/components/registration/photo-field";
@@ -15,6 +15,7 @@ import { PrivacyConsentFields } from "@/components/registration/privacy-consent-
 import { QuantityFields } from "@/components/registration/quantity-fields";
 import { RegistrationDetailsFields } from "@/components/registration/registration-details-fields";
 import type { FormUiState, PhotoState } from "@/components/registration/types";
+import { ConfirmArchiveModal } from "@/components/settings/settings-ui";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
@@ -73,6 +74,7 @@ export function RegistrationForm({
   const initialPhotoPathRef = useRef<string | null>(initialValues?.photoPath ?? null);
   const [state, setState] = useState<FormUiState>({ status: "idle" });
   const [isPending, startTransition] = useTransition();
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const isEdit = mode === "edit";
   const [step, setStep] = useState<RegistrationStep>(isEdit ? 2 : 1);
   const [photo, setPhoto] = useState<PhotoState>(() => {
@@ -246,10 +248,16 @@ export function RegistrationForm({
     });
   }
 
+  const selectedActivityName = selectedIntervention?.name ?? "deze registratie";
+
   return (
     <div ref={formTopRef}>
       <Form {...form}>
-        <form className="space-y-6 sm:space-y-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+        <form
+          className={cn("space-y-6 sm:space-y-8", showDetailsStep && "pb-28 md:pb-0")}
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <RegistrationStepHeader isEdit={isEdit} step={step} />
 
           <div
@@ -399,6 +407,24 @@ export function RegistrationForm({
                   <span>{state.message}</span>
                 </div>
               ) : null}
+
+              {isEdit && registrationId && showDetailsStep ? (
+                <div className="rounded-[1.25rem] border-2 border-destructive/20 bg-card px-4 py-4 sm:px-5">
+                  <p className="text-sm font-medium text-foreground/80">
+                    Registratie permanent verwijderen? Dit kan niet ongedaan worden gemaakt.
+                  </p>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="mt-3 min-h-11 w-full rounded-full sm:w-auto"
+                    disabled={isPending}
+                    onClick={() => setDeleteOpen(true)}
+                  >
+                    <Icon name="delete" className="text-base" />
+                    Verwijderen
+                  </Button>
+                </div>
+              ) : null}
             </div>
 
             {showDetailsStep ? (
@@ -495,6 +521,26 @@ export function RegistrationForm({
           )}
         </form>
       </Form>
+
+      {isEdit && registrationId ? (
+        <ConfirmArchiveModal
+          confirmLabel="Verwijderen"
+          description={`Weet je zeker dat je de registratie "${selectedActivityName}" wilt verwijderen? Dit kan niet ongedaan worden gemaakt.`}
+          onClose={() => setDeleteOpen(false)}
+          onConfirm={async () => {
+            const result = await deleteRegistration(orgSlug, registrationId);
+            if (result.status === "error") {
+              throw new Error(result.message);
+            }
+            setDeleteOpen(false);
+            router.push(`/${orgSlug}/activiteiten?verwijderd=1`);
+            router.refresh();
+          }}
+          open={deleteOpen}
+          pendingLabel="Verwijderen..."
+          title="Registratie verwijderen"
+        />
+      ) : null}
     </div>
   );
 }

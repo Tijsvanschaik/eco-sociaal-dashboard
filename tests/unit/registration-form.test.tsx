@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const push = vi.fn();
 const refresh = vi.fn();
 const createRegistration = vi.fn();
+const deleteRegistration = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -19,6 +20,7 @@ vi.mock("@/app/(app)/[orgSlug]/activiteit/nieuw/actions", () => ({
 
 vi.mock("@/app/(app)/[orgSlug]/activiteiten/actions", () => ({
   updateRegistration: vi.fn(),
+  deleteRegistration: (...args: unknown[]) => deleteRegistration(...args),
 }));
 
 const teams = [{ id: "11111111-1111-1111-1111-111111111111", name: "Team Helmond" }];
@@ -299,6 +301,70 @@ describe("RegistrationForm", () => {
     expect(changeActivity).toBeInTheDocument();
     expect(changeActivity.querySelector('[data-brand-icon="edit"]')).not.toBeNull();
     expect(changeActivity).not.toHaveTextContent(/swap_horiz/i);
+    expect(screen.getByRole("button", { name: /^verwijderen$/i })).toBeInTheDocument();
+  });
+
+  it("confirms before deleting from edit mode and redirects with notice", async () => {
+    const firstIntervention = interventions[0];
+    const firstTeam = teams[0];
+    if (!firstIntervention || !firstTeam) {
+      throw new Error("Missing test fixtures");
+    }
+
+    deleteRegistration.mockResolvedValue({ status: "ok", message: "Registratie verwijderd." });
+
+    render(
+      <RegistrationForm
+        interventions={interventions}
+        initialValues={{
+          happenedOn: "2026-04-21",
+          interventionId: firstIntervention.id,
+          note: "",
+          quantity: 2,
+          socialQuantity: 3,
+          teamId: firstTeam.id,
+        }}
+        mode="edit"
+        orgId="99999999-9999-9999-9999-999999999999"
+        orgSlug="lev-groep"
+        registrationId="77777777-7777-7777-7777-777777777777"
+        teams={teams}
+        userId="66666666-6666-6666-6666-666666666666"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /^verwijderen$/i }));
+    expect(screen.getByRole("dialog", { name: /registratie verwijderen/i })).toBeInTheDocument();
+    expect(
+      screen.getByText(/weet je zeker dat je de registratie "fietsen" wilt verwijderen/i),
+    ).toBeInTheDocument();
+
+    const dialog = screen.getByRole("dialog", { name: /registratie verwijderen/i });
+    fireEvent.click(within(dialog).getByRole("button", { name: /^verwijderen$/i }));
+
+    await waitFor(() => {
+      expect(deleteRegistration).toHaveBeenCalledWith(
+        "lev-groep",
+        "77777777-7777-7777-7777-777777777777",
+      );
+    });
+    await waitFor(() => {
+      expect(push).toHaveBeenCalledWith("/lev-groep/activiteiten?verwijderd=1");
+    });
+  });
+
+  it("does not show delete on create mode", () => {
+    render(
+      <RegistrationForm
+        interventions={interventions}
+        orgId="99999999-9999-9999-9999-999999999999"
+        orgSlug="lev-groep"
+        teams={teams}
+        userId="66666666-6666-6666-6666-666666666666"
+      />,
+    );
+
+    expect(screen.queryByRole("button", { name: /^verwijderen$/i })).not.toBeInTheDocument();
   });
 
   it("shows theme filter chips with visible names", () => {

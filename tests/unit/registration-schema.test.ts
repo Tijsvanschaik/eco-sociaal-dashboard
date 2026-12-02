@@ -1,6 +1,7 @@
 import {
   registrationCreateFromFormData,
   registrationCreateSchema,
+  registrationDeleteParamsSchema,
   registrationSchema,
   registrationUpdateFromFormData,
 } from "@/lib/registrations/schema";
@@ -127,5 +128,33 @@ describe("registrationUpdateFromFormData", () => {
     const parsed = registrationUpdateFromFormData(formData);
     expect(parsed.registrationId).toBe("33333333-3333-3333-3333-333333333333");
     expect(parsed.quantity).toBe(validInput.quantity);
+  });
+});
+
+describe("registrationDeleteParamsSchema", () => {
+  it("accepts a valid org slug and registration id", () => {
+    const parsed = registrationDeleteParamsSchema.parse({
+      orgSlug: "lev-groep",
+      registrationId: "33333333-3333-3333-3333-333333333333",
+    });
+    expect(parsed).toEqual({
+      orgSlug: "lev-groep",
+      registrationId: "33333333-3333-3333-3333-333333333333",
+    });
+  });
+
+  it("rejects missing org slug and non-uuid registration id", () => {
+    const result = registrationDeleteParamsSchema.safeParse({
+      orgSlug: "",
+      registrationId: "niet-een-uuid",
+    });
+
+    expect(result.success).toBe(false);
+    if (result.success) return;
+
+    const messages = result.error.issues.map((issue) => issue.message);
+    expect(messages).toEqual(
+      expect.arrayContaining(["Organisatie ontbreekt.", "Ongeldige registratie."]),
+    );
   });
 });

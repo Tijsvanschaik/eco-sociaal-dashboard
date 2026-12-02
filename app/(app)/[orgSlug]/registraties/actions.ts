@@ -3,15 +3,13 @@
 import { calculateCo2, calculateSocialScore } from "@/lib/impact";
 import { getOrgContextBySlug } from "@/lib/organizations";
 import { cleanupStoragePhoto } from "@/lib/registrations/photo-upload";
-import { registrationUpdateFromFormData } from "@/lib/registrations/schema";
+import {
+  registrationDeleteParamsSchema,
+  registrationUpdateFromFormData,
+} from "@/lib/registrations/schema";
 import { revalidateOrgPaths } from "@/lib/revalidate-org-paths";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
-
-const paramsSchema = z.object({
-  orgSlug: z.string().min(1),
-  registrationId: z.string().uuid(),
-});
 
 export type MutationResult =
   | { message: string; status: "error" }
@@ -23,7 +21,7 @@ export async function updateRegistration(
   formData: FormData,
 ): Promise<MutationResult> {
   try {
-    const { orgSlug, registrationId } = paramsSchema.parse({
+    const { orgSlug, registrationId } = registrationDeleteParamsSchema.parse({
       orgSlug: orgSlugInput,
       registrationId: registrationIdInput,
     });
@@ -151,7 +149,7 @@ export async function deleteRegistration(
   registrationIdInput: string,
 ): Promise<MutationResult> {
   try {
-    const { orgSlug, registrationId } = paramsSchema.parse({
+    const { orgSlug, registrationId } = registrationDeleteParamsSchema.parse({
       orgSlug: orgSlugInput,
       registrationId: registrationIdInput,
     });
@@ -172,6 +170,7 @@ export async function deleteRegistration(
       return { status: "error", message: "Registratie niet gevonden." };
     }
 
+    // Hard delete: schema has no deleted_at. RLS allows creator or org admin.
     const { data: deleted, error } = await supabase
       .from("registrations")
       .delete()
