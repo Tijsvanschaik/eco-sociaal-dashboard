@@ -354,9 +354,7 @@ export function GeneralTab({ context }: GeneralTabProps) {
       <section className={sectionShellClassName}>
         <header className="space-y-1 pb-6">
           <h3 className={sectionTitleClassName}>Publiek dashboard</h3>
-          <p className={sectionDescriptionClassName}>
-            Deel jullie cijfers publiek via /p/[slug].
-          </p>
+          <p className={sectionDescriptionClassName}>Deel jullie cijfers publiek via /p/[slug].</p>
         </header>
 
         <div className={cn("divide-y", tableRowBorderClassName)}>

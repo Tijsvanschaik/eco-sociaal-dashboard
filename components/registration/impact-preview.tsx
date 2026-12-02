@@ -76,8 +76,8 @@ export function ImpactPreview({
         </>
       ) : (
         <p className="text-sm leading-relaxed text-foreground/75">
-          Vul in hoeveel uren je aan deze activiteit hebt besteed en hoeveel mensen
-          hebben deelgenomen.
+          Vul in hoeveel uren je aan deze activiteit hebt besteed en hoeveel mensen hebben
+          deelgenomen.
         </p>
       )}
     </DashboardPanel>

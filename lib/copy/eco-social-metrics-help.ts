@@ -69,9 +69,7 @@ export const INTERVENTION_SOCIAL_SECTION_HELP: MetricsHelpContent = {
 
 export const QUANTITIES_PANEL_HELP: MetricsHelpContent = {
   title: "Twee getallen",
-  paragraphs: [
-    "Vul twee dingen in: hoeveel je hebt gedaan, en hoeveel mensen meededen.",
-  ],
+  paragraphs: ["Vul twee dingen in: hoeveel je hebt gedaan, en hoeveel mensen meededen."],
   sections: [
     {
       title: "Tijd of hoeveelheid",
@@ -99,8 +97,7 @@ const SOCIAL_UNIT_HINTS_BY_ECO: Record<string, string> = {
   kg: "Tel hoeveel mensen meehielpen of aanwezig waren. Niet het gewicht.",
 };
 
-const DEFAULT_ECO_HINT =
-  "Kijk naar het label naast het vakje. Vul daar het juiste getal in.";
+const DEFAULT_ECO_HINT = "Kijk naar het label naast het vakje. Vul daar het juiste getal in.";
 
 const DEFAULT_SOCIAL_HINT =
   "Tel mensen die meededen of die je hebt bereikt. Meestal zijn dit personen.";
@@ -141,7 +138,6 @@ export function getEcoQuantityLabel(ecoUnit?: string): string {
       return "Hoeveel stuks?";
     case "kg":
       return "Hoeveel kilo?";
-    case "uur":
     default:
       return "Hoeveel uur heb je besteed?";
   }

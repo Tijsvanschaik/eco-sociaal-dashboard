@@ -47,4 +47,3 @@ describe("ImpactPreview", () => {
     expect(screen.getByText("punten")).toBeInTheDocument();
   });
 });
-

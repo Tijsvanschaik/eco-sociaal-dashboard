@@ -47,11 +47,7 @@ export function QuantityFields({
   return (
     <DashboardPanel
       action={
-        <InfoHint
-          content={QUANTITIES_PANEL_HELP}
-          label="Uitleg bij tijd en mensen"
-          side="left"
-        />
+        <InfoHint content={QUANTITIES_PANEL_HELP} label="Uitleg bij tijd en mensen" side="left" />
       }
       contentClassName="grid gap-3 sm:gap-4 lg:grid-cols-2"
       icon="schedule"
