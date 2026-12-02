@@ -30,7 +30,7 @@ const otpInputClassName =
 
 const headingClassName = "mb-4 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl";
 
-const magicLinkHeading = "Welkom op het Eco-sociaal Dashboard";
+const magicLinkHeading = "Welkom op het EcoSociaal-dashboard";
 
 const labelClassName = "ml-1 text-sm font-semibold text-foreground";
 
@@ -111,7 +111,7 @@ function MagicLinkLogin({ redirectTo }: { redirectTo?: string }) {
     <>
       <h1 className={headingClassName}>{magicLinkHeading}</h1>
       <p className="mb-10 text-lg leading-relaxed text-muted-foreground">
-        Log in met jouw werk-emailadres om verder te gaan.
+        Vul je werk-e-mailadres in. Je krijgt een link en een code om in te loggen.
       </p>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" noValidate>
@@ -120,7 +120,7 @@ function MagicLinkLogin({ redirectTo }: { redirectTo?: string }) {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className={labelClassName}>Uw e-mailadres</FormLabel>
+                <FormLabel className={labelClassName}>E-mailadres</FormLabel>
                 <FormControl>
                   <Input
                     type="email"
@@ -213,12 +213,11 @@ function MagicLinkSentState({
             <Icon name="mark_email_unread" filled className="text-[1.35rem]" />
           </span>
           <div className="min-w-0 space-y-1.5">
-            <p className="text-base font-bold tracking-tight text-foreground">Check je inbox</p>
+            <p className="text-base font-bold tracking-tight text-foreground">Kijk in je mail</p>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              We hebben een mail gestuurd naar{" "}
-              <span className="font-semibold text-foreground">{email}</span> met een loginlink en
-              een {LOGIN_OTP_LENGTH}-cijferige code. Klik op de link in de mail, of plak de code
-              hieronder.
+              We stuurden een mail naar{" "}
+              <span className="font-semibold text-foreground">{email}</span>. Open de link in de
+              mail, of vul hieronder de {LOGIN_OTP_LENGTH}-cijferige code in.
             </p>
           </div>
         </div>
@@ -315,7 +314,7 @@ function PasswordLogin({ redirectTo }: { redirectTo?: string }) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className={labelClassName}>Uw e-mailadres</FormLabel>
+              <FormLabel className={labelClassName}>E-mailadres</FormLabel>
               <FormControl>
                 <Input
                   type="email"

@@ -26,7 +26,9 @@ describe("ImpactPreview", () => {
     );
 
     expect(
-      screen.getByText(/vul beide hoeveelheden in om je geschatte impact te zien/i),
+      screen.getByText(
+        /vul in hoeveel uren je aan deze activiteit hebt besteed en hoeveel mensen hebben deelgenomen/i,
+      ),
     ).toBeInTheDocument();
   });
 
@@ -40,7 +42,7 @@ describe("ImpactPreview", () => {
       />,
     );
 
-    expect(screen.getAllByText(/jouw impact/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/dit zie je terug/i).length).toBeGreaterThan(0);
     expect(screen.getByText("Sociale score")).toBeInTheDocument();
     expect(screen.getByText("punten")).toBeInTheDocument();
   });

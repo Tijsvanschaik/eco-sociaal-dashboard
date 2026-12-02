@@ -44,8 +44,8 @@ describe("registrationSchema", () => {
       expect.arrayContaining([
         "Kies een team.",
         "Kies een activiteit.",
-        "Eco-hoeveelheid moet groter zijn dan 0.",
-        "Sociale hoeveelheid moet groter zijn dan 0.",
+        "Vul een getal groter dan 0 in.",
+        "Vul een getal groter dan 0 in.",
       ]),
     );
   });

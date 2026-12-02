@@ -40,14 +40,14 @@ export function ImpactPreview({
       contentClassName="space-y-3"
       icon="insights"
       iconTone="primary"
-      title="Jouw impact"
+      title="Dit zie je terug"
     >
       {showPreview ? (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <FactTile
               icon="eco"
-              label="Eco score"
+              label="Ecoscore"
               tone="primary"
               unit="kg CO₂"
               value={formatMetric(co2Kg)}
@@ -66,9 +66,9 @@ export function ImpactPreview({
                 <Icon name="eco" filled className="text-xl" />
               </span>
               <div>
-                <p className="text-sm font-bold text-foreground">Bomen-equivalent</p>
+                <p className="text-sm font-bold text-foreground">Net zo veel als</p>
                 <p className="text-xs text-foreground/70">
-                  ≈ {trees} {trees === 1 ? "boom" : "bomen"} per jaar
+                  ongeveer {trees} {trees === 1 ? "boom" : "bomen"} per jaar
                 </p>
               </div>
             </div>
@@ -76,7 +76,8 @@ export function ImpactPreview({
         </>
       ) : (
         <p className="text-sm leading-relaxed text-foreground/75">
-          Vul beide hoeveelheden in om je geschatte impact te zien.
+          Vul in hoeveel uren je aan deze activiteit hebt besteed en hoeveel mensen hebben
+          deelgenomen.
         </p>
       )}
     </DashboardPanel>

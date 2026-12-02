@@ -61,8 +61,8 @@ describe("LoginForm", () => {
 
     await waitFor(() => {
       expect(sendMagicLink).toHaveBeenCalledTimes(1);
-      expect(screen.getByText(/check je inbox/i)).toBeInTheDocument();
-      expect(screen.getByText(/klik op de link in de mail/i)).toBeInTheDocument();
+      expect(screen.getByText(/kijk in je mail/i)).toBeInTheDocument();
+      expect(screen.getByText(/open de link in de mail/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/8-cijferige code/i)).toBeInTheDocument();
       expect(screen.getByRole("button", { name: /^inloggen$/i })).toBeInTheDocument();
     });

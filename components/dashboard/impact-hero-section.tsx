@@ -57,7 +57,7 @@ export function ImpactHeroSection({
   return (
     <div className={cn("flex min-h-0 flex-col gap-3 sm:gap-5 lg:h-full lg:gap-6", className)}>
       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
-        <Icon name="insights" className="text-sm sm:text-base" filled /> Totale eco-sociale impact
+        <Icon name="insights" className="text-sm sm:text-base" filled /> Totaal dit jaar
       </span>
 
       <div className="min-h-0">
@@ -75,11 +75,10 @@ export function ImpactHeroSection({
               id="impact-overview-heading"
               className="text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl"
             >
-              Jullie impact in cijfers
+              Jullie cijfers
             </h2>
             <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-              Zodra de eerste registraties binnenrollen, wisselen we hier tussen bomen geplant en
-              mensen bereikt.
+              Zodra de eerste activiteiten binnenkomen, wisselen we hier tussen bomen en mensen.
             </p>
           </div>
         )}

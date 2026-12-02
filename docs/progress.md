@@ -987,3 +987,11 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
       `controlling` (fallback timeout); hide toast while activating; `sw.js`
       `Cache-Control: no-cache`
 - [x] Unit coverage for update helpers (`tests/unit/sw-update.test.ts`)
+
+## Fase — Plain-language (eenvoudig Nederlands) audit + rewrite — 2026-12-02
+
+- [x] Audit inventory in Project store `docs/plain-language-audit.md` (Sahar intake/mock-up/Notion; raw mail gap)
+- [x] Registration quantities/tooltips/preview: concrete labels, no formule/CO₂-factor jargon
+- [x] Login/OTP/email + empty states + settings help + Zod errors in plain NL
+- [x] Unit tests updated; avoided PWA banner / delete-activity conflict files where possible
+- [ ] Instructie-PDF privacy copy + remaining admin English (superadmin) later

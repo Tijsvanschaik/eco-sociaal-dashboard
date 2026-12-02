@@ -11,111 +11,106 @@ export type MetricsHelpContent = {
 };
 
 export const INTERVENTIONS_OVERVIEW_HELP: MetricsHelpContent = {
-  title: "Activiteiten en impact",
+  title: "Activiteiten",
   paragraphs: [
-    "Elke activiteit is iets dat medewerkers kunnen kiezen bij registratie (bijv. Energiecoach of Repaircafé).",
-    "Eco en sociaal tellen apart: eco gebruikt uur, km, stuk of kg; sociaal is vrijwel altijd personen.",
-    "CO₂-factor × eco-hoeveelheid = kg CO₂. Score-factor × sociale hoeveelheid = sociale score op het dashboard.",
-    "Score 1,0 is de standaard bewonersdienst; hoger of lager geeft relatief zwaardere of lichtere sociale impact.",
+    "Een activiteit is iets dat een medewerker kan kiezen bij het registreren, bijvoorbeeld Energiecoach of Repaircafé.",
+    "Er zijn twee getallen: één voor klimaat (tijd, km, stuks of kg) en één voor mensen.",
+    "Het klimaatgetal bepaalt hoeveel CO₂ we tellen. Het mensengetal bepaalt de sociale score op het dashboard.",
   ],
 };
 
 export const ECO_UNIT_COLUMN_HELP: MetricsHelpContent = {
-  title: "Eco-eenheid",
+  title: "Klimaat-eenheid",
   paragraphs: [
-    "Label bij registratie voor de eco-hoeveelheid: uur, km, stuk, kg of een eigen eenheid.",
-    "Medewerkers vullen dit veld in volgens de activiteit — geen automatische kopie van het sociale veld.",
+    "Dit is het label bij het eerste getal: uur, km, stuk of kg.",
+    "Medewerkers vullen dit in voor de gekozen activiteit.",
   ],
 };
 
 export const CO2_FACTOR_COLUMN_HELP: MetricsHelpContent = {
-  title: "CO₂-factor",
+  title: "CO₂ per eenheid",
   paragraphs: [
-    "Kg CO₂ bespaard per eco-eenheid (bijv. kg/uur of kg/km).",
-    "Formule: eco-hoeveelheid × CO₂-factor = totale CO₂-impact van de registratie.",
+    "Hoeveel kilo CO₂ telt één uur, km, stuk of kg mee.",
+    "Voorbeeld: 2 uur × 0,15 = 0,30 kg CO₂.",
   ],
 };
 
 export const SOCIAL_UNIT_COLUMN_HELP: MetricsHelpContent = {
-  title: "Sociale eenheid",
+  title: "Mensen-eenheid",
   paragraphs: [
-    "Label bij registratie voor de sociale hoeveelheid. Bij LEV is dit vrijwel altijd personen.",
-    "Tel bereikte of betrokken mensen — niet uren, km of stuks herhalen in het sociale veld.",
+    "Dit is het label bij het tweede getal. Bij LEVgroep is dat bijna altijd personen.",
+    "Tel deelnemers of bewoners — niet dezelfde uren of kilometers nog een keer.",
   ],
 };
 
 export const SOCIAL_SCORE_COLUMN_HELP: MetricsHelpContent = {
-  title: "Sociale score-factor",
+  title: "Gewicht per persoon",
   paragraphs: [
-    "Relatief gewicht per sociale eenheid t.o.v. standaard bewonersdienst (1,0).",
-    "Formule: sociale hoeveelheid × score-factor = bijdrage aan “personen bereikt” op het dashboard.",
+    "Hoe zwaar telt één persoon mee op de sociale score. Standaard is 1,0.",
+    "Voorbeeld: 10 mensen × 1,0 = 10 punten op het dashboard.",
   ],
 };
 
 export const INTERVENTION_ECO_SECTION_HELP: MetricsHelpContent = {
-  title: "Eco-impact instellen",
+  title: "Klimaat instellen",
   paragraphs: [
-    "Eco meten we vaak aan hoeveel werk er is gedaan — bijvoorbeeld in uren, km, stuks of kg.",
-    "Kies de eenheid en CO₂-factor die medewerkers zien bij registratie.",
+    "Kies waar medewerkers op tellen: uren, km, stuks of kg.",
+    "Vul ook in hoeveel kilo CO₂ één eenheid waard is.",
   ],
 };
 
 export const INTERVENTION_SOCIAL_SECTION_HELP: MetricsHelpContent = {
-  title: "Sociale impact instellen",
+  title: "Mensen instellen",
   paragraphs: [
-    "Sociaal meten we vaak in uren of in aanwezige personen. Tel bij personen geen medewerkers mee.",
-    "De score-factor geeft het relatieve gewicht t.o.v. standaard bewonersdienst (1,0).",
+    "Meestal tellen we aanwezige personen. Tel geen medewerkers mee.",
+    "Het gewicht (standaard 1,0) bepaalt hoe zwaar één persoon meetelt.",
   ],
 };
 
 export const QUANTITIES_PANEL_HELP: MetricsHelpContent = {
-  title: "Twee hoeveelheden",
-  paragraphs: [
-    "Elke registratie heeft één eco- en één sociale hoeveelheid op dezelfde activiteit.",
-  ],
+  title: "Twee getallen",
+  paragraphs: ["Vul twee dingen in: hoeveel je hebt gedaan, en hoeveel mensen meededen."],
   sections: [
     {
-      title: "Eco",
-      body: "Eco meten we vaak aan hoeveel je hebt gedaan — bijvoorbeeld in uren, km, stuks of kg (het label staat naast het veld).",
+      title: "Tijd of hoeveelheid",
+      body: "Bijvoorbeeld uren, kilometers of stuks. Het label staat naast het vakje.",
     },
     {
-      title: "Sociaal",
-      body: "Sociaal meten we vaak in uren of in aanwezige personen. Tel bij personen geen medewerkers mee.",
+      title: "Mensen",
+      body: "Tel deelnemers of bewoners. Tel jezelf en collega’s niet mee.",
     },
   ],
-  footer: "Samen meten we hiermee de eco-sociale score!",
+  footer: "Zo laten we samen zien wat jullie doen.",
 };
 
 const ECO_UNIT_HINTS: Record<string, string> = {
-  uur: "Tel het aantal uren aan deze activiteit (mag decimalen, bijv. 0,5 of 2,75).",
-  km: "Tel kilometers met een duurzaam alternatief i.p.v. de auto — geen km die je toch met eigen auto reed.",
-  stuk: "Eén stuk = één sessie, item of afgeronde inzet zoals in de activiteitsnaam staat.",
-  kg: "Gewicht (of afgesproken schatting) van hergebruikt materiaal in kg.",
+  uur: "Tel hoeveel uur je aan deze activiteit hebt besteed. Halve uren mag, bijvoorbeeld 0,5.",
+  km: "Tel kilometers die je duurzaam deed in plaats van met de auto.",
+  stuk: "Tel het aantal keren, spullen of stappen, zoals in de activiteitsnaam staat.",
+  kg: "Tel het gewicht in kilo’s (of een afgesproken schatting).",
 };
 
 const SOCIAL_UNIT_HINTS_BY_ECO: Record<string, string> = {
-  uur: "Tel bewoners of deelnemers die bereikt zijn — niet dezelfde uren als eco.",
-  km: "Tel bewoners bereikt via gesprek of stimulering. Puur teamrit zonder bewoners → 1 (eigen inzet).",
-  stuk: "Tel aanwezigen of bezoekers per sessie/event — eco blijft 1 stuk.",
-  kg: "Tel personen op locatie betrokken bij het materiaal — niet het gewicht in kg.",
+  uur: "Tel hoeveel mensen meededen of je hebt bereikt. Vul hier geen uren in.",
+  km: "Tel hoeveel mensen je hierdoor hebt bereikt. Alleen zelf gereden? Vul 1 in.",
+  stuk: "Tel hoeveel mensen erbij waren per keer of bijeenkomst.",
+  kg: "Tel hoeveel mensen meehielpen of aanwezig waren. Niet het gewicht.",
 };
 
-const DEFAULT_ECO_HINT =
-  "Volg het label naast het veld. Niet hetzelfde getal als sociaal tenzij dat inhoudelijk klopt.";
+const DEFAULT_ECO_HINT = "Kijk naar het label naast het vakje. Vul daar het juiste getal in.";
 
 const DEFAULT_SOCIAL_HINT =
-  "Tel personen die bereikt of betrokken zijn. Het sociale veld is vrijwel altijd personen, los van eco.";
+  "Tel mensen die meededen of die je hebt bereikt. Meestal zijn dit personen.";
 
 export function getEcoQuantityHelp(ecoUnit?: string): MetricsHelpContent {
   const normalized = ecoUnit?.trim().toLowerCase();
   const unitHint = normalized ? ECO_UNIT_HINTS[normalized] : undefined;
 
   return {
-    title: "Eco-hoeveelheid",
+    title: "Hoeveel heb je gedaan?",
     paragraphs: [
-      "Voor de CO₂-berekening van deze activiteit.",
       unitHint ?? DEFAULT_ECO_HINT,
-      "Formule: ingevuld getal × CO₂-factor = kg CO₂ op het dashboard.",
+      "Met dit getal rekenen we uit hoeveel CO₂ jullie hebben bespaard.",
     ],
   };
 }
@@ -125,11 +120,30 @@ export function getSocialQuantityHelp(ecoUnit?: string): MetricsHelpContent {
   const unitHint = normalized ? SOCIAL_UNIT_HINTS_BY_ECO[normalized] : undefined;
 
   return {
-    title: "Sociale hoeveelheid",
+    title: "Hoeveel mensen?",
     paragraphs: [
-      "Voor de sociale score — altijd personen (bewoners, deelnemers, bezoekers).",
+      "Tel hoeveel mensen meededen of je hebt bereikt.",
       unitHint ?? DEFAULT_SOCIAL_HINT,
-      "Formule: ingevuld getal × score-factor = bijdrage aan sociale impact.",
     ],
   };
+}
+
+/** Field label for the eco quantity input (Sahar wording for hours). */
+export function getEcoQuantityLabel(ecoUnit?: string): string {
+  const normalized = ecoUnit?.trim().toLowerCase();
+  switch (normalized) {
+    case "km":
+      return "Hoeveel kilometer heb je gedaan?";
+    case "stuk":
+      return "Hoeveel stuks?";
+    case "kg":
+      return "Hoeveel kilo?";
+    default:
+      return "Hoeveel uur heb je besteed?";
+  }
+}
+
+/** Field label for the social quantity input (Sahar wording). */
+export function getSocialQuantityLabel(): string {
+  return "Hoeveel mensen heb je bereikt?";
 }

@@ -34,7 +34,7 @@ export default async function EditActivityPage({ params }: { params: Params }) {
             Registratie <span className="text-primary">bewerken</span>
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Pas activiteit, hoeveelheden, datum, notitie of foto aan.
+            Pas activiteit, uren of mensen, datum, notitie of foto aan.
           </p>
         </div>
       </header>

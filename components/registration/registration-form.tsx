@@ -657,7 +657,7 @@ function SubmitButton({
       disabled={disabled}
     >
       <Icon name={isEdit ? "check" : "eco"} filled tone="wit" className="text-lg" />
-      {isPending ? "Opslaan..." : isEdit ? "Wijzigingen opslaan" : "Impact opslaan"}
+      {isPending ? "Opslaan..." : isEdit ? "Wijzigingen opslaan" : "Activiteit opslaan"}
       {!isEdit ? <Icon name="arrow_forward" tone="wit" className="text-lg" /> : null}
     </Button>
   );

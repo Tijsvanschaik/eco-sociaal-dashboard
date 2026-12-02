@@ -92,7 +92,7 @@ describe("<InterventionsTab />", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /eco-eenheid bewerken: km/i }));
+    fireEvent.click(screen.getByRole("button", { name: /klimaat-eenheid bewerken: km/i }));
 
     expect(screen.getByDisplayValue("km")).toBeInTheDocument();
   });

@@ -46,7 +46,7 @@ describe("<InstallHintBanner />", () => {
     render(<InstallHintBanner />);
 
     expect(screen.getByRole("region", { name: "App installeren" })).toBeInTheDocument();
-    expect(screen.getByText(/Zet Eco-sociaal op je startscherm/i)).toBeInTheDocument();
+    expect(screen.getByText(/Zet EcoSociaal op je startscherm/i)).toBeInTheDocument();
   });
 
   it("registers beforeinstallprompt on mount even before the visit threshold", () => {

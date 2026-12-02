@@ -8,10 +8,10 @@ describe("<InfoHint />", () => {
   it("shows help content when the trigger is clicked", () => {
     render(<InfoHint content={getEcoQuantityHelp("km")} label="Uitleg eco-hoeveelheid" />);
 
-    expect(screen.queryByText(/kilometers met een duurzaam alternatief/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/kilometers die je duurzaam deed/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /uitleg eco-hoeveelheid/i }));
 
-    expect(screen.getByText(/kilometers met een duurzaam alternatief/i)).toBeInTheDocument();
+    expect(screen.getByText(/kilometers die je duurzaam deed/i)).toBeInTheDocument();
   });
 });

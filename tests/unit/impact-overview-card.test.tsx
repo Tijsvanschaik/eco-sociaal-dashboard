@@ -127,7 +127,7 @@ describe("<ImpactOverviewCard />", () => {
     );
 
     expect(screen.getByText(/nog geen registraties gekoppeld aan een team/i)).toBeInTheDocument();
-    expect(screen.getByText(/zodra de eerste registraties binnenrollen/i)).toBeInTheDocument();
+    expect(screen.getByText(/zodra de eerste activiteiten binnenkomen/i)).toBeInTheDocument();
   });
 
   it("toont alle teams op tv/kiosk zonder expand-toggle", () => {
