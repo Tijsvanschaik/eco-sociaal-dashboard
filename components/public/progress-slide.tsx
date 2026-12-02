@@ -78,7 +78,7 @@ export function ProgressSlide({
           eodDays: item.eodDays,
         }))}
         periodLabel={periodLabel}
-        title="Impact per categorie"
+        title="Per thema"
       />
     </section>
   );

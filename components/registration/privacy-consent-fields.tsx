@@ -9,10 +9,10 @@ import { Label } from "@/components/ui/label";
  * Documented in the Package B PR — replace these strings when final text is ready.
  */
 export const PRIVACY_PHOTO_PLACEHOLDER =
-  "Ik geef toestemming om eventuele foto’s van deze activiteit te tonen op het interne dashboard, TV-scherm en intranet (tijdelijke tekst — definitieve tekst volgt uit de instructie-PDF).";
+  "Ik geef toestemming om foto’s van deze activiteit te tonen op het dashboard, TV-scherm en intranet. (Tijdelijke tekst — definitieve tekst volgt later.)";
 
 export const PRIVACY_SHARE_PLACEHOLDER =
-  "Ik bevestig dat ik geen herkenbare persoonsgegevens van deelnemers deel zonder toestemming (tijdelijke tekst — definitieve tekst volgt uit de instructie-PDF).";
+  "Ik deel geen herkenbare namen of gezichten van deelnemers zonder toestemming. (Tijdelijke tekst — definitieve tekst volgt later.)";
 
 type PrivacyConsentFieldsProps = {
   privacyPhotoOk: boolean;

@@ -48,15 +48,15 @@ export function TeamImpactHero({
 
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <FactTile
-            description="Som van alle eco-impact van dit team."
+            description="Alle bespaarde CO₂ van dit team bij elkaar."
             icon="eco"
-            label="Eco score"
+            label="Ecoscore"
             tone="primary"
             unit="kg CO₂"
             value={formatKg(totalCo2Kg)}
           />
           <FactTile
-            description="Som van alle sociale impact van dit team."
+            description="Alle sociale punten van dit team bij elkaar."
             icon="favorite"
             label="Sociale score"
             tone="tertiary"
@@ -64,9 +64,9 @@ export function TeamImpactHero({
             value={formatScore(totalSocialScore)}
           />
           <FactTile
-            description="Aantal registraties dit jaar."
+            description="Hoeveel activiteiten dit team dit jaar heeft gedeeld."
             icon="edit_note"
-            label="Registraties"
+            label="Activiteiten"
             tone="neutral"
             unit=""
             value={formatInteger(registrationCount)}

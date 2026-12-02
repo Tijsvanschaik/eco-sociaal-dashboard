@@ -11,7 +11,9 @@ import {
   type MetricsHelpContent,
   QUANTITIES_PANEL_HELP,
   getEcoQuantityHelp,
+  getEcoQuantityLabel,
   getSocialQuantityHelp,
+  getSocialQuantityLabel,
 } from "@/lib/copy/eco-social-metrics-help";
 import type { InterventionOption } from "@/lib/tenant-dashboard-data";
 import { cn } from "@/lib/utils";
@@ -38,30 +40,34 @@ export function QuantityFields({
   selectedIntervention,
   socialQuantity,
 }: QuantityFieldsProps) {
+  const ecoLabel = getEcoQuantityLabel(selectedIntervention?.ecoUnit);
+  const socialLabel = getSocialQuantityLabel();
+  const ecoUnit = selectedIntervention?.ecoUnit?.trim().toLowerCase() || "uur";
+
   return (
     <DashboardPanel
       action={
         <InfoHint
           content={QUANTITIES_PANEL_HELP}
-          label="Uitleg hoeveelheden bij registratie"
+          label="Uitleg bij tijd en mensen"
           side="left"
         />
       }
       contentClassName="grid gap-3 sm:gap-4 lg:grid-cols-2"
       icon="schedule"
       iconTone="primary"
-      title="Hoeveelheden"
+      title="Tijd en mensen"
     >
       <QuantityInset
-        ariaLabel="Hoeveel uur heb je besteed?"
+        ariaLabel={ecoLabel}
         helpContent={getEcoQuantityHelp(selectedIntervention?.ecoUnit)}
         factorHint={
           selectedIntervention
-            ? `× ${formatFactor(selectedIntervention.factorKg)} kg CO₂`
+            ? `Per ${ecoUnit} ongeveer ${formatFactor(selectedIntervention.factorKg)} kg CO₂`
             : undefined
         }
         icon="eco"
-        label="Hoeveel uur heb je besteed?"
+        label={ecoLabel}
         onBlur={onEcoBlur}
         onChange={onEcoChange}
         tone="primary"
@@ -69,15 +75,15 @@ export function QuantityFields({
         value={quantity}
       />
       <QuantityInset
-        ariaLabel="Hoeveel mensen heb je bereikt?"
+        ariaLabel={socialLabel}
         helpContent={getSocialQuantityHelp(selectedIntervention?.ecoUnit)}
         factorHint={
           selectedIntervention
-            ? `× ${formatFactor(selectedIntervention.socialScoreFactor)} punten`
+            ? `Per persoon ongeveer ${formatFactor(selectedIntervention.socialScoreFactor)} punten`
             : undefined
         }
         icon="favorite"
-        label="Hoeveel mensen heb je bereikt?"
+        label={socialLabel}
         onBlur={onSocialBlur}
         onChange={onSocialChange}
         tone="tertiary"

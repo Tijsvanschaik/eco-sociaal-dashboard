@@ -37,7 +37,7 @@ export function RegistrationDetailsFields({
       contentClassName="space-y-5"
       icon="edit_note"
       iconTone="neutral"
-      title="Details"
+      title="Extra gegevens"
     >
       <div className={cn("grid gap-5", teams.length > 1 && "md:grid-cols-2")}>
         <div className="space-y-2">

@@ -27,7 +27,7 @@ type MagicLinkTemplateInput = {
 };
 
 const FINE_PRINT =
-  "Link en code werken eenmalig en verlopen na een uur. Heb je deze mail niet aangevraagd? Negeer hem dan.";
+  "De link en de code werken één keer en stoppen na een uur. Heb je deze mail niet gevraagd? Dan kun je hem negeren.";
 
 export function buildMagicLinkEmailContent(input: MagicLinkTemplateInput): MagicLinkEmailContent {
   const { actionLink, emailOtp, kind, orgName } = input;
@@ -37,7 +37,7 @@ export function buildMagicLinkEmailContent(input: MagicLinkTemplateInput): Magic
     const htmlBody = [
       emailHeading("Inloggen", true),
       emailParagraph(
-        "Je bent één stap verwijderd van het Eco-sociaal Dashboard. Klik op de knop hieronder, of vul de code in op de loginpagina.",
+        "Klik op de knop hieronder om in te loggen op het EcoSociaal-dashboard. Of vul de code in op de inlogpagina.",
         true,
       ),
       emailButton(actionLink, "Inloggen"),
@@ -51,13 +51,13 @@ export function buildMagicLinkEmailContent(input: MagicLinkTemplateInput): Magic
         actionLink,
         emailOtp,
         intro:
-          "Je bent één stap verwijderd van het Eco-sociaal Dashboard. Klik op de link hieronder, of vul de code in op de loginpagina.",
+          "Klik op de link hieronder om in te loggen op het EcoSociaal-dashboard. Of vul de code in op de inlogpagina.",
         otpLabel,
         title: "Inloggen",
       }),
       html: wrapEmailLayout({
         title: "Inloggen",
-        preheader: "Je loginlink en code voor het Eco-sociaal Dashboard",
+        preheader: "Je inloglink en code voor het EcoSociaal-dashboard",
         body: htmlBody,
       }),
     };

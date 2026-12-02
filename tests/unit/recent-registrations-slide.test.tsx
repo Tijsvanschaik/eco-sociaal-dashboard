@@ -40,7 +40,7 @@ describe("<RecentRegistrationsSlide />", () => {
       />,
     );
 
-    expect(screen.getByText(/Recente eco-sociale activiteiten/)).toBeInTheDocument();
+    expect(screen.getByText(/Recente activiteiten/)).toBeInTheDocument();
     expect(screen.getAllByText(/vegetarische maaltijd/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/voedselverspilling voorkomen/i)).toBeInTheDocument();
     expect(screen.getByText(/LEVgroep Helmond/)).toBeInTheDocument();
@@ -50,9 +50,9 @@ describe("<RecentRegistrationsSlide />", () => {
   it("renders the empty state when no registrations are provided", () => {
     render(<RecentRegistrationsSlide registrations={[]} />);
 
-    expect(screen.getByText(/Recente eco-sociale activiteiten/)).toBeInTheDocument();
+    expect(screen.getByText(/Recente activiteiten/)).toBeInTheDocument();
     expect(
-      screen.getByText(/nog geen eco-sociale activiteiten binnen deze organisatie/i),
+      screen.getByText(/nog geen activiteiten binnen deze organisatie/i),
     ).toBeInTheDocument();
   });
 

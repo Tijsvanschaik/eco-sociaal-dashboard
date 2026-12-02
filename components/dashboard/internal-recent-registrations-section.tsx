@@ -45,14 +45,14 @@ export function InternalRecentRegistrationsSection({
       icon="history"
       iconTone="primary"
       id="recente-activiteiten"
-      title="Recente eco-sociale activiteiten"
+      title="Recente activiteiten"
     >
       {registrations.length === 0 ? (
         <div className="flex flex-col items-start gap-2 rounded-[1.5rem] border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
           <Icon name="inbox" className="text-2xl text-primary" filled />
           <p>
-            Geen eco-sociale activiteiten voor deze selectie. Kies een ander team of registreer een
-            nieuwe activiteit.
+            Geen activiteiten voor deze keuze. Kies een ander team of voeg een nieuwe activiteit
+            toe.
           </p>
         </div>
       ) : (

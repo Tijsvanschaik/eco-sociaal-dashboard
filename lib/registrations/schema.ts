@@ -13,16 +13,16 @@ export const registrationSchema = z.object({
   interventionId: z.string().uuid("Kies een activiteit."),
   quantity: z.coerce
     .number({
-      invalid_type_error: "Vul een eco-hoeveelheid in.",
+      invalid_type_error: "Vul in hoeveel je hebt gedaan.",
     })
-    .positive("Eco-hoeveelheid moet groter zijn dan 0.")
-    .max(1_000_000, "Eco-hoeveelheid is te hoog."),
+    .positive("Vul een getal groter dan 0 in.")
+    .max(1_000_000, "Dit getal is te hoog."),
   socialQuantity: z.coerce
     .number({
-      invalid_type_error: "Vul een sociale hoeveelheid in.",
+      invalid_type_error: "Vul in hoeveel mensen meededen.",
     })
-    .positive("Sociale hoeveelheid moet groter zijn dan 0.")
-    .max(1_000_000, "Sociale hoeveelheid is te hoog."),
+    .positive("Vul een getal groter dan 0 in.")
+    .max(1_000_000, "Dit getal is te hoog."),
   happenedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Kies een geldige datum."),
   note: z
     .string()

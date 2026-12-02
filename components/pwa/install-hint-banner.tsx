@@ -94,7 +94,7 @@ export function InstallHintBanner() {
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm font-semibold text-foreground">Zet Eco-sociaal op je startscherm</p>
+          <p className="text-sm font-semibold text-foreground">Zet EcoSociaal op je startscherm</p>
           {platform === "ios" ? (
             <p className="text-sm text-muted-foreground">
               Tik op <span className="font-medium text-foreground">Deel</span> en kies{" "}
@@ -102,7 +102,7 @@ export function InstallHintBanner() {
             </p>
           ) : platform === "android" ? (
             <p className="text-sm text-muted-foreground">
-              Voeg de app toe voor snellere toegang bij het registreren van je impact.
+              Zo open je de app sneller als je een activiteit wilt toevoegen.
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">

@@ -144,7 +144,7 @@ export function InterventionsTab({ categories, interventions, orgSlug }: Interve
                 <h3 className={sectionTitleClassName}>Activiteiten</h3>
                 <InfoHint
                   content={INTERVENTIONS_OVERVIEW_HELP}
-                  label="Uitleg activiteiten en impact"
+                  label="Uitleg activiteiten"
                   side="bottom"
                 />
               </div>
@@ -283,31 +283,31 @@ export function InterventionsTab({ categories, interventions, orgSlug }: Interve
                     <th className={tableHeadClassName} scope="col">
                       <ColumnHeadWithHint
                         hint={ECO_UNIT_COLUMN_HELP}
-                        hintLabel="Uitleg eco-eenheid"
-                        label="Eco-eenheid"
+                        hintLabel="Uitleg klimaat-eenheid"
+                        label="Klimaat-eenheid"
                       />
                     </th>
                     <th className={tableHeadRightClassName} scope="col">
                       <ColumnHeadWithHint
                         align="end"
                         hint={CO2_FACTOR_COLUMN_HELP}
-                        hintLabel="Uitleg CO₂-factor"
-                        label="CO₂-factor"
+                        hintLabel="Uitleg CO₂ per eenheid"
+                        label="CO₂ per eenheid"
                       />
                     </th>
                     <th className={cn(tableHeadClassName, tableSectionBorderClassName)} scope="col">
                       <ColumnHeadWithHint
                         hint={SOCIAL_UNIT_COLUMN_HELP}
-                        hintLabel="Uitleg sociale eenheid"
-                        label="Sociale eenheid"
+                        hintLabel="Uitleg mensen-eenheid"
+                        label="Mensen-eenheid"
                       />
                     </th>
                     <th className={tableHeadRightClassName} scope="col">
                       <ColumnHeadWithHint
                         align="end"
                         hint={SOCIAL_SCORE_COLUMN_HELP}
-                        hintLabel="Uitleg sociale score-factor"
-                        label="Score"
+                        hintLabel="Uitleg gewicht per persoon"
+                        label="Gewicht"
                       />
                     </th>
                     <th className={tableHeadActionsClassName} scope="col">
@@ -468,7 +468,7 @@ function InterventionRow({
       editing={editingField === "ecoUnit"}
       fillHeight={metricFillHeight}
       isPending={isPending}
-      label="Eco-eenheid"
+      label="Klimaat-eenheid"
       onCancel={cancelEditing}
       onSave={(value) => saveField("ecoUnit", value)}
       onStartEdit={() => startEditing("ecoUnit")}
@@ -484,7 +484,7 @@ function InterventionRow({
       editing={editingField === "co2FactorKg"}
       fillHeight={metricFillHeight}
       isPending={isPending}
-      label="CO₂-factor"
+      label="CO₂ per eenheid"
       onCancel={cancelEditing}
       onSave={(value) => saveField("co2FactorKg", value)}
       onStartEdit={() => startEditing("co2FactorKg")}
@@ -498,7 +498,7 @@ function InterventionRow({
       editing={editingField === "socialUnit"}
       fillHeight={metricFillHeight}
       isPending={isPending}
-      label="Sociale eenheid"
+      label="Mensen-eenheid"
       onCancel={cancelEditing}
       onSave={(value) => saveField("socialUnit", value)}
       onStartEdit={() => startEditing("socialUnit")}
@@ -514,11 +514,11 @@ function InterventionRow({
       editing={editingField === "socialScoreFactor"}
       fillHeight={metricFillHeight}
       isPending={isPending}
-      label="Sociale score"
+      label="Gewicht per persoon"
       onCancel={cancelEditing}
       onSave={(value) => saveField("socialScoreFactor", value)}
       onStartEdit={() => startEditing("socialScoreFactor")}
-      suffix={`score/${intervention.social_unit}`}
+      suffix={`per ${intervention.social_unit}`}
       value={intervention.social_score_factor}
     />
   );
@@ -566,16 +566,16 @@ function InterventionRow({
 
         {expanded ? (
           <div className="mt-2.5 grid grid-cols-1 items-stretch gap-x-3 gap-y-4 border-t border-border/50 pt-2.5 min-[380px]:grid-cols-2">
-            <SettingsMobileField label="Eco-eenheid" stretch>
+            <SettingsMobileField label="Klimaat-eenheid" stretch>
               {ecoUnitEditor}
             </SettingsMobileField>
-            <SettingsMobileField label="CO₂-factor" stretch>
+            <SettingsMobileField label="CO₂ per eenheid" stretch>
               {co2FactorEditor}
             </SettingsMobileField>
-            <SettingsMobileField label="Sociale eenheid" stretch>
+            <SettingsMobileField label="Mensen-eenheid" stretch>
               {socialUnitEditor}
             </SettingsMobileField>
-            <SettingsMobileField label="Score" stretch>
+            <SettingsMobileField label="Gewicht" stretch>
               {socialScoreEditor}
             </SettingsMobileField>
           </div>
@@ -1030,7 +1030,7 @@ function InterventionCreateModal({
 
   return (
     <Modal
-      description="Concrete activiteit met eco- en sociale eenheden plus bijbehorende factoren."
+      description="Kies een naam, thema, en hoe uren of mensen meetellen."
       footer={
         categories.length === 0 ? undefined : (
           <ModalActions>
@@ -1076,22 +1076,22 @@ function InterventionCreateModal({
 
           <FormSection
             hint={INTERVENTION_ECO_SECTION_HELP}
-            hintLabel="Uitleg eco-impact instellen"
-            title="Eco-impact"
+            hintLabel="Uitleg klimaat instellen"
+            title="Klimaat"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 hint={ECO_UNIT_COLUMN_HELP}
-                hintLabel="Uitleg eco-eenheid"
-                label="Eco-eenheid"
+                hintLabel="Uitleg klimaat-eenheid"
+                label="Klimaat-eenheid"
                 name="ecoUnit"
                 placeholder="uur"
                 required
               />
               <Field
                 hint={CO2_FACTOR_COLUMN_HELP}
-                hintLabel="Uitleg CO₂ per eco-eenheid"
-                label="CO₂ per eco-eenheid (kg)"
+                hintLabel="Uitleg CO₂ per eenheid"
+                label="CO₂ per eenheid (kg)"
                 min="0"
                 name="co2FactorKg"
                 placeholder="0,150"
@@ -1104,22 +1104,22 @@ function InterventionCreateModal({
 
           <FormSection
             hint={INTERVENTION_SOCIAL_SECTION_HELP}
-            hintLabel="Uitleg sociale impact instellen"
-            title="Sociale impact"
+            hintLabel="Uitleg mensen instellen"
+            title="Mensen"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 hint={SOCIAL_UNIT_COLUMN_HELP}
-                hintLabel="Uitleg sociale eenheid"
-                label="Sociale eenheid"
+                hintLabel="Uitleg mensen-eenheid"
+                label="Mensen-eenheid"
                 name="socialUnit"
                 placeholder="personen"
                 required
               />
               <Field
                 hint={SOCIAL_SCORE_COLUMN_HELP}
-                hintLabel="Uitleg score per sociale eenheid"
-                label="Score per sociale eenheid"
+                hintLabel="Uitleg gewicht per persoon"
+                label="Gewicht per persoon"
                 min="0"
                 name="socialScoreFactor"
                 placeholder="0"

@@ -50,7 +50,7 @@ const interventions = [
 ];
 
 function getSubmitButton() {
-  const submit = screen.getAllByRole("button", { name: /impact opslaan/i })[0];
+  const submit = screen.getAllByRole("button", { name: /activiteit opslaan/i })[0];
   if (!submit) throw new Error("Submit button not found");
   return submit;
 }
@@ -62,7 +62,9 @@ function getContinueButton() {
 }
 
 function getEcoQuantityInput() {
-  return screen.getByRole("textbox", { name: "Hoeveel uur heb je besteed?" });
+  return screen.getByRole("textbox", {
+    name: /hoeveel (uur heb je besteed|kilometer heb je gedaan|stuks|kilo)\?/i,
+  });
 }
 
 function getSocialQuantityInput() {
@@ -75,8 +77,8 @@ function selectActivityAndContinue(name = /fietsen/i) {
 }
 
 function checkPrivacyBoxes() {
-  fireEvent.click(screen.getByLabelText(/toestemming om eventuele foto/i));
-  fireEvent.click(screen.getByLabelText(/geen herkenbare persoonsgegevens/i));
+  fireEvent.click(screen.getByLabelText(/toestemming om foto/i));
+  fireEvent.click(screen.getByLabelText(/geen herkenbare namen of gezichten/i));
 }
 
 describe("RegistrationForm", () => {
@@ -155,7 +157,7 @@ describe("RegistrationForm", () => {
     fireEvent.change(getEcoQuantityInput(), { target: { value: "" } });
     fireEvent.blur(getEcoQuantityInput());
 
-    expect(await screen.findByText(/groter zijn dan 0/i)).toBeInTheDocument();
+    expect(await screen.findByText(/getal groter dan 0/i)).toBeInTheDocument();
   });
 
   it("submits and redirects to the dashboard feed on success", async () => {
@@ -259,7 +261,7 @@ describe("RegistrationForm", () => {
     fireEvent.change(getSocialQuantityInput(), { target: { value: "4" } });
 
     await waitFor(() => {
-      expect(screen.getAllByText(/jouw impact/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/dit zie je terug/i).length).toBeGreaterThan(0);
     });
     expect(screen.getAllByText("Sociale score").length).toBeGreaterThan(0);
     expect(screen.getAllByText("punten").length).toBeGreaterThan(0);
@@ -294,9 +296,11 @@ describe("RegistrationForm", () => {
 
     expect(screen.getByText(/bewerken/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("textbox", { name: "Hoeveel uur heb je besteed?" }),
+      screen.getByRole("textbox", {
+        name: /hoeveel (uur heb je besteed|kilometer heb je gedaan|stuks|kilo)\?/i,
+      }),
     ).toBeInTheDocument();
-    expect(screen.queryByLabelText(/toestemming om eventuele foto/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/toestemming om foto/i)).not.toBeInTheDocument();
     const changeActivity = screen.getByRole("button", { name: /wijzig activiteit/i });
     expect(changeActivity).toBeInTheDocument();
     expect(changeActivity.querySelector('[data-brand-icon="edit"]')).not.toBeNull();

@@ -267,14 +267,14 @@ export function GeneralTab({ context }: GeneralTabProps) {
             </SettingsRow>
 
             <SettingsRow
-              helper="Toelichting bij de cijfers in het welkomstblok. Markdown mag."
-              label="Impact-disclaimer"
+              helper="Korte uitleg bij de cijfers in het welkomstblok. Markdown mag."
+              label="Uitleg bij de cijfers"
             >
               <EditableProfileTextareaCell
                 editing={editingProfileField === "impactDisclaimer"}
-                emptyLabel="Geen disclaimer ingesteld"
+                emptyLabel="Geen uitleg ingesteld"
                 isPending={isProfilePending}
-                label="Impact-disclaimer"
+                label="Uitleg bij de cijfers"
                 markdown
                 maxLength={PROFILE_FIELD_LIMITS.impactDisclaimer}
                 onCancel={() => setEditingProfileField(null)}
@@ -354,7 +354,9 @@ export function GeneralTab({ context }: GeneralTabProps) {
       <section className={sectionShellClassName}>
         <header className="space-y-1 pb-6">
           <h3 className={sectionTitleClassName}>Publiek dashboard</h3>
-          <p className={sectionDescriptionClassName}>Deel jullie impact extern via /p/[slug].</p>
+          <p className={sectionDescriptionClassName}>
+            Deel jullie cijfers publiek via /p/[slug].
+          </p>
         </header>
 
         <div className={cn("divide-y", tableRowBorderClassName)}>

@@ -216,7 +216,7 @@ function TeamBreakdownPanel({
       {teams.length === 0 ? (
         <p className="rounded-[1.25rem] border border-dashed border-primary/30 bg-card/70 p-5 text-sm text-foreground">
           Nog geen registraties gekoppeld aan een team. Zodra teams registraties toevoegen,
-          verschijnt hier de impact per team.
+          verschijnt hier het overzicht per team.
         </p>
       ) : (
         <div

@@ -29,7 +29,7 @@ test.describe("team detail drill-down", () => {
     await expect(
       page.getByRole("heading", { name: new RegExp(teamName, "i"), level: 1 }),
     ).toBeVisible();
-    await expect(page.getByText("Eco score")).toBeVisible();
+    await expect(page.getByText("Ecoscore")).toBeVisible();
     await expect(page.getByText("Registraties per activiteit")).toBeVisible();
   });
 

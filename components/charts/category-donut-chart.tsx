@@ -84,7 +84,7 @@ function CategoryMetricDonut({
   if (rows.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
-        Nog geen data voor deze metric. Voeg registraties toe in andere categorieën.
+        Nog geen cijfers hier. Voeg activiteiten toe in andere thema’s.
       </p>
     );
   }
@@ -204,7 +204,7 @@ export function CategoryDonutChartBody({
   if (items.filter((item) => item.registrationCount > 0).length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
-        Nog geen categorieverdeling beschikbaar. Voeg eerst een paar registraties toe.
+        Nog geen verdeling per thema. Voeg eerst een paar activiteiten toe.
       </p>
     );
   }
@@ -212,7 +212,7 @@ export function CategoryDonutChartBody({
   if (!hasEco && !hasSocial) {
     return (
       <p className="text-sm text-muted-foreground">
-        Nog geen impact per categorie. Voeg registraties toe met eco- of sociale waarde.
+        Nog geen cijfers per thema. Voeg activiteiten toe met uren of mensen.
       </p>
     );
   }
