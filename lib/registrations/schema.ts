@@ -68,6 +68,14 @@ export const registrationUpdateSchema = registrationSchema.extend({
 
 export type RegistrationUpdateInput = z.infer<typeof registrationUpdateSchema>;
 
+/** Shared orgSlug + registrationId params for update/delete Server Actions. */
+export const registrationDeleteParamsSchema = z.object({
+  orgSlug: z.string().min(1, "Organisatie ontbreekt."),
+  registrationId: z.string().uuid("Ongeldige registratie."),
+});
+
+export type RegistrationDeleteParams = z.infer<typeof registrationDeleteParamsSchema>;
+
 function registrationFieldsFromFormData(formData: FormData) {
   return {
     teamId: formData.get("teamId"),

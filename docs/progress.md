@@ -969,3 +969,11 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] `next/image` for registration/category photos + `remotePatterns`; priority only true LCP (logo/login/sidebar)
 - [x] Waterfalls: parallel recent feed; team SQL `.eq(team_id)`; overlap public share_slug queries
 - [ ] Leftover P2 hygiene (superadmin counts, getEmailMap, dead assets, Speed Insights) — later
+
+## Fase — Activiteit verwijderen in bewerk-scherm (ESD-24) — 2026-12-02
+
+- [x] Verwijderen-knop + bevestigingsdialog op `/activiteiten/[id]/bewerken`
+- [x] Zod `registrationDeleteParamsSchema`; hard delete via bestaande Server Action + RLS
+      (eigenaar of org-admin); foto-cleanup
+- [x] Na succes: redirect naar `/activiteiten?verwijderd=1` met NL-feedbackbanner
+- [x] Unit tests schema + edit-form + notice; `docs/progress.md` bijgewerkt
