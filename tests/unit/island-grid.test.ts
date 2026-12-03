@@ -311,6 +311,8 @@ describe("island-grid", () => {
   it("computes responsive island scale from container and content span", () => {
     const spanRatio = 280 / 600;
     const adaptiveFill = 0.92 * (0.48 + 0.52 * spanRatio);
+    const viewportScale = Math.min(512 / 600, 320 / 400);
+    const fittedWidth = Math.min(512, 320 * (600 / 400));
     const scale = computeResponsiveIslandScale({
       boost: 1.25,
       containerHeight: 320,
@@ -321,10 +323,28 @@ describe("island-grid", () => {
     });
 
     expect(scale).toBeGreaterThan(1);
-    expect(scale).toBeCloseTo(
-      1.25 * ((adaptiveFill * 512) / (280 * Math.min(512 / 600, 320 / 400))),
-      5,
-    );
+    expect(scale).toBeCloseTo(1.25 * ((adaptiveFill * fittedWidth) / (280 * viewportScale)), 5);
+  });
+
+  it("keeps scale stable when a wide stage is height-capped", () => {
+    const shared = {
+      boost: 1,
+      contentSpan: 280,
+      viewBoxHeight: 400,
+      viewBoxWidth: 600,
+    };
+    const proportional = computeResponsiveIslandScale({
+      ...shared,
+      containerHeight: 800,
+      containerWidth: 1200,
+    });
+    const heightCapped = computeResponsiveIslandScale({
+      ...shared,
+      containerHeight: 400,
+      containerWidth: 1200,
+    });
+
+    expect(heightCapped).toBeCloseTo(proportional, 5);
   });
 
   it("zooms out sparse islands relative to fuller islands", () => {

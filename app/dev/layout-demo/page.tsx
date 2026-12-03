@@ -166,6 +166,9 @@ export default async function LayoutDemoPage({ searchParams }: { searchParams: S
   const mode = parseMode(params.mode);
   const data = demoDashboard();
 
+  // Sandbox: enable team-row links so hover hit-area can be QAd on share.
+  const teamLinkBase = mode === "share" ? "/dev/layout-demo/teams" : undefined;
+
   if (mode === "tv") {
     return (
       <div className="flex h-dvh max-h-dvh flex-col overflow-hidden bg-background text-foreground">
@@ -178,7 +181,7 @@ export default async function LayoutDemoPage({ searchParams }: { searchParams: S
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <PublicSurface data={data} mode={mode} />
+      <PublicSurface data={data} mode={mode} teamLinkBase={teamLinkBase} />
     </div>
   );
 }
