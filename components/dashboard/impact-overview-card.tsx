@@ -214,7 +214,9 @@ function TeamBreakdownPanel({
     <div
       className={cn(
         `flex min-h-0 flex-col ${impactInsetPanelClassName}`,
-        fitToContainer ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4" : "gap-5 overflow-hidden p-6 sm:p-7",
+        fitToContainer
+          ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4"
+          : "gap-5 overflow-hidden p-6 sm:p-7",
         dashboardHeightCap && "min-h-0",
       )}
       style={dashboardHeightCap ? { maxHeight: matchedHeight } : undefined}
