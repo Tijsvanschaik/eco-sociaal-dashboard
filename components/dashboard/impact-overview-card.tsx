@@ -22,11 +22,10 @@ import { cn } from "@/lib/utils";
 const impactInsetPanelClassName = "rounded-[2rem] border-2 border-primary/25 bg-primary-container";
 
 /**
- * Header + padding above the team list inside the mint panel.
- * Used when capping dashboard list height against the hero column without
- * forcing the panel to stretch (avoids empty mint on ultrawide).
+ * Header + padding + legend above the team list inside the mint panel.
+ * Conservative so fit-count never paints rows past the rounded mint clip.
  */
-const DASHBOARD_TEAMS_PANEL_CHROME_PX = 112;
+const DASHBOARD_TEAMS_PANEL_CHROME_PX = 148;
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 
@@ -215,8 +214,10 @@ function TeamBreakdownPanel({
     <div
       className={cn(
         `flex min-h-0 flex-col ${impactInsetPanelClassName}`,
-        fitToContainer ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4" : "gap-5 p-6 sm:p-7",
-        dashboardHeightCap && "lg:max-h-none",
+        fitToContainer
+          ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4"
+          : "gap-5 overflow-hidden p-6 sm:p-7",
+        dashboardHeightCap && "min-h-0",
       )}
       style={dashboardHeightCap ? { maxHeight: matchedHeight } : undefined}
     >
@@ -266,7 +267,8 @@ function TeamBreakdownPanel({
           ref={fitToContainer ? containerRef : undefined}
           className={cn(
             "min-h-0",
-            fitToContainer && "flex min-h-0 flex-1 flex-col overflow-hidden",
+            (fitToContainer || dashboardHeightCap) && "overflow-hidden",
+            fitToContainer && "flex min-h-0 flex-1 flex-col",
           )}
           data-testid="teams-fit-list"
         >
@@ -350,9 +352,9 @@ function TeamBar({
 
   if (href) {
     return (
-      <li>
+      <li className="w-full">
         <Link
-          className="group/team-link -mx-1 block space-y-1.5 rounded-lg px-1 py-0.5 transition hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group/team-link -mx-3 block space-y-1.5 rounded-xl px-3 py-1.5 transition hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:-mx-3.5 sm:px-3.5"
           href={href}
         >
           {content}

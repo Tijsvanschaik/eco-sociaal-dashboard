@@ -191,5 +191,9 @@ describe("<ImpactOverviewCard />", () => {
 
     const link = screen.getByRole("link", { name: /levgroep helmond/i });
     expect(link).toHaveAttribute("href", "/lev-groep/teams/team-a");
+    // Hover hit-area: negative margin expands the auto block width (do not pair with w-full).
+    expect(link.className).toMatch(/-mx-3/);
+    expect(link.className).toMatch(/\bpx-3\b/);
+    expect(link.className).not.toMatch(/\bw-full\b/);
   });
 });

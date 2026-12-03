@@ -260,18 +260,15 @@ export function ImpactIslandStage({
           ? "h-full max-h-full min-h-0 max-w-none overflow-hidden"
           : stackedHeadline
             ? viewBoxBounds
-              ? "w-full max-w-none overflow-visible"
+              ? // Dashboard/share: fixed height clamp (not width-driven aspect) so ultrawide
+                // columns cannot create a towering empty stage — SVG meet still centers.
+                "mx-auto h-[15rem] w-full max-w-none overflow-visible sm:h-[17rem] lg:h-[18.5rem] xl:h-[20rem]"
               : "min-h-[160px] max-w-none overflow-visible"
             : viewport === "tv"
               ? "aspect-[16/10] min-h-[300px] overflow-hidden"
               : "aspect-[4/3] min-h-[260px] max-w-lg overflow-hidden",
         className,
       )}
-      style={
-        stackedHeadline && viewBoxBounds
-          ? { aspectRatio: `${viewBoxBounds.width} / ${viewBoxBounds.height}` }
-          : undefined
-      }
     >
       {showHeadline ? (
         <div className="z-20 shrink-0 px-4 pb-1 pt-2 text-center sm:px-6 sm:pb-2">

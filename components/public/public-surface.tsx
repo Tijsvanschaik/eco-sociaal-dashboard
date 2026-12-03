@@ -20,6 +20,8 @@ export type PublicSurfaceProps = {
   mode: PublicSurfaceMode;
   /** Subset/volgorde van slides (default = alle drie; TV slaat voortgang over). */
   slideOrder?: PublicSlideId[];
+  /** Optional team drill-down base (sandbox/dashboard); enables row hover links. */
+  teamLinkBase?: string;
 };
 
 /** TV carousel: impact + recente registraties only (no voortgang chart). */
@@ -101,14 +103,25 @@ function defaultSlideOrder(mode: PublicSurfaceMode): PublicSlideId[] {
  * TV slaat standaard slide `2` (voortgang) over; embed kan die via `screens=`
  * nog steeds tonen.
  */
-export function PublicSurface({ data, intervalMs, mode, slideOrder }: PublicSurfaceProps) {
+export function PublicSurface({
+  data,
+  intervalMs,
+  mode,
+  slideOrder,
+  teamLinkBase,
+}: PublicSurfaceProps) {
   const order = slideOrder?.length ? slideOrder : defaultSlideOrder(mode);
   const periodLabel = "alle data";
   const expandRecent = mode === "tv" || mode === "embed-rotate";
 
   const slideMap: Record<PublicSlideId, ReactNode> = {
     "1": (
-      <TotalImpactSlide isTv={expandRecent} periodLabel={periodLabel} snapshot={data.snapshot} />
+      <TotalImpactSlide
+        isTv={expandRecent}
+        periodLabel={periodLabel}
+        snapshot={data.snapshot}
+        teamLinkBase={teamLinkBase}
+      />
     ),
     "2": (
       <ProgressSlide

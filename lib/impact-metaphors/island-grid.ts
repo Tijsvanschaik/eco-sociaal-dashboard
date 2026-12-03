@@ -711,7 +711,14 @@ export function computeResponsiveIslandScale({
   const viewportScale = Math.min(containerWidth / viewBoxWidth, containerHeight / viewBoxHeight);
   if (viewportScale <= 0) return boost;
 
-  return ((adaptiveFillRatio * containerWidth) / (contentSpan * viewportScale)) * boost;
+  // When max-height caps a wide stage, use the fitted viewBox width (not raw
+  // container width) so scale stays stable and the island does not explode.
+  const fittedViewBoxWidthPx = Math.min(
+    containerWidth,
+    containerHeight * (viewBoxWidth / viewBoxHeight),
+  );
+
+  return ((adaptiveFillRatio * fittedViewBoxWidthPx) / (contentSpan * viewportScale)) * boost;
 }
 
 export function sortEntitiesForRender<T extends { depth: number; col: number }>(
