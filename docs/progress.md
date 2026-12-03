@@ -946,7 +946,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 
 - [x] ImpactOverviewCard: Teams-hoogte cappen (geen forced fill)
 - [x] Geen section max-width: block blijft full-width; Teams = vaste rail
-      (`22rem`/`24rem`), island krijgt de rest
+      (`26rem`/`28rem`), island krijgt de rest
 
 ## Fase — ESD-17 Category default photo fallback — 2026-12-01
 

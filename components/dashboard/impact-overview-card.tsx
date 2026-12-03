@@ -123,7 +123,7 @@ export function ImpactOverviewCard({
           fitToContainer
             ? "min-h-0 flex-1 grid-rows-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch lg:gap-8"
             : // Full-width block: island takes leftover space; Teams stays a fixed readable rail.
-              "lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-12",
+              "lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-12",
         )}
       >
         <div
