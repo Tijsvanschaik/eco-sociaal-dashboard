@@ -113,7 +113,7 @@ export function ImpactOverviewCard({
         "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card",
         fitToContainer
           ? "flex h-full min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5"
-          : "mx-auto w-full max-w-[90rem] p-6 sm:p-10",
+          : "w-full p-6 sm:p-10",
         className,
       )}
     >
@@ -122,8 +122,8 @@ export function ImpactOverviewCard({
           "relative grid gap-8",
           fitToContainer
             ? "min-h-0 flex-1 grid-rows-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch lg:gap-8"
-            : // Ultrawide: give island the flex space; keep Teams a readable fixed-ish column.
-              "lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)] 2xl:grid-cols-[minmax(0,1fr)_minmax(20rem,24rem)]",
+            : // Full-width block: island takes leftover space; Teams stays a fixed readable rail.
+              "lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-12",
         )}
       >
         <div
