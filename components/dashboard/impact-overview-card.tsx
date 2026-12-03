@@ -10,6 +10,7 @@ import {
   KIOSK_TEAM_BAR_ROW_HEIGHT_PX,
   TEAM_BAR_ROW_GAP_PX,
   TEAM_BAR_ROW_HEIGHT_PX,
+  computeFitListItemCount,
   useFitListItemCount,
   useLargeScreenLayout,
 } from "@/components/dashboard/use-fit-list-item-count";
@@ -19,6 +20,13 @@ import { cn } from "@/lib/utils";
 
 /** Soft mint inset matching dashboard soft fills. */
 const impactInsetPanelClassName = "rounded-[2rem] border-2 border-primary/25 bg-primary-container";
+
+/**
+ * Header + padding above the team list inside the mint panel.
+ * Used when capping dashboard list height against the hero column without
+ * forcing the panel to stretch (avoids empty mint on ultrawide).
+ */
+const DASHBOARD_TEAMS_PANEL_CHROME_PX = 112;
 
 const integerFormatter = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 
@@ -105,16 +113,17 @@ export function ImpactOverviewCard({
         "relative overflow-visible rounded-[2rem] border-2 border-primary/25 bg-card",
         fitToContainer
           ? "flex h-full min-h-0 flex-col overflow-hidden p-3 sm:p-4 lg:p-5"
-          : "p-6 sm:p-10",
+          : "w-full p-6 sm:p-10",
         className,
       )}
     >
       <div
         className={cn(
-          "relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12",
+          "relative grid gap-8",
           fitToContainer
-            ? "min-h-0 flex-1 grid-rows-1 gap-5 lg:items-stretch lg:gap-8"
-            : "lg:items-start",
+            ? "min-h-0 flex-1 grid-rows-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch lg:gap-8"
+            : // Full-width block: island takes leftover space; Teams stays a fixed readable rail.
+              "lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_28rem] xl:gap-12",
         )}
       >
         <div
@@ -156,7 +165,7 @@ function TeamBreakdownPanel({
 }: {
   dynamicTeamFit?: boolean;
   fitToContainer?: boolean;
-  /** Match the hero column height on desktop (fill, not just cap). */
+  /** Hero column height on desktop — used as a max for how many rows to show (not a forced fill). */
   matchedHeight?: number;
   maxCo2Kg: number;
   maxSocialScore: number;
@@ -164,9 +173,7 @@ function TeamBreakdownPanel({
   teams: TeamBreakdownRow[];
   showRanks: boolean;
 }) {
-  const fillMatchedHeight = dynamicTeamFit && matchedHeight != null && matchedHeight > 0;
-  /** Constrain + measure rows whenever the panel has a fixed height (TV or desktop match). */
-  const fitEnabled = fitToContainer || fillMatchedHeight;
+  const dashboardHeightCap = dynamicTeamFit && matchedHeight != null && matchedHeight > 0;
   // Keep gapPx in sync with the Tailwind gap classes on the <ol> below.
   const gapPx = fitToContainer
     ? 12 /* gap-3 */
@@ -175,8 +182,9 @@ function TeamBreakdownPanel({
       : KIOSK_TEAM_BAR_ROW_GAP_PX /* gap-5 */;
   const itemHeightPx = fitToContainer ? KIOSK_TEAM_BAR_ROW_HEIGHT_PX : TEAM_BAR_ROW_HEIGHT_PX;
 
-  const { containerRef, fitCount } = useFitListItemCount({
-    enabled: fitEnabled,
+  // TV/kiosk: measure the list box inside a stretched panel.
+  const { containerRef, fitCount: measuredFitCount } = useFitListItemCount({
+    enabled: fitToContainer,
     fallbackCount: DEFAULT_FIT_LIST_ITEM_COUNT,
     gapPx,
     itemCount: teams.length,
@@ -184,8 +192,23 @@ function TeamBreakdownPanel({
     minCount: 1,
   });
 
+  // Dashboard desktop: cap row count against hero height without stretching the mint panel.
+  const cappedFitCount = dashboardHeightCap
+    ? computeFitListItemCount({
+        containerHeightPx: Math.max(0, (matchedHeight ?? 0) - DASHBOARD_TEAMS_PANEL_CHROME_PX),
+        fallbackCount: DEFAULT_FIT_LIST_ITEM_COUNT,
+        gapPx,
+        itemCount: teams.length,
+        itemHeightPx,
+        minCount: 1,
+      })
+    : teams.length;
+
+  const fitEnabled = fitToContainer || dashboardHeightCap;
+  const fitCount = fitToContainer ? measuredFitCount : cappedFitCount;
+
   // Unconstrained (mobile / stack): show every team; page may scroll.
-  // Constrained (TV / desktop height-match): only rows that fit — no expand UI, no list scroll.
+  // Constrained (TV / desktop height cap): only rows that fit — no expand UI, no list scroll.
   const visibleTeams = fitEnabled ? teams.slice(0, fitCount) : teams;
 
   return (
@@ -193,10 +216,9 @@ function TeamBreakdownPanel({
       className={cn(
         `flex min-h-0 flex-col ${impactInsetPanelClassName}`,
         fitToContainer ? "h-full gap-2.5 overflow-hidden p-3.5 sm:p-4" : "gap-5 p-6 sm:p-7",
-        fillMatchedHeight && "lg:overflow-hidden",
-        !fitToContainer && !dynamicTeamFit && "h-full",
+        dashboardHeightCap && "lg:max-h-none",
       )}
-      style={fillMatchedHeight ? { height: matchedHeight, minHeight: matchedHeight } : undefined}
+      style={dashboardHeightCap ? { maxHeight: matchedHeight } : undefined}
     >
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
@@ -241,8 +263,11 @@ function TeamBreakdownPanel({
         </p>
       ) : (
         <div
-          ref={containerRef}
-          className={cn("min-h-0", fitEnabled && "flex min-h-0 flex-1 flex-col overflow-hidden")}
+          ref={fitToContainer ? containerRef : undefined}
+          className={cn(
+            "min-h-0",
+            fitToContainer && "flex min-h-0 flex-1 flex-col overflow-hidden",
+          )}
           data-testid="teams-fit-list"
         >
           <ol
