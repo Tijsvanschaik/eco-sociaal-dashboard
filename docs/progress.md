@@ -942,6 +942,11 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
       highlight op nieuwe kaart, sterkere canvas-confetti (bestaande dep)
 - [x] Favicon/PWA blijft EcoSociaal beeldmerk (geen LEV-klaver in tab/apple-touch)
 
+## Fase — Ultrawide impact layout — 2026-12-03
+
+- [x] ImpactOverviewCard: Teams-hoogte cappen (geen forced fill), Teams-kolom
+      capped op xl/2xl, composition `max-w-[90rem]` op dashboard
+
 ## Fase — ESD-17 Category default photo fallback — 2026-12-01
 
 - [x] SQL `0019_category_default_photos.sql`: `categories.default_photo_path`,
