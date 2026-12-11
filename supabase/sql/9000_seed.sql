@@ -118,7 +118,7 @@ cross join (values
   -- Active (Sahar / december pilot)
   ('LEV Best',                   false),
   ('LEV Deurne',                 false),
-  ('LEVgroep Helmond',           false),  -- Statusupdate 1 dec (ESD-16)
+  ('LEV Helmond',                false),  -- Sahar 11 dec 2026
   ('LEV Laarbeek',               false),
   ('LEV Nuenen',                 false),
   ('LEV Waalre',                 false),
@@ -139,12 +139,12 @@ insert into public.categories (org_id, name, color, icon_key, default_photo_path
 select org.id, c.name, c.color, c.icon_key, '/assets/category-defaults/' || c.icon_key || '.jpg'
 from org
 cross join (values
-  ('Energie',                       '#ea580c', 'energie'),
-  ('Klimaatadaptatie',              '#16a34a', 'klimaat'),
-  ('Afval & hergebruik',            '#0d9488', 'afval'),
-  ('Mobiliteit',                    '#2563eb', 'mobiliteit'),
-  ('Kennis delen en bewustwording', '#7c3aed', 'kennis'),
-  ('Gezond leven',                  '#059669', 'gezond')
+  ('Energie',                       '#782402', 'energie'),
+  ('Klimaatadaptatie',              '#D5E6A5', 'klimaat'),
+  ('Afval & hergebruik',            '#764505', 'afval'),
+  ('Mobiliteit',                    '#4C1365', 'mobiliteit'),
+  ('Kennis delen en bewustwording', '#E3D4EE', 'kennis'),
+  ('Gezond leven',                  '#485F09', 'gezond')
 ) as c(name, color, icon_key);
 
 

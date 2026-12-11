@@ -57,6 +57,7 @@ import { Icon } from "@/components/ui/icon";
 import { InfoHint } from "@/components/ui/info-hint";
 import { Modal, ModalActions } from "@/components/ui/modal";
 import { CATEGORY_DEFAULT_PHOTO_ACCEPTED_MIMES } from "@/lib/categories/default-photo";
+import { categoryFillTextColor, categoryFillUsesDarkText } from "@/lib/categories/theme-colors";
 import { iconForCategory } from "@/lib/category-icons";
 import {
   CO2_FACTOR_COLUMN_HELP,
@@ -104,7 +105,7 @@ type InterventionsTabProps = {
 };
 
 const categoryIconClassName =
-  "inline-flex shrink-0 items-center justify-center rounded-sm text-white shadow-sm";
+  "inline-flex shrink-0 items-center justify-center rounded-sm shadow-sm";
 
 function categoryIconSizeClassName(size: "sm" | "md" = "md") {
   return size === "sm" ? "h-8 w-8" : "h-9 w-9";
@@ -801,17 +802,19 @@ function CategoryIconSquare({
   icon: string;
   size?: "sm" | "md";
 }) {
+  const onLight = categoryFillUsesDarkText(color);
+
   return (
     <span
       aria-hidden
       className={cn(categoryIconClassName, categoryIconSizeClassName(size))}
-      style={{ backgroundColor: color }}
+      style={{ backgroundColor: color, color: categoryFillTextColor(color) }}
     >
       <Icon
         name={icon}
         filled
-        tone="wit"
-        className={cn(size === "sm" ? "text-sm" : "text-base", "text-white")}
+        tone={onLight ? "groen" : "wit"}
+        className={size === "sm" ? "text-sm" : "text-base"}
       />
     </span>
   );
@@ -833,6 +836,7 @@ function CategoryFilterButton({
   title: string;
 }) {
   const isColored = Boolean(color);
+  const onLight = isColored && categoryFillUsesDarkText(color ?? "");
 
   return (
     <button
@@ -850,13 +854,17 @@ function CategoryFilterButton({
         !active && isColored && "hover:brightness-95",
         !active && !isColored && "hover:border-primary/40",
       )}
-      style={isColored ? { backgroundColor: color } : undefined}
+      style={
+        isColored
+          ? { backgroundColor: color, color: categoryFillTextColor(color ?? "") }
+          : undefined
+      }
     >
       <Icon
         name={icon}
         filled
-        tone={isColored ? "wit" : "groen"}
-        className={cn("text-base", isColored ? "text-white" : "text-primary")}
+        tone={isColored ? (onLight ? "groen" : "wit") : "groen"}
+        className={cn("text-base", !isColored && "text-primary")}
       />
     </button>
   );

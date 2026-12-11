@@ -12,7 +12,7 @@ const interventions = [
 ];
 
 const teams = [
-  { id: "team-hel", name: "LEVgroep Helmond" },
+  { id: "team-hel", name: "LEV Helmond" },
   { id: "team-waa", name: "LEV Waalre" },
 ];
 
@@ -60,7 +60,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
 
     const helmond = snapshot.teamBreakdown[0];
     if (!helmond) throw new Error("Helmond row missing");
-    expect(helmond.name).toBe("LEVgroep Helmond");
+    expect(helmond.name).toBe("LEV Helmond");
     expect(helmond.co2SavedKg).toBe(18);
     expect(helmond.socialScoreTotal).toBe(3);
     expect(helmond.registrationCount).toBe(3);
@@ -139,7 +139,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
 
     expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
       "LEV Waalre",
-      "LEVgroep Helmond",
+      "LEV Helmond",
     ]);
   });
 
@@ -169,7 +169,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
 
     expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
       "LEV Waalre",
-      "LEVgroep Helmond",
+      "LEV Helmond",
     ]);
   });
 
@@ -198,7 +198,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
     });
 
     expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEVgroep Helmond",
+      "LEV Helmond",
       "LEV Waalre",
     ]);
   });

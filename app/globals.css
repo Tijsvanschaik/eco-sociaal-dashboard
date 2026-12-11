@@ -56,6 +56,15 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
+  --color-category-afval: var(--category-afval);
+  --color-category-mobiliteit: var(--category-mobiliteit);
+  --color-category-energie: var(--category-energie);
+  --color-category-gezond: var(--category-gezond);
+  --color-category-klimaat: var(--category-klimaat);
+  --color-category-kennis: var(--category-kennis);
+  --color-category-klimaat-foreground: var(--category-klimaat-foreground);
+  --color-category-kennis-foreground: var(--category-kennis-foreground);
+
   --radius-sm: calc(var(--radius) - 0.25rem);
   --radius-md: var(--radius);
   --radius-lg: var(--radius-lg);
@@ -105,6 +114,20 @@
   --chart-3: #485f09;
   --chart-4: #d5e6a5;
   --chart-5: #f3eafa;
+
+  /* Sahar thema-fills (11 dec 2026). Donut, legenda en categories.color. */
+  --category-afval: #764505;
+  --category-afval-foreground: #ffffff;
+  --category-mobiliteit: #4c1365;
+  --category-mobiliteit-foreground: #ffffff;
+  --category-energie: #782402;
+  --category-energie-foreground: #ffffff;
+  --category-gezond: #485f09;
+  --category-gezond-foreground: #ffffff;
+  --category-klimaat: #d5e6a5;
+  --category-klimaat-foreground: #1f1a24;
+  --category-kennis: #e3d4ee;
+  --category-kennis-foreground: #1f1a24;
 
   --radius: 1rem;
   --radius-lg: 2rem;

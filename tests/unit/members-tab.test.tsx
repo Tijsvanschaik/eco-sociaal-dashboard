@@ -15,7 +15,7 @@ vi.mock("@/app/(app)/[orgSlug]/beheer/actions", () => ({
 }));
 
 const teams = [
-  { id: "team-1", name: "LEVgroep Helmond" },
+  { id: "team-1", name: "LEV Helmond" },
   { id: "team-2", name: "LEV Eindhoven" },
 ];
 
@@ -70,7 +70,7 @@ describe("<MembersTab />", () => {
     expect(screen.getAllByRole("combobox", { name: /rol bewerken/i }).length).toBeGreaterThan(0);
 
     const [teamButton] = screen.getAllByRole("button", {
-      name: /team bewerken: levgroep helmond/i,
+      name: /team bewerken: lev helmond/i,
     });
     if (!teamButton) throw new Error("Expected team edit button");
     fireEvent.click(teamButton);

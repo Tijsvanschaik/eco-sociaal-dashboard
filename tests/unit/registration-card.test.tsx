@@ -17,7 +17,7 @@ const registration = {
   socialQuantity: 3,
   socialUnit: "personen",
   socialScoreCached: 6,
-  teamLabel: "LEVgroep Helmond",
+  teamLabel: "LEV Helmond",
 };
 
 describe("<RegistrationCard />", () => {
