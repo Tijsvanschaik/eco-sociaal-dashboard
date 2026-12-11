@@ -137,10 +137,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEV Waalre",
-      "LEV Helmond",
-    ]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Waalre", "LEV Helmond"]);
   });
 
   it("rankt teams met hogere gecombineerde score boven lagere CO2 wanneer sociaal zwaarder weegt", () => {
@@ -167,10 +164,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEV Waalre",
-      "LEV Helmond",
-    ]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Waalre", "LEV Helmond"]);
   });
 
   it("bij gelijke gecombineerde score sorteert op hogere CO2 eerst", () => {
@@ -197,9 +191,6 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEV Helmond",
-      "LEV Waalre",
-    ]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Helmond", "LEV Waalre"]);
   });
 });
