@@ -1,4 +1,5 @@
 import { PublicSurface, type PublicSurfaceMode } from "@/components/public/public-surface";
+import { LEV_CATEGORY_THEME_COLORS } from "@/lib/categories/theme-colors";
 import { isImpactSandboxEnabled } from "@/lib/dev/impact-sandbox-enabled";
 import type { PublicDashboardData } from "@/lib/public-dashboard";
 import { notFound } from "next/navigation";
@@ -21,13 +22,68 @@ function demoDashboard(): PublicDashboardData {
     },
     snapshot: {
       activeUserCount: 12,
-      categoryBreakdown: [],
+      categoryBreakdown: [
+        {
+          id: "cat-afval",
+          name: "Afval & hergebruik",
+          color: LEV_CATEGORY_THEME_COLORS["Afval & hergebruik"],
+          co2SavedKg: 194,
+          socialScoreTotal: 36,
+          eodDays: 1.2,
+          registrationCount: 4,
+        },
+        {
+          id: "cat-energie",
+          name: "Energie",
+          color: LEV_CATEGORY_THEME_COLORS.Energie,
+          co2SavedKg: 212,
+          socialScoreTotal: 28,
+          eodDays: 1.4,
+          registrationCount: 3,
+        },
+        {
+          id: "cat-mobiliteit",
+          name: "Mobiliteit",
+          color: LEV_CATEGORY_THEME_COLORS.Mobiliteit,
+          co2SavedKg: 29.2,
+          socialScoreTotal: 8,
+          eodDays: 0.2,
+          registrationCount: 2,
+        },
+        {
+          id: "cat-kennis",
+          name: "Kennis delen en bewustwording",
+          color: LEV_CATEGORY_THEME_COLORS["Kennis delen en bewustwording"],
+          co2SavedKg: 18,
+          socialScoreTotal: 12,
+          eodDays: 0.1,
+          registrationCount: 2,
+        },
+        {
+          id: "cat-klimaat",
+          name: "Klimaatadaptatie",
+          color: LEV_CATEGORY_THEME_COLORS.Klimaatadaptatie,
+          co2SavedKg: 12,
+          socialScoreTotal: 6,
+          eodDays: 0.1,
+          registrationCount: 1,
+        },
+        {
+          id: "cat-gezond",
+          name: "Gezond leven",
+          color: LEV_CATEGORY_THEME_COLORS["Gezond leven"],
+          co2SavedKg: 8,
+          socialScoreTotal: 14,
+          eodDays: 0.1,
+          registrationCount: 1,
+        },
+      ],
       eodDays: 2,
       registrationCount: 8,
       teamBreakdown: [
         {
           id: "t1",
-          name: "LEVgroep Helmond",
+          name: "LEV Helmond",
           co2SavedKg: 40,
           socialScoreTotal: 22,
           eodDays: 1,
@@ -130,9 +186,9 @@ function demoDashboard(): PublicDashboardData {
         socialUnit: "personen",
         co2KgCached: 12,
         socialScoreCached: 8,
-        categoryName: "Groen",
-        categoryColor: "#2F6B4F",
-        teamLabel: "LEVgroep Helmond",
+        categoryName: "Gezond leven",
+        categoryColor: LEV_CATEGORY_THEME_COLORS["Gezond leven"],
+        teamLabel: "LEV Helmond",
         note: null,
         photoUrl: null,
         happenedOn: "2026-05-12",

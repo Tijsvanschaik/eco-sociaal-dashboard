@@ -48,6 +48,14 @@ describe("brand tokens in app/globals.css", () => {
     expect(rootBlock).toMatch(/--background:\s*#ffffff/i);
     expect(rootBlock).toMatch(/--foreground:\s*#1f1a24/i);
     expect(rootBlock).toMatch(/--surface-container-low:\s*#e8f0d8/i);
+    expect(rootBlock).toMatch(/--category-afval:\s*#764505/i);
+    expect(rootBlock).toMatch(/--category-mobiliteit:\s*#4c1365/i);
+    expect(rootBlock).toMatch(/--category-energie:\s*#782402/i);
+    expect(rootBlock).toMatch(/--category-gezond:\s*#485f09/i);
+    expect(rootBlock).toMatch(/--category-klimaat:\s*#d5e6a5/i);
+    expect(rootBlock).toMatch(/--category-klimaat-foreground:\s*#1f1a24/i);
+    expect(rootBlock).toMatch(/--category-kennis:\s*#e3d4ee/i);
+    expect(rootBlock).toMatch(/--category-kennis-foreground:\s*#1f1a24/i);
     expect(rootBlock).not.toMatch(/--surface-container-low:\s*#edf7d9/i);
     expect(rootBlock).not.toMatch(/--primary:\s*#af1e7b/i);
   });

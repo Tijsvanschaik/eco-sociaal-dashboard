@@ -44,7 +44,7 @@ type LevMarkProps = {
   /** Logo height in px; LEVgroep guidance ~40px for chrome. */
   height?: number;
   /**
-   * `wordmark` = full LEVgroep logo; `mark` = clover crop for collapsed
+   * `wordmark` = LEV wordmark + clover; `mark` = clover crop for collapsed
    * sidebar rails (not the tab/PWA favicon — that is EcoSociaal).
    */
   variant?: "wordmark" | "mark";
@@ -64,7 +64,7 @@ export function LevFooterMark({
     <Image
       src={isMark ? "/brand/mark-levgroep.svg" : "/brand/logo-levgroep.svg"}
       alt="LEVgroep"
-      width={isMark ? 48 : 200}
+      width={isMark ? 44 : 173}
       height={height}
       className={cn("block w-auto", className)}
       style={{ height }}

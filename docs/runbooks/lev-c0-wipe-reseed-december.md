@@ -24,6 +24,7 @@ Voer elk bestand **volledig** uit, in deze volgorde. Wacht op success vóór de 
 | 4 | `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Rename | PDF/mock-up titels voor 3 interventies (factoren ongewijzigd). |
 | 5 | `supabase/sql/0018_lev_team_renames_statusupdate.sql` | Rename | Statusupdate 1-dec: LEVgroep Helmond, LEVgroep Centraal Kantoor, WIJzer Oirschot. Overige teams ongewijzigd. |
 | 6 | `supabase/sql/0019_category_default_photos.sql` | Schema + seed | `categories.default_photo_path` + public bucket `category-defaults`; LEV seed naar `/assets/category-defaults/{icon_key}.jpg`. |
+| 7 | `supabase/sql/0020_lev_helmond_theme_colors.sql` | Data | Sahar 11 dec: alleen `LEVgroep Helmond` → `LEV Helmond`. Themakleuren op bestaande namen. Overige teams ongewijzigd. |
 
 ### Alternatief voor stap 0 (alleen rows)
 
@@ -94,10 +95,10 @@ select
 
 ---
 
-## Verwachte eindstaat na stap 0–6 (+ optionele scripts)
+## Verwachte eindstaat na stap 0–7 (+ optionele scripts)
 
 - Na wipe: registraties = 0; storage-foto’s voor org-prefix = 0
-- Actieve teams: LEV Best, LEV Deurne, LEVgroep Helmond, LEV Laarbeek, LEV Nuenen, LEV Waalre, LEVgroep Centraal Kantoor, WIJzer Oirschot
+- Actieve teams na stap 7: LEV Best, LEV Deurne, LEV Helmond, LEV Laarbeek, LEV Nuenen, LEV Waalre, LEVgroep Centraal Kantoor, WIJzer Oirschot
 - Gearchiveerd: Asten, Geldrop-Mierlo, Son en Breugel
 - Zes actieve Sahar-thema’s + gearchiveerde “Afval & Scheiding” (merge-loser)
 - Elke actieve interventie gekoppeld aan elke actieve team (tijdelijk open matrix)

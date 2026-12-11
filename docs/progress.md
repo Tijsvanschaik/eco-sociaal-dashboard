@@ -848,6 +848,7 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 | `0016_intervention_team_scope.sql` | — | — | n.v.t. |
 | `0017_lev_mockup_intervention_titles.sql` | — | — | n.v.t. |
 | `0018_lev_team_renames_statusupdate.sql` | — | — | n.v.t. |
+| `0020_lev_helmond_theme_colors.sql` | — | — | n.v.t. (handmatig in SQL Editor) |
 | `runbooks/c0_wipe_lev_registrations.sql` | — | — | n.v.t. |
 | `9000_seed.sql` | 2026-05-21 | ✅ 2026-05-26 | n.v.t. |
 
@@ -1012,3 +1013,14 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] TV-carousel: voortgang-slide (`2`) standaard weg; impact + recente registraties blijven
 - [x] Unit tests PublicSurface + ImpactOverviewCard; sandbox `/dev/layout-demo?mode=tv|share`
 - [x] Teams-lijst: hoogte-fit (`useFitListItemCount`) i.p.v. top-5 + expand; geen “Toon alle/minder”
+
+## Fase — Sahar 11 dec (teamnaam, themakleuren, logo) — 2026-12-11
+
+- [x] Weergavenaam `LEVgroep Helmond` → `LEV Helmond` in seed, fixtures, tests en copy.
+      `LEVgroep Centraal Kantoor` en `WIJzer Oirschot` blijven.
+- [x] `0020_lev_helmond_theme_colors.sql`: idempotente live rename + themakleuren
+      op bestaande categorienamen (geen `Klimaatadaptie`-rename). Nog draaien in
+      Supabase SQL Editor.
+- [x] Themakleuren in seed, CSS-tokens en donut/legenda (via `categories.color`).
+      Lichte fills `#D5E6A5` en `#E3D4EE` krijgen donkere tekst.
+- [x] Sidebar/brand-logo: nieuw LEV-woordmerk + klaver. Favicon blijft EcoSociaal.

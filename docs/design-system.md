@@ -38,6 +38,24 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 | `--chart-1`              | `#5b7711`      | Eco-series                                       |
 | `--chart-2`              | `#4c1365`      | Sociaal-series                                   |
 
+### Themakleuren (11 dec 2026)
+
+Donut, legenda en `categories.color` gebruiken dezelfde fills. Namen zijn de
+bestaande DB-namen. Lichte fills (`#D5E6A5`, `#E3D4EE`) krijgen donkere tekst
+(`#1f1a24`); de overige fills wit.
+
+| DB-naam | Token | Fill |
+| --- | --- | --- |
+| Afval & hergebruik | `--category-afval` | `#764505` |
+| Mobiliteit | `--category-mobiliteit` | `#4C1365` |
+| Energie | `--category-energie` | `#782402` |
+| Gezond leven | `--category-gezond` | `#485F09` |
+| Klimaatadaptatie | `--category-klimaat` | `#D5E6A5` |
+| Kennis delen en bewustwording | `--category-kennis` | `#E3D4EE` |
+
+Sahar schreef „Klimaatadaptie” en „Bewustwording en communicatie”. Dat zijn
+deze twee rijen; de categorienaam in de database verandert niet.
+
 ### Radii
 
 | Token         | Waarde   | Gebruik                      |
@@ -52,8 +70,9 @@ Brand en UI-fundament voor het Eco-sociaal Dashboard. LEVgroep huisstijl
 
 - Header / login: ECO SOCIAAL logo (`components/brand/logo.tsx` →
   `/brand/logo-ecosociaal-*.png`).
-- Sidebar top: LEVgroep wordmark; collapsed rail: clover mark
-  (`LevFooterMark` → `/brand/logo-levgroep.svg` / `/brand/mark-levgroep.svg`).
+- Sidebar top: LEV wordmark + clover (11 dec 2026); collapsed rail: clover
+  crop from that file (`LevFooterMark` → `/brand/logo-levgroep.svg` /
+  `/brand/mark-levgroep.svg`). Favicon blijft het EcoSociaal beeldmerk.
 - Public/kiosk footers & mail afzender: LEVgroep wordmark.
 - Welcome band: Sahar-accent (`primary-container`) + ECO SOCIAAL wordmark +
   witte “Over de cijfers”-strip (`OrgWelcomePanel`) — bewust anders dan panelen.

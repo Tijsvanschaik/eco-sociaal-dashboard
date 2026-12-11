@@ -19,7 +19,7 @@ function makeRegistration(overrides: Partial<RegistrationCardData> = {}): Regist
     quantity: 2,
     socialQuantity: 3,
     socialUnit: "personen",
-    teamLabel: "LEVgroep Helmond",
+    teamLabel: "LEV Helmond",
     ...overrides,
   };
 }
@@ -43,7 +43,7 @@ describe("<RecentRegistrationsSlide />", () => {
     expect(screen.getByText(/Recente activiteiten/)).toBeInTheDocument();
     expect(screen.getAllByText(/vegetarische maaltijd/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/voedselverspilling voorkomen/i)).toBeInTheDocument();
-    expect(screen.getByText(/LEVgroep Helmond/)).toBeInTheDocument();
+    expect(screen.getByText(/LEV Helmond/)).toBeInTheDocument();
     expect(screen.getByText(/LEV Asten/)).toBeInTheDocument();
   });
 

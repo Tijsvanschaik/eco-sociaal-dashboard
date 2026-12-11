@@ -53,7 +53,7 @@ describe("<ImpactOverviewCard />", () => {
         teamBreakdown={[
           makeTeam(
             "team-a",
-            "LEVgroep Helmond",
+            "LEV Helmond",
             3_000,
             [
               { color: "#3b82f6", interventionId: "bike", kg: 2_000, socialKg: 40 },
@@ -82,7 +82,7 @@ describe("<ImpactOverviewCard />", () => {
       screen.getByText(/Hoe meer mensen we bereiken en hoe meer tijd we met hen doorbrengen/i),
     ).toBeInTheDocument();
     expect(screen.getByText("4.200")).toBeInTheDocument();
-    expect(screen.getByText("LEVgroep Helmond")).toBeInTheDocument();
+    expect(screen.getByText("LEV Helmond")).toBeInTheDocument();
     expect(screen.getByText("LEV Asten")).toBeInTheDocument();
     expect(screen.getByTitle("3.000 kg CO₂")).toBeInTheDocument();
     expect(screen.getByTitle("40 punten")).toBeInTheDocument();
@@ -165,7 +165,7 @@ describe("<ImpactOverviewCard />", () => {
         totalCo2Kg={500}
         totalSocialScore={40}
         periodLabel="alle data"
-        teamBreakdown={[makeTeam("team-a", "LEVgroep Helmond", 100, [], 0)]}
+        teamBreakdown={[makeTeam("team-a", "LEV Helmond", 100, [], 0)]}
       />,
     );
 
@@ -185,11 +185,11 @@ describe("<ImpactOverviewCard />", () => {
         totalSocialScore={0}
         periodLabel="2026"
         teamLinkBase="/lev-groep/teams"
-        teamBreakdown={[makeTeam("team-a", "LEVgroep Helmond", 100)]}
+        teamBreakdown={[makeTeam("team-a", "LEV Helmond", 100)]}
       />,
     );
 
-    const link = screen.getByRole("link", { name: /levgroep helmond/i });
+    const link = screen.getByRole("link", { name: /lev helmond/i });
     expect(link).toHaveAttribute("href", "/lev-groep/teams/team-a");
     // Hover hit-area: negative margin expands the auto block width (do not pair with w-full).
     expect(link.className).toMatch(/-mx-3/);

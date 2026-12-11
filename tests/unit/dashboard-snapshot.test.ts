@@ -12,7 +12,7 @@ const interventions = [
 ];
 
 const teams = [
-  { id: "team-hel", name: "LEVgroep Helmond" },
+  { id: "team-hel", name: "LEV Helmond" },
   { id: "team-waa", name: "LEV Waalre" },
 ];
 
@@ -60,7 +60,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
 
     const helmond = snapshot.teamBreakdown[0];
     if (!helmond) throw new Error("Helmond row missing");
-    expect(helmond.name).toBe("LEVgroep Helmond");
+    expect(helmond.name).toBe("LEV Helmond");
     expect(helmond.co2SavedKg).toBe(18);
     expect(helmond.socialScoreTotal).toBe(3);
     expect(helmond.registrationCount).toBe(3);
@@ -137,10 +137,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEV Waalre",
-      "LEVgroep Helmond",
-    ]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Waalre", "LEV Helmond"]);
   });
 
   it("rankt teams met hogere gecombineerde score boven lagere CO2 wanneer sociaal zwaarder weegt", () => {
@@ -167,10 +164,7 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEV Waalre",
-      "LEVgroep Helmond",
-    ]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Waalre", "LEV Helmond"]);
   });
 
   it("bij gelijke gecombineerde score sorteert op hogere CO2 eerst", () => {
@@ -197,9 +191,6 @@ describe("buildDashboardSnapshot — teamBreakdown", () => {
       ],
     });
 
-    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual([
-      "LEVgroep Helmond",
-      "LEV Waalre",
-    ]);
+    expect(snapshot.teamBreakdown.map((team) => team.name)).toEqual(["LEV Helmond", "LEV Waalre"]);
   });
 });
