@@ -50,7 +50,7 @@ export function TeamImpactHero({
           <FactTile
             description="Alle bespaarde CO₂ van dit team bij elkaar."
             icon="eco"
-            label="Ecoscore"
+            label="Eco score"
             tone="primary"
             unit="kg CO₂"
             value={formatKg(totalCo2Kg)}

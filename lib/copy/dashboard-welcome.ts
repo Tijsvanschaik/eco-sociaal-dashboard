@@ -4,7 +4,7 @@ export const DASHBOARD_MISSION_FALLBACK =
 
 /** Placeholder methodology disclaimer when `impact_disclaimer` is empty. */
 export const DASHBOARD_IMPACT_DISCLAIMER_FALLBACK =
-  "Over de cijfers. De ecoscore en de sociale score zijn schattingen. Ze zijn bedoeld om te laten zien wat we samen doen, niet als wetenschappelijke meting.";
+  "Over de cijfers. De eco score en de sociale score zijn schattingen. Ze zijn bedoeld om te laten zien wat we samen doen, niet als wetenschappelijke meting.";
 
 /** Prefers extended mission (`description`), then short pitch (`mission_short`). */
 export function resolveDashboardMission(

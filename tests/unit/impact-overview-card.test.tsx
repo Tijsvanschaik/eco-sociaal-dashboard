@@ -75,7 +75,7 @@ describe("<ImpactOverviewCard />", () => {
     expect(
       screen.getByRole("heading", { name: /191\s*bomen geplant/i, level: 2 }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Ecoscore")).toBeInTheDocument();
+    expect(screen.getByText("Eco score")).toBeInTheDocument();
     expect(screen.getByText("Sociale score")).toBeInTheDocument();
     expect(screen.getByText(/Zoveel CO₂ hebben we samen bespaard in 2026/i)).toBeInTheDocument();
     expect(
