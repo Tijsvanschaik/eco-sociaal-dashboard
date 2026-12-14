@@ -1004,7 +1004,8 @@ Bron: `README.md`, `.cursor/rules/00-project.mdc`, Fase 0–5 in dit bestand.
 - [x] Registration quantities/tooltips/preview: concrete labels, no formule/CO₂-factor jargon
 - [x] Login/OTP/email + empty states + settings help + Zod errors in plain NL
 - [x] Unit tests updated; avoided PWA banner / delete-activity conflict files where possible
-- [ ] Instructie-PDF privacy copy + remaining admin English (superadmin) later
+- [x] Privacy-checkboxtekst is definitief; parenthetical “Tijdelijke tekst…” verwijderd (2026-12-14)
+- [ ] Remaining admin English (superadmin) later
 
 ## Fase — TV layout + publieke paarse footer (ESD-30) — 2026-12-02
 

@@ -4,15 +4,12 @@ import { DashboardPanel } from "@/components/dashboard/dashboard-panel";
 import { Icon } from "@/components/ui/icon";
 import { Label } from "@/components/ui/label";
 
-/**
- * Temporary privacy copy until the instructie-PDF arrives.
- * Documented in the Package B PR — replace these strings when final text is ready.
- */
-export const PRIVACY_PHOTO_PLACEHOLDER =
-  "Ik geef toestemming om foto’s van deze activiteit te tonen op het dashboard, TV-scherm en intranet. (Tijdelijke tekst — definitieve tekst volgt later.)";
+/** Definitive privacy consent labels. Required in the UI; not stored. */
+export const PRIVACY_PHOTO_LABEL =
+  "Ik geef toestemming om foto’s van deze activiteit te tonen op het dashboard, TV-scherm en intranet.";
 
-export const PRIVACY_SHARE_PLACEHOLDER =
-  "Ik deel geen herkenbare namen of gezichten van deelnemers zonder toestemming. (Tijdelijke tekst — definitieve tekst volgt later.)";
+export const PRIVACY_SHARE_LABEL =
+  "Ik deel geen herkenbare namen of gezichten van deelnemers zonder toestemming.";
 
 type PrivacyConsentFieldsProps = {
   privacyPhotoOk: boolean;
@@ -42,7 +39,7 @@ export function PrivacyConsentFields({
         checked={privacyPhotoOk}
         error={photoError}
         id="privacyPhotoOk"
-        label={PRIVACY_PHOTO_PLACEHOLDER}
+        label={PRIVACY_PHOTO_LABEL}
         name="privacyPhotoOk"
         onCheckedChange={onPrivacyPhotoChange}
       />
@@ -50,7 +47,7 @@ export function PrivacyConsentFields({
         checked={privacyShareOk}
         error={shareError}
         id="privacyShareOk"
-        label={PRIVACY_SHARE_PLACEHOLDER}
+        label={PRIVACY_SHARE_LABEL}
         name="privacyShareOk"
         onCheckedChange={onPrivacyShareChange}
       />
