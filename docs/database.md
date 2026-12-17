@@ -26,6 +26,7 @@ Update dit document bij **elke migratie** (iedere nieuwe file in `supabase/sql/`
 | `supabase/sql/0017_lev_mockup_intervention_titles.sql` | Hernoem 3 interventies naar Sahar PDF/mock-up titels (geen factor-wijziging) |
 | `supabase/sql/0018_lev_team_renames_statusupdate.sql` | Statusupdate 1-dec teamnamen: LEVgroep Helmond, LEVgroep Centraal Kantoor, WIJzer Oirschot |
 | `supabase/sql/0020_lev_helmond_theme_colors.sql` | Sahar 11 dec: `LEVgroep Helmond` → `LEV Helmond`; themakleuren op bestaande categorienamen (geen rename) |
+| `supabase/sql/0021_eco_score_spacing.sql` | Disclaimer: alleen de oude zin “eco- en sociale score” wordt “eco score en de sociale score” |
 | `supabase/sql/runbooks/c0_wipe_lev_registrations.sql` | Optioneel destructief: wipe regs + storage-foto’s voor `lev-groep` (behoudt memberships) |
 | `supabase/sql/9000_seed.sql` | Dev-seed LEV (`lev-groep`): wipe tenant‑stam + ledentabellen; teams + Sahar-thema’s + interventies (ADR 0007) + junction |
 

@@ -27,7 +27,7 @@ export type ImpactHeroSectionProps = {
   fitToContainer?: boolean;
   hasData?: boolean;
   islandTuning?: IslandTuning;
-  /** Shown in the Ecoscore description, e.g. "2026". */
+  /** Shown in the Eco score description, e.g. "2026". */
   periodLabel?: string;
   totalCo2Kg: number;
   totalSocialScore: number;
@@ -112,7 +112,7 @@ export function ImpactHeroSection({
           compact={fitToContainer}
           description={ecoDescription}
           icon="eco"
-          label="Ecoscore"
+          label="Eco score"
           tone="primary"
           unit="kg CO₂"
           value={formatKg(totalCo2Kg)}

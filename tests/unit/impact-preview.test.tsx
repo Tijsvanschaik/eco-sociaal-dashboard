@@ -43,6 +43,7 @@ describe("ImpactPreview", () => {
     );
 
     expect(screen.getAllByText(/dit zie je terug/i).length).toBeGreaterThan(0);
+    expect(screen.getByText("Eco score")).toBeInTheDocument();
     expect(screen.getByText("Sociale score")).toBeInTheDocument();
     expect(screen.getByText("punten")).toBeInTheDocument();
   });
