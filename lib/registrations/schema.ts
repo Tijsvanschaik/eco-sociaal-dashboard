@@ -42,9 +42,7 @@ export type RegistrationInput = z.infer<typeof registrationSchema>;
 /**
  * Privacy checkboxes are required on create only. They gate submit in UI +
  * server action and are intentionally NOT persisted to the database.
- *
- * Temporary Dutch placeholder copy lives in `privacy-consent-fields.tsx`
- * until the instructie-PDF arrives.
+ * Consent copy lives in `privacy-consent-fields.tsx`.
  */
 const privacyChecked = z.preprocess(
   (value) => value === true || value === "on" || value === "true",

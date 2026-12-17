@@ -126,6 +126,19 @@ describe("RegistrationForm", () => {
 
     selectActivityAndContinue();
 
+    expect(
+      screen.getByLabelText(
+        "Ik geef toestemming om foto’s van deze activiteit te tonen op het dashboard, TV-scherm en intranet.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(
+        "Ik deel geen herkenbare namen of gezichten van deelnemers zonder toestemming.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Tijdelijke tekst/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/definitieve tekst volgt later/i)).not.toBeInTheDocument();
+
     const submit = getSubmitButton();
     expect(submit).toBeDisabled();
 
